@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Editor | Professional Image Tools Without Photoshop</title>
+  <meta name="description" content="The Best Image Editor gives creators powerful image tools without Photoshop. Remove backgrounds, compress, resize, enlarge, convert, and more." />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/" />
+   <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Editor | Professional Image Tools Without Photoshop" />
+  <meta property="og:description" content="The Best Image Editor gives creators powerful image tools without Photoshop. Remove backgrounds, compress, resize, enlarge, convert, and more." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Editor | Edit Images Online" />
+  <meta name="twitter:description" content="Crop images with rectangle or circle crop tools, preview the output, and download the final image." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:1rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+
+    .siteNav.is-open .siteNav__toggleBars::before{
+      top:5px;
+      transform:rotate(45deg);
+    }
+
+    .siteNav.is-open .siteNav__toggleBars span{
+      opacity:0;
+    }
+
+    .siteNav.is-open .siteNav__toggleBars::after{
+      top:5px;
+      transform:rotate(-45deg);
+    }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{
+      display:flex;
+    }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 880px){
+      .siteNav__inner{
+        padding:12px 22px;
+        grid-template-columns:auto 1fr;
+        align-items:center;
+      }
+
+      .siteNav__toggle{
+        display:none;
+      }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        max-width:none;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle p{
+  margin-top:6px;
+}
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .heroActions{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    .sectionIntro{
+      margin:8px 0 18px;
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.55;
+    }
+
+    .toolGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .toolCard{
+      display:block;
+      text-decoration:none;
+      color:var(--text);
+      background:#fff;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      padding:22px;
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+      min-height:210px;
+    }
+
+    .toolCard:hover{
+      transform:translateY(-4px);
+      border-color:var(--brand);
+      box-shadow:0 8px 20px rgba(0,0,0,.05);
+      background:#fcfcfa;
+    }
+
+    .toolCard--featured{
+      background:linear-gradient(135deg, #f4f7ff 0%, #ffffff 100%);
+    }
+
+    .toolCard__eyebrow{
+      display:inline-flex;
+      margin-bottom:12px;
+      padding:6px 10px;
+      border:1.5px solid var(--line);
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:800;
+      line-height:1;
+      background:var(--soft-2);
+      color:#344054;
+    }
+
+    .toolCard h2{
+      margin:0 0 10px;
+      font-size:1.18rem;
+      line-height:1.2;
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .toolCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.94rem;
+    }
+
+    .infoGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      padding:20px;
+    }
+
+    .infoCard h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.92rem;
+    }
+
+    .footerNote{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .siteFooter{
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 22px 28px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .siteFooter__inner{
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      background:#fff;
+      padding:18px 20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteFooter p{
+      margin:0;
+    }
+
+    .siteFooter a{
+      color:var(--text);
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    .siteFooter a:hover{
+      text-decoration:underline;
+    }
+
+    @media (max-width: 980px){
+      .toolGrid,
+      .infoGrid{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .siteNav__inner{
+        padding:10px 14px;
+      }
+
+      .siteNav__brand{
+        font-size:.95rem;
+      }
+
+      .siteNav__menu{
+        width:100%;
+        gap:8px;
+      }
+
+      .siteNav__menu a{
+        font-size:.84rem;
+        padding:8px 10px;
+      }
+
+      .app{
+        padding:14px;
+      }
+
+      .panel__head{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{
+        width:72px;
+      }
+
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+
+      .heroTitle h1{
+        font-size:clamp(1.95rem, 8vw, 2.65rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .heroActions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .heroActions .btn{
+        width:100%;
+      }
+
+      .toolGrid,
+      .infoGrid{
+        grid-template-columns:1fr;
+      }
+
+      .toolCard{
+        min-height:auto;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "The Best Image Editor",
+    "url": "https://www.thebestimageeditor.com/",
+    "description": "A browser-based image editing studio with tools for background removal, image compression, resizing, converting, cropping, enhancing, watermarking, and background scenes.",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Best Image Editor",
+    "url": "https://www.thebestimageeditor.com/",
+    "logo": "https://www.thebestimageeditor.com/icon.png",
+    "description": "The Best Image Editor provides browser-based image editing tools for creators, small businesses, and product images."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What can I do with The Best Image Editor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Best Image Editor includes tools for background removal, background scenes, compression, resizing, enlarging, converting, cropping, enhancing, and watermarking images."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Photoshop to use these image tools?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The tools are designed to help creators make common image edits directly in the browser without learning complicated professional software."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I move images between tools?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The My Images feature lets you save edited images and reuse them across supported tools in the editor."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+  <a href="index.html" class="is-active">Home</a>
+  <a href="background-remover.html">Background Remover</a>
+  <a href="background-scenes.html">Background Scenes</a>
+  <a href="image-compressor.html">Compressor</a>
+  <a href="image-sizer.html">Sizer</a>
+  <a href="image-enlarger.html">Enlarger</a>
+  <a href="image-converter.html">Converter</a>
+  <a href="image-cropper.html">Cropper</a>
+  <a href="image-enhancer.html">Enhancer</a>
+  <a href="image-water-mark.html">Watermark</a>
+</nav>
+    </div>
+  </header>
+
+  <div class="app">
+
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Editor</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>Create polished visuals without Photoshop. Remove backgrounds, resize images, compress files, enlarge graphics, convert formats, and build better content faster.</p>
+
+           
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tools">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Explore the Editor</h2>
+        <p class="sectionIntro">A connected collection of creator-friendly image tools built to help you get professional results without complex software.</p>
+
+        <div class="toolGrid">
+          <a href="background-remover.html" class="toolCard toolCard--featured">
+            <span class="toolCard__eyebrow">Featured Tool</span>
+            <h2>Background Remover</h2>
+            <p>Remove backgrounds with AI or precision controls, clean edges, add custom fills, and save transparent images to My Images.</p>
+          </a>
+
+          <a href="background-scenes.html" class="toolCard toolCard--featured">
+            <span class="toolCard__eyebrow">Featured Tool</span>
+            <h2>Background Scenes</h2>
+            <p>Place saved images into art staging rooms or product placement scenes, add matted frames, and download polished mockups.</p>
+          </a>
+
+          <a href="image-compressor.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Compressor</h2>
+            <p>Reduce file size for faster websites, easier uploads, email sharing, and cleaner delivery without sacrificing too much visual quality.</p>
+          </a>
+
+          <a href="image-sizer.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Sizer</h2>
+            <p>Resize images for social posts, online stores, blogs, marketplaces, email campaigns, and branded content layouts.</p>
+          </a>
+
+          <a href="image-enlarger.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Enlarger</h2>
+            <p>Increase image dimensions for larger displays, print-ready layouts, and presentation use while preserving clarity as much as possible.</p>
+          </a>
+
+          <a href="image-converter.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Converter</h2>
+            <p>Convert images between PNG, JPEG, and WEBP formats for flexible use across websites, design workflows, ecommerce, and social media.</p>
+          </a>
+
+          <a href="image-cropper.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Cropper</h2>
+            <p>Frame, trim, and refine compositions for banners, profile images, ads, product listings, and content creation workflows.</p>
+          </a>
+
+          <a href="image-enhancer.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Enhancer</h2>
+            <p>Improve image clarity, polish details, and prepare photos for cleaner-looking web, product, portfolio, and social media use.</p>
+          </a>
+
+          <a href="image-water-mark.html" class="toolCard">
+            <span class="toolCard__eyebrow">Editor Tool</span>
+            <h2>Image Watermark</h2>
+            <p>Add branded watermarks to protect, label, or prepare images for sharing across websites, previews, and client galleries.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Built for Creators Who Need More Than Basic Tools</h2>
+        <p class="sectionIntro">The Best Image Editor is designed for people who want polished results without learning complicated software.</p>
+
+        <div class="infoGrid">
+          <div class="infoCard">
+            <h3>Professional Results</h3>
+            <p>Create cleaner cutouts, sharper exports, and more realistic final visuals for product images, content creation, presentations, and promotions.</p>
+          </div>
+
+          <div class="infoCard">
+            <h3>Simple Workflow</h3>
+            <p>Move from cleanup to styling to export with a focused process that feels powerful without becoming overwhelming.</p>
+          </div>
+
+          <div class="infoCard">
+            <h3>Growing Tool Suite</h3>
+            <p>Move between background removal, staging scenes, compression, resizing, enlargement, conversion, cropping, enhancing, and watermarking from one connected platform.</p>
+          </div>
+        </div>
+
+        <p class="footerNote">Use My Images to carry edited images from one tool to the next as you build a finished result.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="home-faq-title">
+      <div class="panel__head">
+        <h2 id="home-faq-title" style="margin:0 0 8px;">The Best Image Editor FAQ</h2>
+        <p class="sectionIntro">Quick answers about using the editor and moving images through the tool suite.</p>
+        <div class="infoGrid">
+          <div class="infoCard">
+            <h3>What can I do with The Best Image Editor?</h3>
+            <p>The Best Image Editor includes tools for background removal, background scenes, compression, resizing, enlarging, converting, cropping, enhancing, and watermarking images.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Do I need Photoshop to use these image tools?</h3>
+            <p>No. The tools are designed to help creators make common image edits directly in the browser without learning complicated professional software.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I move images between tools?</h3>
+            <p>Yes. The My Images feature lets you save edited images and reuse them across supported tools in the editor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      if (!nav || !toggle) return;
+
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    })();
+  </script>
+</body>
+</html>

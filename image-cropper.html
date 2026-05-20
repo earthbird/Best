@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Cropper | Crop Images with Exact Dimensions</title>
+  <meta
+    name="description"
+    content="Crop images with The Best Image Cropper. Set exact crop coordinates and dimensions, preview the result, and download your cropped image."
+  />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/image-cropper.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Cropper | Crop Images Online" />
+  <meta property="og:description" content="Crop images with a drag crop box or circular crop option, preview the result, and download the cropped image." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/image-cropper.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Cropper | Crop Images Online" />
+  <meta name="twitter:description" content="Crop images with rectangle or circle crop tools, preview the output, and download the final image." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+      --success:#1f7a39;
+      --danger:#a12626;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+
+    .siteNav.is-open .siteNav__toggleBars::before{
+      top:5px;
+      transform:rotate(45deg);
+    }
+
+    .siteNav.is-open .siteNav__toggleBars span{
+      opacity:0;
+    }
+
+    .siteNav.is-open .siteNav__toggleBars::after{
+      top:5px;
+      transform:rotate(-45deg);
+    }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{
+      display:flex;
+    }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 761px){
+      .siteNav__inner{
+        padding:12px 22px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+      }
+
+      .siteNav__toggle{
+        display:none;
+      }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:24px;
+      background:#fff;
+    }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle p{
+      margin-top:6px;
+    }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .toolIntro{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1rem;
+    }
+
+    .panel__head h2,
+    .uploadBox h2,
+    .resultsTop h2{
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .uploadBox{
+      border:1.5px dashed var(--line);
+      border-radius:20px;
+      background:#fcfcfa;
+      padding:26px 20px;
+      text-align:center;
+    }
+
+    .uploadBox h2{
+      margin:0 0 8px;
+      font-size:1.2rem;
+    }
+
+    .uploadBox p{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.95rem;
+    }
+
+    .controlsGrid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:12px;
+      margin-top:18px;
+      text-align:left;
+    }
+
+    .shapeOptions{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:12px;
+      margin-top:18px;
+      text-align:left;
+    }
+
+    .shapeCard{
+      border:1.5px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:14px;
+      cursor:pointer;
+      transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+    }
+
+    .shapeCard:hover{
+      background:#e3ebff;
+    }
+
+    .shapeCard.is-selected{
+      background:#e3ebff;
+      box-shadow:0 0 0 2px rgba(17,17,17,.08);
+      transform:translateY(-1px);
+    }
+
+    .shapeCard input{
+      display:none;
+    }
+
+    .shapeCard__title{
+      margin:0 0 6px;
+      font-size:.96rem;
+      font-weight:800;
+      line-height:1.2;
+    }
+
+    .shapeCard__desc{
+      margin:0;
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.45;
+    }
+
+    .cropWorkspace{
+      margin-top:18px;
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      background:#fff;
+      padding:14px;
+      text-align:center;
+    }
+
+    .cropSurface{
+      position:relative;
+      display:inline-grid;
+      max-width:100%;
+      margin:0 auto;
+      touch-action:none;
+      user-select:none;
+      overflow:hidden;
+      border-radius:14px;
+      vertical-align:top;
+    }
+
+    .cropSurface img{
+      display:block;
+      max-width:100%;
+      max-height:70vh;
+      width:auto;
+      height:auto;
+      border-radius:inherit;
+    }
+
+    .cropSurface[hidden],
+    .cropSelection[hidden]{
+      display:none;
+    }
+
+    .cropOverlay{
+      position:absolute;
+      inset:0;
+      cursor:crosshair;
+    }
+
+    .cropOverlay.is-dragging{
+      cursor:grabbing;
+    }
+
+    .cropShade{
+      position:absolute;
+      background:rgba(15, 15, 15, 0.45);
+      pointer-events:none;
+    }
+
+    .cropSelection{
+      position:absolute;
+      border:2px solid #ffffff;
+      box-shadow:0 0 0 9999px rgba(15,15,15,.35);
+      cursor:move;
+      touch-action:none;
+    }
+
+    .cropSelection.is-circle{
+      border-radius:999px;
+    }
+
+    .cropSelection::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border:1px dashed rgba(17,17,17,.75);
+      pointer-events:none;
+    }
+
+    .cropHandle{
+      position:absolute;
+      width:14px;
+      height:14px;
+      border-radius:999px;
+      border:2px solid #111111;
+      background:#ffffff;
+      transform:translate(-50%, -50%);
+    }
+
+    .cropHandle[data-handle="n"]{ top:0; left:50%; cursor:ns-resize; }
+    .cropHandle[data-handle="ne"]{ top:0; left:100%; cursor:nesw-resize; }
+    .cropHandle[data-handle="e"]{ top:50%; left:100%; cursor:ew-resize; }
+    .cropHandle[data-handle="se"]{ top:100%; left:100%; cursor:nwse-resize; }
+    .cropHandle[data-handle="s"]{ top:100%; left:50%; cursor:ns-resize; }
+    .cropHandle[data-handle="sw"]{ top:100%; left:0; cursor:nesw-resize; }
+    .cropHandle[data-handle="w"]{ top:50%; left:0; cursor:ew-resize; }
+    .cropHandle[data-handle="nw"]{ top:0; left:0; cursor:nwse-resize; }
+
+    .field{
+      display:grid;
+      gap:8px;
+    }
+
+    .field label{
+      font-size:.92rem;
+      font-weight:800;
+    }
+
+    .field input{
+      width:100%;
+      min-height:46px;
+      border:1.5px solid var(--line);
+      border-radius:16px;
+      padding:10px 12px;
+      font:inherit;
+      font-size:1rem;
+      background:#fff;
+      color:var(--text);
+    }
+
+    .field small{
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.84rem;
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    input[type="file"]{
+      display:none;
+    }
+
+    .miniNote{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .status{
+      margin-top:14px;
+      min-height:24px;
+      font-size:.94rem;
+      font-weight:700;
+    }
+
+    .status--success{ color:var(--success); }
+    .status--error{ color:var(--danger); }
+
+    .fileList{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:12px;
+    }
+
+    .fileChip{
+      border:1.5px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-width:0;
+    }
+
+    .fileChip__name{
+      font-size:.92rem;
+      font-weight:700;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .fileChip__meta{
+      font-size:.78rem;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .resultsPanel{
+      display:none;
+    }
+
+    .resultsPanel.is-visible{
+      display:block;
+    }
+
+    .resultsTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .resultsTop h2{
+      margin:0;
+      font-size:1.2rem;
+    }
+
+    .resultsTop p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.5;
+    }
+
+    .previewGrid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .previewCard{
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .previewImageWrap{
+      aspect-ratio:4 / 3;
+      background:#f1f1ed;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .previewImageWrap img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .previewCard__body{
+      padding:14px;
+    }
+
+    .previewCard__title{
+      margin:0 0 6px;
+      font-size:.96rem;
+      font-weight:800;
+      word-break:break-word;
+    }
+
+    .previewCard__meta{
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.45;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      padding:20px;
+    }
+
+    .infoCard h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.92rem;
+    }
+
+    @media (max-width: 980px){
+      .previewGrid,
+      .helperGrid{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .app{
+        padding:14px;
+      }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{
+        width:60px;
+      }
+
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p,
+      .toolIntro{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .controlsGrid,
+      .fileList,
+      .shapeOptions,
+      .previewGrid,
+      .helperGrid{
+        grid-template-columns:1fr;
+      }
+
+      .btnRow{
+        flex-direction:column;
+      }
+
+      .btnRow .btn,
+      .btnRow label.btn{
+        width:100%;
+      }
+
+      .resultsTop{
+        align-items:flex-start;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Image Cropper",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Crop images with rectangle or circle crop tools, preview the result, and download the cropped image.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Drag-to-crop rectangle crop",
+      "Circular crop with transparent corners",
+      "Exact pixel crop controls",
+      "Download cropped image"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I crop by dragging on the image?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Upload an image, drag to create a crop box, then move or resize the box before cropping."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I make a circular crop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose Circle Crop to create a round PNG crop with transparent corners, which is useful for avatars and badges."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I crop the same image more than once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After a crop is created, the selection clears and you can drag a new crop box on the same uploaded image."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Image Cropper",
+        "url": "https://www.thebestimageeditor.com/image-cropper.html",
+        "description": "Crop images with rectangle or circle crop tools, preview the result, and download the final image.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/image-cropper.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/image-cropper.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Cropper",
+            "item": "https://www.thebestimageeditor.com/image-cropper.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          Menu
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html" class="is-active">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Cropper</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>
+              Crop your image with exact pixel controls. Set the crop position and size, preview the result, and download the final cropped image.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2 style="margin:0 0 8px;">Crop with Exact Controls</h2>
+          <p class="toolIntro">
+            Upload one image, choose the crop position and size, and generate a clean cropped result below. Add your edited image to My Images to keep editing with another tool.
+          </p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="[for='imageInput']"></div>
+      </div>
+
+      <div class="panel__body">
+        <div class="uploadBox">
+          <h2>Upload One Image</h2>
+          <p>Select a JPG, PNG, WEBP, or another common image file from your device.</p>
+
+          <label for="imageInput" class="btn">Upload Image</label>
+          <input id="imageInput" type="file" accept="image/*" />
+
+          <div class="miniNote">
+            Tip: use your original image for the cleanest crop quality.
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+
+          <div id="fileList" class="fileList" aria-live="polite"></div>
+
+          <div class="shapeOptions" id="shapeOptions">
+            <label class="shapeCard is-selected" data-shape="rect">
+              <input type="radio" name="cropShape" value="rect" checked />
+              <div class="shapeCard__title">Rectangle Crop</div>
+              <p class="shapeCard__desc">Use the full crop box for standard rectangular crops.</p>
+            </label>
+
+            <label class="shapeCard" data-shape="circle">
+              <input type="radio" name="cropShape" value="circle" />
+              <div class="shapeCard__title">Circle Crop</div>
+              <p class="shapeCard__desc">Create a circular crop with transparent corners for avatars and badges.</p>
+            </label>
+          </div>
+
+          <div class="cropWorkspace">
+            <div id="cropSurface" class="cropSurface" hidden>
+              <img id="cropPreviewImage" alt="Crop preview" />
+              <div id="cropOverlay" class="cropOverlay">
+                <div id="cropSelection" class="cropSelection" hidden>
+                  <span class="cropHandle" data-handle="nw"></span>
+                  <span class="cropHandle" data-handle="n"></span>
+                  <span class="cropHandle" data-handle="ne"></span>
+                  <span class="cropHandle" data-handle="e"></span>
+                  <span class="cropHandle" data-handle="se"></span>
+                  <span class="cropHandle" data-handle="s"></span>
+                  <span class="cropHandle" data-handle="sw"></span>
+                  <span class="cropHandle" data-handle="w"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controlsGrid">
+            <div class="field">
+              <label for="cropXInput">Crop Start X (px)</label>
+              <input id="cropXInput" type="number" min="0" step="1" value="0" />
+              <small>Distance from the left edge.</small>
+            </div>
+
+            <div class="field">
+              <label for="cropYInput">Crop Start Y (px)</label>
+              <input id="cropYInput" type="number" min="0" step="1" value="0" />
+              <small>Distance from the top edge.</small>
+            </div>
+
+            <div class="field">
+              <label for="cropWidthInput">Crop Width (px)</label>
+              <input id="cropWidthInput" type="number" min="1" step="1" />
+              <small>Width of the final cropped image.</small>
+            </div>
+
+            <div class="field">
+              <label for="cropHeightInput">Crop Height (px)</label>
+              <input id="cropHeightInput" type="number" min="1" step="1" />
+              <small>Height of the final cropped image.</small>
+            </div>
+          </div>
+
+          <div class="miniNote" id="cropHint">Upload an image to see available crop dimensions.</div>
+
+          <div class="btnRow">
+            <button id="cropBtn" class="btn" type="button" disabled>Crop Image</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsPanel" class="panel resultsPanel">
+      <div class="panel__head">
+        <div class="resultsTop">
+          <div>
+            <h2>Cropped Image</h2>
+            <p>Your cropped image is ready to preview and download.</p>
+          </div>
+
+          <div class="btnRow" style="margin-top:0;">
+            <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add to My Images</button>
+            <button id="downloadBtn" class="btn" type="button" disabled>Download Image</button>
+          </div>
+        </div>
+
+        <div id="previewGrid" class="previewGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Why Use The BEST Image Cropper?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Precise Pixel Control</h3>
+            <p>Set exact crop positions and dimensions when you need a very specific framing.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Clean Preview</h3>
+            <p>See the cropped result before downloading so you can confirm the output size and composition.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Useful for Web and Products</h3>
+            <p>Trim product images, content visuals, banners, and uploads to the exact area you need.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Image Cropper FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Can I crop by dragging on the image?</h3>
+            <p>Yes. Upload an image, drag to create a crop box, then move or resize the box before cropping.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I make a circular crop?</h3>
+            <p>Yes. Choose Circle Crop to create a round PNG crop with transparent corners, which is useful for avatars and badges.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I crop the same image more than once?</h3>
+            <p>Yes. After a crop is created, the selection clears and you can drag a new crop box on the same uploaded image.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      if (!nav || !toggle || !menu) return;
+
+      const syncNav = (open) => {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      toggle.addEventListener("click", () => {
+        syncNav(!nav.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 761) syncNav(false);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 761) syncNav(false);
+      });
+    })();
+  </script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const cropXInput = document.getElementById("cropXInput");
+    const cropYInput = document.getElementById("cropYInput");
+    const cropWidthInput = document.getElementById("cropWidthInput");
+    const cropHeightInput = document.getElementById("cropHeightInput");
+    const cropBtn = document.getElementById("cropBtn");
+    const statusEl = document.getElementById("status");
+    const fileList = document.getElementById("fileList");
+    const cropHint = document.getElementById("cropHint");
+    const cropSurface = document.getElementById("cropSurface");
+    const cropPreviewImage = document.getElementById("cropPreviewImage");
+    const cropOverlay = document.getElementById("cropOverlay");
+    const cropSelection = document.getElementById("cropSelection");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const previewGrid = document.getElementById("previewGrid");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+    const shapeCards = Array.from(document.querySelectorAll(".shapeCard"));
+    const shapeInputs = Array.from(document.querySelectorAll('input[name="cropShape"]'));
+
+    let selectedFile = null;
+    let sourceImage = null;
+    let croppedResult = null;
+    let cropShape = "rect";
+    let suppressInputSync = false;
+    let activePointer = null;
+    let interactionMode = null;
+    let startPoint = null;
+    let startRect = null;
+    const minCropSize = 24;
+    const cropRect = { x: 0, y: 0, width: 0, height: 0 };
+
+    function setStatus(message = "", type = "") {
+      statusEl.textContent = message;
+      statusEl.className = "status";
+      if (type === "success") statusEl.classList.add("status--success");
+      if (type === "error") statusEl.classList.add("status--error");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getBaseName(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+    }
+
+    function clearSourceImage() {
+      if (sourceImage && sourceImage._objectUrl) {
+        URL.revokeObjectURL(sourceImage._objectUrl);
+      }
+      sourceImage = null;
+    }
+
+    function clearPreviousResult() {
+      if (croppedResult && croppedResult.previewUrl) {
+        URL.revokeObjectURL(croppedResult.previewUrl);
+      }
+      croppedResult = null;
+      previewGrid.innerHTML = "";
+      resultsPanel.classList.remove("is-visible");
+      downloadBtn.disabled = true;
+      saveToMyImagesBtn.disabled = true;
+    }
+
+    function updateButtons() {
+      const values = [
+        Number(cropXInput.value),
+        Number(cropYInput.value),
+        Number(cropWidthInput.value),
+        Number(cropHeightInput.value)
+      ];
+      const valid = values.every((value, index) => Number.isFinite(value) && value >= (index < 2 ? 0 : 1));
+      cropBtn.disabled = !selectedFile || !sourceImage || !valid;
+      downloadBtn.disabled = !croppedResult;
+      saveToMyImagesBtn.disabled = !croppedResult;
+    }
+
+    function updateShapeSelection() {
+      shapeCards.forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.shape === cropShape);
+      });
+      cropSelection.classList.toggle("is-circle", cropShape === "circle");
+    }
+
+    function getDisplayMetrics() {
+      if (!sourceImage || !cropPreviewImage) return null;
+      return {
+        displayWidth: cropPreviewImage.clientWidth,
+        displayHeight: cropPreviewImage.clientHeight,
+        scaleX: cropPreviewImage.clientWidth / sourceImage.naturalWidth,
+        scaleY: cropPreviewImage.clientHeight / sourceImage.naturalHeight
+      };
+    }
+
+    function syncInputsFromCropRect() {
+      suppressInputSync = true;
+      cropXInput.value = String(Math.round(cropRect.x));
+      cropYInput.value = String(Math.round(cropRect.y));
+      cropWidthInput.value = String(Math.round(cropRect.width));
+      cropHeightInput.value = String(Math.round(cropRect.height));
+      suppressInputSync = false;
+      updateCropHint();
+      updateButtons();
+    }
+
+    function clampCropRect() {
+      if (!sourceImage) return;
+      cropRect.width = Math.max(minCropSize, Math.min(cropRect.width, sourceImage.naturalWidth));
+      cropRect.height = Math.max(minCropSize, Math.min(cropRect.height, sourceImage.naturalHeight));
+      cropRect.x = Math.max(0, Math.min(cropRect.x, sourceImage.naturalWidth - cropRect.width));
+      cropRect.y = Math.max(0, Math.min(cropRect.y, sourceImage.naturalHeight - cropRect.height));
+    }
+
+    function applyRectToSelection() {
+      if (!sourceImage) {
+        cropSelection.hidden = true;
+        return;
+      }
+      clampCropRect();
+      const metrics = getDisplayMetrics();
+      if (!metrics) return;
+      cropSelection.hidden = false;
+      cropSelection.style.left = `${cropRect.x * metrics.scaleX}px`;
+      cropSelection.style.top = `${cropRect.y * metrics.scaleY}px`;
+      cropSelection.style.width = `${cropRect.width * metrics.scaleX}px`;
+      cropSelection.style.height = `${cropRect.height * metrics.scaleY}px`;
+      cropSelection.classList.toggle("is-circle", cropShape === "circle");
+      syncInputsFromCropRect();
+    }
+
+    function setCropRect(nextRect) {
+      cropRect.x = nextRect.x;
+      cropRect.y = nextRect.y;
+      cropRect.width = nextRect.width;
+      cropRect.height = nextRect.height;
+      applyRectToSelection();
+    }
+
+    function resetCropSelectionState() {
+      cropRect.x = 0;
+      cropRect.y = 0;
+      cropRect.width = 0;
+      cropRect.height = 0;
+      cropSelection.hidden = true;
+      suppressInputSync = true;
+      cropXInput.value = "0";
+      cropYInput.value = "0";
+      cropWidthInput.value = "0";
+      cropHeightInput.value = "0";
+      suppressInputSync = false;
+      activePointer = null;
+      interactionMode = null;
+      startPoint = null;
+      startRect = null;
+      cropOverlay.classList.remove("is-dragging");
+      updateCropHint();
+      updateButtons();
+    }
+
+    function getPointInImage(evt) {
+      const rect = cropOverlay.getBoundingClientRect();
+      const metrics = getDisplayMetrics();
+      if (!metrics) return null;
+      const localX = Math.max(0, Math.min(evt.clientX - rect.left, metrics.displayWidth));
+      const localY = Math.max(0, Math.min(evt.clientY - rect.top, metrics.displayHeight));
+      return {
+        x: localX / metrics.scaleX,
+        y: localY / metrics.scaleY
+      };
+    }
+
+    function getHandleFromTarget(target) {
+      return target && target.dataset ? target.dataset.handle || null : null;
+    }
+
+    function pointInsideRect(point) {
+      return point.x >= cropRect.x &&
+        point.x <= cropRect.x + cropRect.width &&
+        point.y >= cropRect.y &&
+        point.y <= cropRect.y + cropRect.height;
+    }
+
+    function updateRectFromInteraction(point) {
+      if (!sourceImage || !startPoint || !startRect || !interactionMode) return;
+
+      if (interactionMode === "draw") {
+        const x1 = Math.max(0, Math.min(startPoint.x, point.x));
+        const y1 = Math.max(0, Math.min(startPoint.y, point.y));
+        const x2 = Math.min(sourceImage.naturalWidth, Math.max(startPoint.x, point.x));
+        const y2 = Math.min(sourceImage.naturalHeight, Math.max(startPoint.y, point.y));
+        setCropRect({
+          x: x1,
+          y: y1,
+          width: Math.max(minCropSize, x2 - x1),
+          height: Math.max(minCropSize, y2 - y1)
+        });
+        return;
+      }
+
+      if (interactionMode === "move") {
+        setCropRect({
+          x: startRect.x + (point.x - startPoint.x),
+          y: startRect.y + (point.y - startPoint.y),
+          width: startRect.width,
+          height: startRect.height
+        });
+        return;
+      }
+
+      const nextRect = {
+        x: startRect.x,
+        y: startRect.y,
+        width: startRect.width,
+        height: startRect.height
+      };
+
+      if (interactionMode.includes("e")) {
+        nextRect.width = Math.max(minCropSize, startRect.width + (point.x - startPoint.x));
+      }
+      if (interactionMode.includes("s")) {
+        nextRect.height = Math.max(minCropSize, startRect.height + (point.y - startPoint.y));
+      }
+      if (interactionMode.includes("w")) {
+        const nextX = Math.min(startRect.x + startRect.width - minCropSize, startRect.x + (point.x - startPoint.x));
+        nextRect.x = Math.max(0, nextX);
+        nextRect.width = startRect.width + (startRect.x - nextRect.x);
+      }
+      if (interactionMode.includes("n")) {
+        const nextY = Math.min(startRect.y + startRect.height - minCropSize, startRect.y + (point.y - startPoint.y));
+        nextRect.y = Math.max(0, nextY);
+        nextRect.height = startRect.height + (startRect.y - nextRect.y);
+      }
+
+      setCropRect(nextRect);
+    }
+
+    function renderFileInfo() {
+      fileList.innerHTML = "";
+      if (!selectedFile || !sourceImage) return;
+
+      const item = document.createElement("div");
+      item.className = "fileChip";
+      item.innerHTML = `
+        <div style="min-width:0;">
+          <div class="fileChip__name">${selectedFile.name}</div>
+          <div class="fileChip__meta">${formatBytes(selectedFile.size)} • ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}</div>
+        </div>
+      `;
+      fileList.appendChild(item);
+    }
+
+    function updateCropHint() {
+      if (!sourceImage) {
+        cropHint.textContent = "Upload an image to see available crop dimensions.";
+        return;
+      }
+
+      const x = Number(cropXInput.value) || 0;
+      const y = Number(cropYInput.value) || 0;
+      const width = Number(cropWidthInput.value) || 0;
+      const height = Number(cropHeightInput.value) || 0;
+      const maxWidth = Math.max(0, sourceImage.naturalWidth - x);
+      const maxHeight = Math.max(0, sourceImage.naturalHeight - y);
+
+      cropHint.textContent = `Original: ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}px. From this position, the largest valid crop is ${maxWidth} × ${maxHeight}px. Current crop: ${width} × ${height}px.`;
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`Could not load ${file.name}`));
+        };
+
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Crop failed."));
+        }, mimeType, quality);
+      });
+    }
+
+    function getOutputMimeType(file) {
+      if (cropShape === "circle") return "image/png";
+      if (file.type === "image/jpeg") return "image/jpeg";
+      if (file.type === "image/webp") return "image/webp";
+      return "image/png";
+    }
+
+    function setDefaultCropValues() {
+      if (!sourceImage) return;
+      const width = Math.max(minCropSize, Math.round(sourceImage.naturalWidth * .75));
+      const height = Math.max(minCropSize, Math.round(sourceImage.naturalHeight * .75));
+      setCropRect({
+        x: Math.round((sourceImage.naturalWidth - width) / 2),
+        y: Math.round((sourceImage.naturalHeight - height) / 2),
+        width,
+        height
+      });
+    }
+
+    async function cropImage() {
+      if (!selectedFile || !sourceImage) {
+        setStatus("Please upload an image first.", "error");
+        return;
+      }
+
+      const cropX = Math.floor(Number(cropXInput.value));
+      const cropY = Math.floor(Number(cropYInput.value));
+      const cropWidth = Math.floor(Number(cropWidthInput.value));
+      const cropHeight = Math.floor(Number(cropHeightInput.value));
+
+      if (![cropX, cropY, cropWidth, cropHeight].every(Number.isFinite)) {
+        setStatus("Enter valid crop values.", "error");
+        return;
+      }
+
+      if (cropX < 0 || cropY < 0 || cropWidth < 1 || cropHeight < 1) {
+        setStatus("Crop values must stay within valid positive ranges.", "error");
+        return;
+      }
+
+      if (cropX + cropWidth > sourceImage.naturalWidth || cropY + cropHeight > sourceImage.naturalHeight) {
+        setStatus("The crop area extends beyond the image bounds. Adjust the values and try again.", "error");
+        return;
+      }
+
+      clearPreviousResult();
+
+      const mimeType = getOutputMimeType(selectedFile);
+      let outputWidth = cropWidth;
+      let outputHeight = cropHeight;
+      let sourceX = cropX;
+      let sourceY = cropY;
+      let sourceWidth = cropWidth;
+      let sourceHeight = cropHeight;
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = outputWidth;
+      canvas.height = outputHeight;
+
+      if (mimeType === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outputWidth, outputHeight);
+      }
+
+      if (cropShape === "circle") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(outputWidth / 2, outputHeight / 2, outputWidth / 2, outputHeight / 2, 0, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+      }
+
+      ctx.drawImage(
+        sourceImage,
+        sourceX,
+        sourceY,
+        sourceWidth,
+        sourceHeight,
+        0,
+        0,
+        outputWidth,
+        outputHeight
+      );
+
+      if (cropShape === "circle") {
+        ctx.restore();
+      }
+
+      const blob = await canvasToBlob(
+        canvas,
+        mimeType,
+        mimeType === "image/png" ? undefined : 0.92
+      );
+
+      const extensionMap = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+
+      const previewUrl = URL.createObjectURL(blob);
+      const shapeLabel = cropShape === "circle" ? "oval-cropped" : "cropped";
+      croppedResult = {
+        blob,
+        previewUrl,
+        outputName: `${getBaseName(selectedFile.name)}-${shapeLabel}.${extensionMap[mimeType] || "png"}`,
+        originalSize: selectedFile.size,
+        croppedSize: blob.size,
+        dimensions: `${outputWidth} × ${outputHeight}`
+      };
+
+      const card = document.createElement("article");
+      card.className = "previewCard";
+      card.innerHTML = `
+        <div class="previewImageWrap">
+          <img src="${previewUrl}" alt="${croppedResult.outputName}">
+        </div>
+        <div class="previewCard__body">
+          <h3 class="previewCard__title">${croppedResult.outputName}</h3>
+          <p class="previewCard__meta">
+            Original: ${formatBytes(croppedResult.originalSize)}<br>
+            ${cropShape === "circle" ? "Circle crop" : "Cropped"}: ${formatBytes(croppedResult.croppedSize)}<br>
+            Size: ${croppedResult.dimensions}
+          </p>
+        </div>
+      `;
+
+      previewGrid.appendChild(card);
+      resultsPanel.classList.add("is-visible");
+      resetCropSelectionState();
+      updateButtons();
+      setStatus("Image cropped successfully. Drag a new box if you want to crop again.", "success");
+    }
+
+    imageInput.addEventListener("change", async () => {
+      const file = imageInput.files && imageInput.files[0];
+      clearPreviousResult();
+      clearSourceImage();
+
+      if (!file || !file.type.startsWith("image/")) {
+        selectedFile = null;
+        fileList.innerHTML = "";
+        cropSurface.hidden = true;
+        updateCropHint();
+        updateButtons();
+        setStatus("");
+        return;
+      }
+
+      try {
+        const { img, url } = await loadImage(file);
+        selectedFile = file;
+        sourceImage = img;
+        sourceImage._objectUrl = url;
+        cropPreviewImage.src = url;
+        cropSurface.hidden = false;
+        await cropPreviewImage.decode().catch(() => {});
+        renderFileInfo();
+        setDefaultCropValues();
+        setStatus("Image loaded. A starter crop box is ready. Move or resize it, or drag a new box on the image.", "success");
+      } catch (error) {
+        selectedFile = null;
+        fileList.innerHTML = "";
+        cropSurface.hidden = true;
+        updateCropHint();
+        updateButtons();
+        setStatus("Could not load that image.", "error");
+      }
+    });
+
+    [cropXInput, cropYInput, cropWidthInput, cropHeightInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        if (!sourceImage || suppressInputSync) return;
+        clearPreviousResult();
+        setCropRect({
+          x: Number(cropXInput.value) || 0,
+          y: Number(cropYInput.value) || 0,
+          width: Number(cropWidthInput.value) || minCropSize,
+          height: Number(cropHeightInput.value) || minCropSize
+        });
+      });
+    });
+
+    shapeInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        cropShape = input.value;
+        updateShapeSelection();
+        clearPreviousResult();
+      });
+    });
+
+    shapeCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const input = card.querySelector('input[name="cropShape"]');
+        if (!input) return;
+        input.checked = true;
+        cropShape = input.value;
+        updateShapeSelection();
+        clearPreviousResult();
+      });
+    });
+
+    cropOverlay.addEventListener("pointerdown", (evt) => {
+      if (!sourceImage) return;
+      const point = getPointInImage(evt);
+      if (!point) return;
+
+      clearPreviousResult();
+      activePointer = evt.pointerId;
+      startPoint = point;
+      startRect = { ...cropRect };
+      interactionMode = getHandleFromTarget(evt.target);
+
+      if (!interactionMode) {
+        interactionMode = pointInsideRect(point) && !cropSelection.hidden ? "move" : "draw";
+        if (interactionMode === "draw") {
+          setCropRect({ x: point.x, y: point.y, width: minCropSize, height: minCropSize });
+          startRect = { ...cropRect };
+          startPoint = point;
+        }
+      }
+
+      cropOverlay.classList.add("is-dragging");
+      cropOverlay.setPointerCapture(evt.pointerId);
+      evt.preventDefault();
+    });
+
+    cropOverlay.addEventListener("pointermove", (evt) => {
+      if (activePointer === null || evt.pointerId !== activePointer) return;
+      const point = getPointInImage(evt);
+      if (!point) return;
+      updateRectFromInteraction(point);
+      evt.preventDefault();
+    });
+
+    function stopInteraction(evt) {
+      if (activePointer === null || (evt.pointerId !== undefined && evt.pointerId !== activePointer)) return;
+      cropOverlay.classList.remove("is-dragging");
+      try {
+        if (evt.pointerId !== undefined) cropOverlay.releasePointerCapture(evt.pointerId);
+      } catch (error) {}
+      activePointer = null;
+      interactionMode = null;
+      startPoint = null;
+      startRect = null;
+    }
+
+    cropOverlay.addEventListener("pointerup", stopInteraction);
+    cropOverlay.addEventListener("pointercancel", stopInteraction);
+
+    window.addEventListener("resize", () => {
+      if (sourceImage) applyRectToSelection();
+    });
+
+    cropBtn.addEventListener("click", async () => {
+      try {
+        await cropImage();
+      } catch (error) {
+        console.error(error);
+        setStatus("Something went wrong while cropping the image. Please try again.", "error");
+      }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!croppedResult) {
+        setStatus("Crop an image first.", "error");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = croppedResult.previewUrl;
+      link.download = croppedResult.outputName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setStatus("Your cropped image download has started.", "success");
+    });
+
+    saveToMyImagesBtn.addEventListener("click", async () => {
+      if (!croppedResult || !window.myImagesBucket) {
+        setStatus("Crop an image first.", "error");
+        return;
+      }
+
+      try {
+        await window.myImagesBucket.addImage({
+          blob: croppedResult.blob,
+          name: croppedResult.outputName,
+          type: croppedResult.blob.type
+        });
+        setStatus("Added to My Images.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not add that image to My Images.", "error");
+      }
+    });
+
+    updateShapeSelection();
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

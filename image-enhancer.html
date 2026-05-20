@@ -1,0 +1,3904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Enhancer | Improve Image Clarity Online</title>
+  <meta name="description" content="Enhance images with The Best Image Editor. Improve clarity, polish details, and prepare photos for cleaner web, product, portfolio, and social media use." />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/image-enhancer.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Enhancer | Enhance Images Online" />
+  <meta name="twitter:description" content="Enhance images with multiple effects, text, color inversion, and more." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Enhancer | Improve Image Clarity Online" />
+  <meta property="og:description" content="Improve image clarity, polish details, and prepare photos for cleaner web, product, portfolio, and social media use." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/image-enhancer.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@400;700&family=DM+Sans:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=Lato:wght@400;700;900&family=Lobster&family=Montserrat:wght@400;600;700;800&family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;600;700;800&family=Oswald:wght@400;700&family=Pacifico&family=Playfair+Display:wght@400;700;900&family=Poppins:wght@400;600;700;800&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+      --sticky-preview-top:84px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+    .siteNav.is-open .siteNav__toggleBars::before{ top:5px; transform:rotate(45deg); }
+    .siteNav.is-open .siteNav__toggleBars span{ opacity:0; }
+    .siteNav.is-open .siteNav__toggleBars::after{ top:5px; transform:rotate(-45deg); }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{ display:flex; }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 761px){
+      .siteNav__inner{
+        padding:12px 22px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+      }
+
+      .siteNav__toggle{ display:none; }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel--stickyPreview{
+      overflow:visible;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:24px;
+      background:#fff;
+    }
+
+    .heroTitle{ text-align:left; }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{ min-width:0; }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p,
+    .toolIntro{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .btn{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font:inherit;
+      font-weight:800;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, transform .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    input[type="file"]{
+      position:absolute;
+      inline-size:1px;
+      block-size:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .nativeFileButton{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .nativeFileButton input[type="file"]{
+      position:absolute;
+      inset:0;
+      inline-size:100%;
+      block-size:100%;
+      opacity:0;
+      pointer-events:auto;
+      cursor:pointer;
+      z-index:2;
+      font-size:100px;
+    }
+
+    .uploadBox{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius);
+      background:var(--soft-2);
+      padding:18px;
+      display:grid;
+      gap:16px;
+      overflow:visible;
+    }
+
+    .uploadBox h2,
+    .workspaceCard h2{
+      margin:0 0 8px;
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .panel__head h2{
+      font-weight:1000;
+      letter-spacing:-.02em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .uploadBox p,
+    .workspaceCard p,
+    .miniNote,
+    .fileMeta{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .miniNote,
+    .fileMeta{
+      font-size:.9rem;
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+
+    .enhancerWorkspace{
+      display:grid;
+      grid-template-columns:minmax(0, 1.08fr) minmax(300px, .92fr);
+      grid-template-areas:
+        "preview controls"
+        "preview text"
+        "previewActions text";
+      gap:16px;
+      align-items:start;
+    }
+
+    .previewImageWrap{ grid-area:preview; }
+    .mobilePreviewActions{ grid-area:previewActions; }
+
+    .enhancementControlsSection{
+      grid-area:controls;
+    }
+
+    .textToolsSection{
+      grid-area:text;
+    }
+
+    .workspaceCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .mobileDisclosure{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      overflow:hidden;
+    }
+
+    .mobileDisclosure__toggle{
+      width:100%;
+      border:0;
+      border-bottom:1px solid transparent;
+      background:#fff;
+      color:var(--text);
+      padding:16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      font:inherit;
+      font-weight:950;
+      font-size:1rem;
+      text-align:left;
+      cursor:pointer;
+    }
+
+    .mobileDisclosure__toggle:active{
+      transform:translateY(1px);
+    }
+
+    .mobileDisclosure__title{
+      display:grid;
+      gap:4px;
+    }
+
+    .mobileDisclosure__title strong{
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .mobileDisclosure__title span{
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.35;
+      font-weight:700;
+    }
+
+    .mobileDisclosure__icon{
+      width:14px;
+      height:14px;
+      position:relative;
+      flex:0 0 14px;
+    }
+
+    .mobileDisclosure__icon::before,
+    .mobileDisclosure__icon::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:14px;
+      height:2px;
+      border-radius:999px;
+      background:var(--brand);
+      transform:translate(-50%, -50%);
+      transition:transform .18s ease, opacity .18s ease;
+    }
+
+    .mobileDisclosure__icon::after{
+      transform:translate(-50%, -50%) rotate(90deg);
+    }
+
+    .mobileDisclosure.is-open .mobileDisclosure__toggle{
+      border-bottom-color:var(--line);
+      background:var(--soft-2);
+    }
+
+    .mobileDisclosure.is-open .mobileDisclosure__icon::after{
+      opacity:0;
+      transform:translate(-50%, -50%) rotate(90deg) scale(.65);
+    }
+
+    .mobileDisclosure__body{
+      display:grid;
+      gap:0;
+    }
+
+    .controlsGrid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      align-items:stretch;
+    }
+
+    .adjustmentPicker{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:8px;
+    }
+
+    .adjustmentBtn{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft);
+      color:var(--text);
+      cursor:pointer;
+      padding:9px 11px;
+      font:inherit;
+      font-size:.84rem;
+      font-weight:900;
+      text-align:left;
+      transition:background-color .15s ease, color .15s ease, transform .15s ease, border-color .15s ease;
+    }
+
+    .adjustmentBtn:hover{
+      background:#e3ebff;
+    }
+
+    .adjustmentBtn.is-active{
+      background:var(--brand);
+      border-color:var(--brand);
+      color:#fff;
+    }
+
+    .adjustmentBtn:active{
+      transform:translateY(1px);
+    }
+
+    .sharedSliderCard{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      padding:12px;
+      display:grid;
+      gap:10px;
+    }
+
+    .sharedSliderCard__top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .sharedSliderCard__title{
+      margin:0;
+      font-size:.96rem;
+      font-weight:950;
+      line-height:1.2;
+    }
+
+    .sharedSliderCard__note{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.85rem;
+      line-height:1.45;
+    }
+
+    .effectAuxField[hidden]{
+      display:none;
+    }
+
+    .field{
+      display:grid;
+      gap:6px;
+    }
+
+    .field label{
+      font-size:.92rem;
+      font-weight:900;
+    }
+
+    .field input[type="range"]{
+      width:100%;
+      accent-color:var(--brand);
+    }
+
+    .field select,
+    .field input[type="color"]{
+      width:100%;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      color:var(--text);
+      font:inherit;
+      font-weight:700;
+      padding:11px 12px;
+    }
+
+    .field input[type="color"]{
+      min-height:46px;
+      padding:4px;
+      cursor:pointer;
+    }
+
+    .textOverlayPanel{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      padding:12px;
+      display:grid;
+      gap:10px;
+    }
+
+    .textOverlayPanel__title{
+      margin:0;
+      font-size:.98rem;
+      font-weight:950;
+      line-height:1.25;
+    }
+
+    .textOverlayControls{
+      display:grid;
+      gap:12px;
+      align-items:start;
+    }
+
+    .textControlGroup{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px;
+      padding-top:12px;
+      border-top:1px solid rgba(15, 15, 15, .12);
+    }
+
+    .textControlGroup:first-child{
+      padding-top:0;
+      border-top:0;
+    }
+
+    .textControlGroup__title{
+      grid-column:1 / -1;
+      margin:0;
+      color:var(--muted);
+      font-size:.76rem;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      line-height:1.2;
+    }
+
+    .textLayerToolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+
+    .textMoveGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:8px;
+      max-width:240px;
+    }
+
+    .textMoveGrid .btn{
+      min-height:40px;
+      padding:8px 10px;
+      font-size:.84rem;
+      touch-action:manipulation;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    .textLayerHint{
+      margin:0;
+      color:var(--muted);
+      font-size:.8rem;
+      line-height:1.35;
+    }
+
+    .textLayerList{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .textLayerChip{
+      border:1.5px solid var(--line);
+      border-radius:999px;
+      background:var(--soft);
+      color:var(--text);
+      padding:6px 10px;
+      font:inherit;
+      font-size:.8rem;
+      font-weight:900;
+      cursor:pointer;
+      transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .textOverlayPanel .field{
+      gap:4px;
+    }
+
+    .textOverlayPanel .field label{
+      font-size:.8rem;
+      line-height:1.2;
+    }
+
+    .textOverlayPanel .field select,
+    .textOverlayPanel .field input[type="color"],
+    .textOverlayPanel .field textarea{
+      padding:8px 10px;
+      font-size:.84rem;
+    }
+
+    .textOverlayPanel .field input[type="color"]{
+      min-height:38px;
+      padding:3px;
+    }
+
+    .textOverlayPanel .field textarea{
+      width:100%;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      color:var(--text);
+      font:inherit;
+      resize:vertical;
+      min-height:88px;
+    }
+
+    .textOverlayPanel .valueLine{
+      font-size:.76rem;
+    }
+
+    .textLayerChip.is-active{
+      background:var(--brand);
+      border-color:var(--brand);
+      color:#fff;
+    }
+
+    .inlineToggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-height:42px;
+      padding:9px 11px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft);
+      font-weight:900;
+      font-size:.9rem;
+      line-height:1.25;
+      cursor:pointer;
+    }
+
+    .toggleRow{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .inlineToggle input{
+      width:18px;
+      height:18px;
+      accent-color:var(--brand);
+    }
+
+    .valueLine{
+      color:var(--muted);
+      font-size:.84rem;
+      font-weight:700;
+    }
+
+    .status{
+      min-height:1.4em;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.45;
+    }
+
+    .status--success{ color:#1f7a39; }
+    .status--error{ color:#a12626; }
+
+    .previewImageWrap{
+      min-height:0;
+      padding:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      align-self:start;
+      position:sticky;
+      top:calc(var(--sticky-preview-top) + 12px);
+      z-index:220;
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:
+        linear-gradient(45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(-45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(-45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(#e6e6e6, #e6e6e6);
+    }
+
+    .previewImageWrap.is-empty{
+      min-height:520px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .previewStage{
+      position:relative;
+      display:inline-block;
+      max-width:100%;
+      max-height:min(64vh, calc(100vh - var(--sticky-preview-top) - 32px));
+      line-height:0;
+    }
+
+    .previewImageWrap canvas{
+      max-width:100%;
+      max-height:min(64vh, calc(100vh - var(--sticky-preview-top) - 32px));
+      display:block;
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .previewImageWrap canvas[hidden]{
+      display:none;
+    }
+
+    .previewImageWrap canvas.has-text-overlay{
+      cursor:grab;
+      touch-action:none;
+    }
+
+    .previewImageWrap canvas.is-dragging-text{
+      cursor:grabbing;
+    }
+
+    .textOverlayLayer{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    .textOverlayItem{
+      position:absolute;
+      min-width:44px;
+      max-width:min(80%, 520px);
+      padding:4px 8px;
+      border-radius:10px;
+      outline:none;
+      border:1.5px dashed transparent;
+      cursor:grab;
+      line-height:1.18;
+      white-space:pre-wrap;
+      word-break:break-word;
+      pointer-events:auto;
+      user-select:text;
+      -webkit-user-select:text;
+      touch-action:none;
+    }
+
+    .textOverlayItem.is-active{
+      border-color:rgba(17, 17, 17, .4);
+      background:rgba(255, 255, 255, .14);
+    }
+
+    .textOverlayItem.is-dragging{
+      cursor:grabbing;
+    }
+
+    .textOverlayItem:empty::before{
+      content:"Type here";
+      color:rgba(255, 255, 255, .82);
+    }
+
+    .mobilePreviewActions{
+      display:none;
+    }
+
+    .mobileOnly{
+      display:none;
+    }
+
+    .desktopOnly{
+      display:inherit;
+    }
+
+    .mobileTextModal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15, 15, 15, .42);
+      z-index:4000;
+    }
+
+    .mobileTextModal.is-open{
+      display:flex;
+    }
+
+    .mobileTextModal__dialog{
+      width:min(100%, 560px);
+      border:1.5px solid var(--line);
+      border-radius:24px;
+      background:#fff;
+      overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,.16);
+    }
+
+    .mobileTextModal__head,
+    .mobileTextModal__foot{
+      padding:14px 16px;
+      background:var(--soft-2);
+      border-bottom:1px solid var(--line);
+    }
+
+    .mobileTextModal__foot{
+      border-bottom:0;
+      border-top:1px solid var(--line);
+    }
+
+    .mobileTextModal__head strong{
+      display:block;
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .mobileTextModal__head span{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.35;
+      font-weight:700;
+    }
+
+    .mobileTextModal__body{
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .mobileTextModal__body textarea{
+      width:100%;
+      min-height:140px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      color:var(--text);
+      font:inherit;
+      padding:12px 14px;
+      resize:vertical;
+    }
+
+    .previewPlaceholder{
+      color:var(--muted);
+      font-size:1rem;
+      font-weight:800;
+      text-align:center;
+      line-height:1.45;
+      width:min(100%, 680px);
+      min-height:360px;
+      padding:22px;
+      border-radius:12px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(15, 15, 15, .08);
+    }
+
+    .previewPlaceholder[hidden]{
+      display:none;
+    }
+
+    .previewMeta{
+      margin:0;
+      color:var(--muted);
+      font-size:.9rem;
+      line-height:1.45;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+    }
+
+    .infoCard h3{
+      margin:0 0 8px;
+      font-size:1rem;
+      font-weight:900;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:.94rem;
+    }
+
+    @media (max-width: 760px){
+      .app{ padding:14px; }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{ width:60px; }
+      .heroBrand__placeholder{ font-size:.76rem; }
+
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p,
+      .toolIntro{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .enhancerWorkspace,
+      .controlsGrid,
+      .helperGrid{
+        grid-template-columns:1fr;
+      }
+
+      .enhancerWorkspace{
+        grid-template-areas:
+          "preview"
+          "preview"
+          "previewActions"
+          "controls"
+          "text";
+      }
+
+      .textOverlayControls{
+        grid-template-columns:1fr;
+      }
+
+      .textControlGroup{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+
+      .previewImageWrap{
+        min-height:0;
+        padding:10px;
+        top:calc(var(--sticky-preview-top) + 10px);
+        z-index:260;
+      }
+
+      .previewImageWrap.is-empty{
+        min-height:320px;
+      }
+
+      .previewStage{
+        max-height:min(56vh, calc(100vh - var(--sticky-preview-top) - 28px));
+      }
+
+      .previewImageWrap canvas{
+        max-height:min(56vh, calc(100vh - var(--sticky-preview-top) - 28px));
+      }
+
+      .previewPlaceholder{
+        min-height:220px;
+      }
+
+      .mobilePreviewActions{
+        display:grid;
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+        gap:10px;
+      }
+
+      .mobileOnly{
+        display:inherit;
+      }
+
+      .desktopOnly{
+        display:none !important;
+      }
+
+      .mobileDisclosure{
+        margin-top:16px;
+      }
+
+      .mobileDisclosure:not(.is-open) .mobileDisclosure__body{
+        display:none;
+      }
+
+      .mobileDisclosure .workspaceCard,
+      .mobileDisclosure .textOverlayPanel{
+        border:0;
+        border-radius:0;
+        padding:16px;
+      }
+
+      .mobileTextModal{
+        padding:10px;
+      }
+    }
+
+    @media (min-width: 761px){
+      .mobileDisclosure{
+        border:0;
+        border-radius:0;
+        background:transparent;
+        overflow:visible;
+      }
+
+      .mobileDisclosure__toggle{
+        display:none;
+      }
+    }
+
+    @media (hover:none), (pointer:coarse){
+      .nativeFileButton{
+        display:block;
+        inline-size:100%;
+        max-inline-size:260px;
+        padding:0;
+        background:transparent;
+        border:0;
+        box-shadow:none;
+        overflow:visible;
+      }
+
+      .nativeFileButton > span{
+        display:none;
+      }
+
+      .nativeFileButton input[type="file"]{
+        position:static;
+        inline-size:100%;
+        block-size:auto;
+        opacity:1;
+        pointer-events:auto;
+        z-index:auto;
+        color:transparent;
+        font-size:16px;
+      }
+
+      .nativeFileButton input[type="file"]::file-selector-button,
+      .nativeFileButton input[type="file"]::-webkit-file-upload-button{
+        inline-size:100%;
+        min-block-size:46px;
+        margin:0;
+        border:1px solid var(--line);
+        border-radius:999px;
+        background:var(--soft);
+        color:var(--text);
+        font:inherit;
+        font-weight:900;
+        cursor:pointer;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Image Enhancer",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Enhance images in the browser with brightness, contrast, saturation, warmth, sharpness, black and white, inversion, and text overlay controls.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Brightness and contrast adjustments",
+      "Saturation and warmth controls",
+      "Sharpening",
+      "Black and white and invert options",
+      "Text overlays with color, font, position, opacity, and stroke"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Image Enhancer",
+        "url": "https://www.thebestimageeditor.com/image-enhancer.html",
+        "description": "Enhance images with browser-based color, clarity, black and white, inversion, and text overlay controls.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/image-enhancer.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/image-enhancer.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Enhancer",
+            "item": "https://www.thebestimageeditor.com/image-enhancer.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does The BEST Image Enhancer do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The BEST Image Enhancer helps adjust brightness, contrast, color, warmth, sharpness, black and white styling, color inversion, and optional text overlays from one browser-based tool."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the image enhancer replace professional retouching?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is designed for quick browser-based improvements and cleanup, not detailed professional retouching or AI reconstruction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save an enhanced image to My Images?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After enhancing an image, you can download it or add it to My Images so it can be used in another tool."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html" class="is-active">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Enhancer</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>Improve image clarity, polish details, and prepare photos for cleaner-looking web, product, portfolio, and social media use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stickyPreview">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2 style="margin:0 0 8px;">Enhance Image Details</h2>
+          <p class="toolIntro">Upload an image, adjust clarity and color, preview the result, then download it or save it to My Images. Add your edited image to My Images to keep editing with another tool.</p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="[for='imageInput']"></div>
+      </div>
+
+      <div class="panel__body">
+        <div class="uploadBox">
+          <div class="enhancerWorkspace">
+            <div class="previewImageWrap is-empty" id="previewImageWrap">
+              <div id="previewPlaceholder" class="previewPlaceholder">Upload an image to begin.</div>
+              <div class="previewStage" id="previewStage" hidden>
+                <canvas id="enhancedCanvas" hidden></canvas>
+                <div class="textOverlayLayer" id="textOverlayLayer" aria-label="Text on image"></div>
+              </div>
+            </div>
+            <div id="enhancedMeta" class="previewMeta" hidden aria-hidden="true">No image loaded yet.</div>
+            <div class="mobilePreviewActions" aria-label="Image actions on mobile">
+              <button id="mobileUploadBtn" class="btn" type="button">Upload Image</button>
+              <button id="mobileClearImageBtn" class="btn btn--light" type="button" disabled>Clear Image</button>
+              <button id="mobileResetBtn" class="btn btn--light" type="button" disabled>Reset Image</button>
+            </div>
+
+            <section class="mobileDisclosure enhancementControlsSection" data-mobile-disclosure data-default-open="false">
+              <button class="mobileDisclosure__toggle" type="button" aria-expanded="false">
+                <span class="mobileDisclosure__title">
+                  <strong>Enhancement Controls</strong>
+                  <span>Open brightness, poster, sketch, and save controls when you need them.</span>
+                </span>
+                <span class="mobileDisclosure__icon" aria-hidden="true"></span>
+              </button>
+              <div class="mobileDisclosure__body">
+                <div class="workspaceCard">
+                  <div>
+                    <h2>Enhancement Controls</h2>
+                    <p>Select a JPG, PNG, WEBP, or another common image file from your device.</p>
+                  </div>
+
+                  <div class="btnRow desktopOnly">
+                    <label id="chooseImageBtn" for="imageInput" class="btn nativeFileButton">
+                      <span>Upload Image</span>
+                      <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" />
+                    </label>
+                    <button id="resetBtn" class="btn btn--light" type="button" disabled>Reset Settings</button>
+                    <button id="clearImageBtn" class="btn btn--light" type="button" disabled>Clear Image</button>
+                  </div>
+
+                  <div id="fileMeta" class="fileMeta">No image loaded yet.</div>
+                  <div id="status" class="status" aria-live="polite"></div>
+
+                  <div class="controlsGrid" aria-label="Enhancement settings">
+                    <div class="field">
+                      <label>Choose Enhancement</label>
+                      <div class="adjustmentPicker" id="adjustmentPicker">
+                        <button class="adjustmentBtn is-active" type="button" data-adjustment="exposure">Exposure</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="brightness">Brightness</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="contrast">Contrast</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="highlights">Highlights</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="shadows">Shadows</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="saturation">Color</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="warmth">Warmth</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="sharpness">Sharpness</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="blur">Pixelate</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="sketch">Sketch</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="charcoal">Charcoal</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="ink">Ink</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="comicpop">Comic Pop</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="outline">Outline</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="vignette">Vignette</button>
+                        <button class="adjustmentBtn" type="button" data-adjustment="poster">Poster</button>
+                      </div>
+                    </div>
+
+                    <div class="sharedSliderCard">
+                      <div class="sharedSliderCard__top">
+                        <div>
+                          <p id="sharedAdjustmentLabel" class="sharedSliderCard__title">Exposure</p>
+                          <p id="sharedAdjustmentHint" class="sharedSliderCard__note">Brighten or darken the whole image evenly.</p>
+                        </div>
+                        <div class="valueLine"><span id="sharedAdjustmentValue">0</span><span id="sharedAdjustmentSuffix"></span></div>
+                      </div>
+                      <input id="sharedAdjustmentRange" type="range" min="-40" max="40" value="0" />
+                    </div>
+
+                    <div id="outlineColorField" class="field effectAuxField" hidden>
+                      <label for="outlineColorPicker">Outline Color</label>
+                      <input id="outlineColorPicker" type="color" value="#ffffff" />
+                      <small>Best with transparent PNG cutouts from the background remover or My Images.</small>
+                    </div>
+
+                    <div class="toggleRow">
+                      <div class="field">
+                        <label for="blackWhiteToggle">Style</label>
+                        <label class="inlineToggle">
+                          <input id="blackWhiteToggle" type="checkbox" />
+                          Black and white
+                        </label>
+                      </div>
+
+                      <div class="field">
+                        <label for="invertToggle">Effect</label>
+                        <label class="inlineToggle">
+                          <input id="invertToggle" type="checkbox" />
+                          Invert colors
+                        </label>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="btnRow">
+                    <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add to My Images</button>
+                    <button id="downloadBtn" class="btn" type="button" disabled>Download Image</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="mobileDisclosure textToolsSection" data-mobile-disclosure data-default-open="false">
+              <button class="mobileDisclosure__toggle" type="button" aria-expanded="false">
+                <span class="mobileDisclosure__title">
+                  <strong>Add Text to Image</strong>
+                  <span>Open the text tools without scrolling through the whole page.</span>
+                </span>
+                <span class="mobileDisclosure__icon" aria-hidden="true"></span>
+              </button>
+              <div class="mobileDisclosure__body">
+                <div class="textOverlayPanel" aria-label="Text overlay settings">
+                  <p class="textOverlayPanel__title">Add Text to Image</p>
+
+                  <div class="textLayerToolbar">
+                    <button id="addTextBtn" class="btn btn--light" type="button">Add Text</button>
+                    <button id="deleteTextBtn" class="btn btn--light" type="button" disabled>Delete Text</button>
+                  </div>
+
+                  <p class="textLayerHint">Click <strong>Add Text</strong>, then type directly on the image. You can drag each text layer and add as many as you want.</p>
+
+                  <div id="textLayerList" class="textLayerList" aria-label="Text layers"></div>
+
+                  <div class="field mobileOnly" hidden>
+                    <label for="mobileOverlayTextInput">Text Content</label>
+                    <textarea id="mobileOverlayTextInput" rows="3" placeholder="Type your text here"></textarea>
+                    <div class="textLayerToolbar">
+                      <button id="doneEditingTextBtn" class="btn btn--light" type="button">Done Editing Text</button>
+                    </div>
+                  </div>
+
+                  <div class="field mobileOnly">
+                    <label>Move Text</label>
+                    <div class="textMoveGrid" aria-label="Move selected text">
+                      <span></span>
+                      <button id="moveTextUpBtn" class="btn btn--light" type="button" disabled>Up</button>
+                      <span></span>
+                      <button id="moveTextLeftBtn" class="btn btn--light" type="button" disabled>Left</button>
+                      <button id="moveTextDownBtn" class="btn btn--light" type="button" disabled>Down</button>
+                      <button id="moveTextRightBtn" class="btn btn--light" type="button" disabled>Right</button>
+                    </div>
+                  </div>
+
+                  <div class="textOverlayControls">
+                    <div class="textControlGroup">
+                      <p class="textControlGroup__title">Text Style</p>
+
+                      <div class="field">
+                        <label for="overlayFontSelect">Font Style</label>
+                        <select id="overlayFontSelect">
+                          <option value="clean">Clean Sans</option>
+                          <option value="modern">Modern Roboto</option>
+                          <option value="serif">Elegant Serif</option>
+                          <option value="editorial">Editorial Serif</option>
+                          <option value="classic">Classic Book</option>
+                          <option value="display">Bold Display</option>
+                          <option value="headline">Tall Headline</option>
+                          <option value="condensed">Condensed Sans</option>
+                          <option value="inter">Inter</option>
+                          <option value="montserrat">Montserrat</option>
+                          <option value="opensans">Open Sans</option>
+                          <option value="lato">Lato</option>
+                          <option value="dmsans">DM Sans</option>
+                          <option value="poppins">Poppins</option>
+                          <option value="helvetica">Helvetica</option>
+                          <option value="playfair">Playfair Display</option>
+                          <option value="abril">Abril Fatface</option>
+                          <option value="handwritten">Handwritten</option>
+                          <option value="casual">Casual Marker</option>
+                          <option value="typewriter">Typewriter</option>
+                          <option value="rounded">Rounded</option>
+                          <option value="script">Script</option>
+                          <option value="signature">Signature Script</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlaySizeRange">Text Size</label>
+                        <input id="overlaySizeRange" type="range" min="10" max="120" value="48" />
+                        <div class="valueLine"><span id="overlaySizeValue">48</span></div>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayOpacityRange">Opacity</label>
+                        <input id="overlayOpacityRange" type="range" min="20" max="100" value="95" />
+                        <div class="valueLine"><span id="overlayOpacityValue">95</span>%</div>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayLineHeightRange">Line Height</label>
+                        <input id="overlayLineHeightRange" type="range" min="80" max="200" value="118" />
+                        <div class="valueLine"><span id="overlayLineHeightValue">118</span>%</div>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayColorPicker">Text Color</label>
+                        <input id="overlayColorPicker" type="color" value="#ffffff" />
+                      </div>
+                    </div>
+
+                    <div class="textControlGroup">
+                      <p class="textControlGroup__title">Stroke</p>
+
+                      <div class="field">
+                        <label for="overlayStrokeColorPicker">Stroke Color</label>
+                        <input id="overlayStrokeColorPicker" type="color" value="#000000" />
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayStrokeRange">Stroke</label>
+                        <input id="overlayStrokeRange" type="range" min="0" max="20" value="4" />
+                        <div class="valueLine"><span id="overlayStrokeValue">4</span> px</div>
+                      </div>
+                    </div>
+
+                    <div class="textControlGroup">
+                      <p class="textControlGroup__title">Shadow</p>
+
+                      <div class="field">
+                        <label for="overlayShadowColorPicker">Shadow Color</label>
+                        <input id="overlayShadowColorPicker" type="color" value="#000000" />
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayShadowRange">Distance</label>
+                        <input id="overlayShadowRange" type="range" min="0" max="24" value="0" />
+                        <div class="valueLine"><span id="overlayShadowValue">0</span> px</div>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayShadowDirectionRange">Direction</label>
+                        <input id="overlayShadowDirectionRange" type="range" min="0" max="360" value="45" />
+                        <div class="valueLine"><span id="overlayShadowDirectionValue">45</span> deg</div>
+                      </div>
+
+                      <div class="field">
+                        <label for="overlayShadowBlurRange">Blur</label>
+                        <input id="overlayShadowBlurRange" type="range" min="0" max="36" value="0" />
+                        <div class="valueLine"><span id="overlayShadowBlurValue">0</span> px</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="textLayerToolbar">
+                    <button id="textPanelSaveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add to My Images</button>
+                    <button id="textPanelDownloadBtn" class="btn" type="button" disabled>Download Image</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Why Use The BEST Image Enhancer?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Quick Detail Boost</h3>
+            <p>Use sharpening and contrast to make soft images look cleaner before posting, sharing, or using them in a design.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Simple Color Fixes</h3>
+            <p>Adjust brightness, saturation, and warmth without opening complicated photo editing software.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Reusable Results</h3>
+            <p>Download your enhanced file or save it to My Images so it can move into another tool in the editor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="image-enhancer-faq-title">
+      <div class="panel__head">
+        <h2 id="image-enhancer-faq-title" style="margin:0 0 8px;">The BEST Image Enhancer FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>What does The BEST Image Enhancer do?</h3>
+            <p>The BEST Image Enhancer helps adjust brightness, contrast, color, warmth, sharpness, black and white styling, color inversion, and optional text overlays from one browser-based tool.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Does the image enhancer replace professional retouching?</h3>
+            <p>No. It is designed for quick browser-based improvements and cleanup, not detailed professional retouching or AI reconstruction.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I save an enhanced image to My Images?</h3>
+            <p>Yes. After enhancing an image, you can download it or add it to My Images so it can be used in another tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mobileTextModal" class="mobileTextModal" aria-hidden="true">
+    <div class="mobileTextModal__dialog" role="dialog" aria-modal="true" aria-labelledby="mobileTextModalTitle">
+      <div class="mobileTextModal__head">
+        <strong id="mobileTextModalTitle">Edit Text</strong>
+        <span>Type your text here, then tap Done to return to the page.</span>
+      </div>
+      <div class="mobileTextModal__body">
+        <textarea id="mobileTextModalInput" rows="5" placeholder="Type your text here"></textarea>
+      </div>
+      <div class="mobileTextModal__foot">
+        <div class="textLayerToolbar">
+          <button id="mobileTextModalDoneBtn" class="btn" type="button">Done</button>
+          <button id="mobileTextModalCancelBtn" class="btn btn--light" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      if (!nav || !toggle || !menu) return;
+
+      const syncStickyOffset = () => {
+        document.documentElement.style.setProperty("--sticky-preview-top", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+      };
+
+      const syncNav = (open) => {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        window.requestAnimationFrame(syncStickyOffset);
+      };
+
+      toggle.addEventListener("click", () => {
+        syncNav(!nav.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 761) syncNav(false);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 761) syncNav(false);
+        syncStickyOffset();
+      });
+
+      window.addEventListener("load", syncStickyOffset);
+      syncStickyOffset();
+    })();
+  </script>
+  <script src="tool-session.js"></script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const clearImageBtn = document.getElementById("clearImageBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+    const statusEl = document.getElementById("status");
+    const fileMeta = document.getElementById("fileMeta");
+    const enhancedMeta = document.getElementById("enhancedMeta");
+    const previewImageWrap = document.getElementById("previewImageWrap");
+    const previewPlaceholder = document.getElementById("previewPlaceholder");
+    const previewStage = document.getElementById("previewStage");
+    const enhancedCanvas = document.getElementById("enhancedCanvas");
+    const enhancedCtx = enhancedCanvas.getContext("2d", { willReadFrequently:true });
+    const textOverlayLayer = document.getElementById("textOverlayLayer");
+    const mobileDisclosures = Array.from(document.querySelectorAll("[data-mobile-disclosure]"));
+    const mobileTextModal = document.getElementById("mobileTextModal");
+    const mobileTextModalInput = document.getElementById("mobileTextModalInput");
+    const mobileTextModalDoneBtn = document.getElementById("mobileTextModalDoneBtn");
+    const mobileTextModalCancelBtn = document.getElementById("mobileTextModalCancelBtn");
+    const addTextBtn = document.getElementById("addTextBtn");
+    const deleteTextBtn = document.getElementById("deleteTextBtn");
+    const textLayerList = document.getElementById("textLayerList");
+    const mobileOverlayTextInput = document.getElementById("mobileOverlayTextInput");
+    const mobileOverlayTextField = mobileOverlayTextInput ? mobileOverlayTextInput.closest(".field") : null;
+    const doneEditingTextBtn = document.getElementById("doneEditingTextBtn");
+    const moveTextUpBtn = document.getElementById("moveTextUpBtn");
+    const moveTextLeftBtn = document.getElementById("moveTextLeftBtn");
+    const moveTextDownBtn = document.getElementById("moveTextDownBtn");
+    const moveTextRightBtn = document.getElementById("moveTextRightBtn");
+    const textPanelSaveToMyImagesBtn = document.getElementById("textPanelSaveToMyImagesBtn");
+    const textPanelDownloadBtn = document.getElementById("textPanelDownloadBtn");
+    const mobileUploadBtn = document.getElementById("mobileUploadBtn");
+    const mobileClearImageBtn = document.getElementById("mobileClearImageBtn");
+    const mobileResetBtn = document.getElementById("mobileResetBtn");
+
+    const adjustmentConfig = {
+      exposure: { label: "Exposure", hint: "Brighten or darken the whole image evenly.", min: -40, max: 40, defaultValue: 0, suffix: "" },
+      brightness: { label: "Brightness", hint: "Lift or lower the base light level.", min: 70, max: 130, defaultValue: 100, suffix: "%" },
+      contrast: { label: "Contrast", hint: "Increase separation between light and dark areas.", min: 80, max: 150, defaultValue: 110, suffix: "%" },
+      highlights: { label: "Highlights", hint: "Recover or intensify the brightest areas.", min: -50, max: 50, defaultValue: 0, suffix: "" },
+      shadows: { label: "Shadows", hint: "Open up or deepen darker parts of the image.", min: -50, max: 50, defaultValue: 0, suffix: "" },
+      saturation: { label: "Color", hint: "Control how vivid or muted the colors look.", min: 70, max: 150, defaultValue: 108, suffix: "%" },
+      warmth: { label: "Warmth", hint: "Push the image cooler or warmer.", min: -40, max: 40, defaultValue: 0, suffix: "" },
+      sharpness: { label: "Sharpness", hint: "Boost edge definition and fine detail.", min: 0, max: 70, defaultValue: 24, suffix: "%" },
+      blur: { label: "Pixelate", hint: "Turn the image into larger color blocks for a playful retro digital look.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      sketch: { label: "Sketch", hint: "Turn detail and contrast into a pencil-style drawing effect.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      charcoal: { label: "Charcoal", hint: "Build darker sketch lines with smoky shading and rough paper texture.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      ink: { label: "Ink", hint: "Push lines toward bold high-contrast black illustration ink.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      comicpop: { label: "Comic Pop", hint: "Boost outlines and flatten tones into a bold illustrated comic look.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      outline: { label: "Outline", hint: "Add a sticker-style outline around transparent cutouts. Best with PNGs that already have transparent backgrounds.", min: 0, max: 100, defaultValue: 0, suffix: "%" },
+      vignette: { label: "Vignette", hint: "Darken the outer edges to draw focus inward.", min: 0, max: 60, defaultValue: 0, suffix: "%" },
+      poster: { label: "Poster", hint: "Reduce tones into bold color bands for a graphic illustrated look.", min: 0, max: 100, defaultValue: 0, suffix: "%" }
+    };
+
+    const adjustmentState = Object.fromEntries(
+      Object.entries(adjustmentConfig).map(([key, config]) => [key, config.defaultValue])
+    );
+
+    let activeAdjustment = "exposure";
+
+    const controls = {
+      sharedRange: document.getElementById("sharedAdjustmentRange"),
+      blackWhite: document.getElementById("blackWhiteToggle"),
+      invert: document.getElementById("invertToggle"),
+      outlineColor: document.getElementById("outlineColorPicker")
+    };
+
+    const adjustmentButtons = Array.from(document.querySelectorAll("[data-adjustment]"));
+
+    const sharedAdjustmentEls = {
+      label: document.getElementById("sharedAdjustmentLabel"),
+      hint: document.getElementById("sharedAdjustmentHint"),
+      value: document.getElementById("sharedAdjustmentValue"),
+      suffix: document.getElementById("sharedAdjustmentSuffix")
+    };
+
+    const textControls = {
+      font: document.getElementById("overlayFontSelect"),
+      size: document.getElementById("overlaySizeRange"),
+      opacity: document.getElementById("overlayOpacityRange"),
+      lineHeight: document.getElementById("overlayLineHeightRange"),
+      color: document.getElementById("overlayColorPicker"),
+      strokeColor: document.getElementById("overlayStrokeColorPicker"),
+      stroke: document.getElementById("overlayStrokeRange"),
+      shadowColor: document.getElementById("overlayShadowColorPicker"),
+      shadow: document.getElementById("overlayShadowRange"),
+      shadowDirection: document.getElementById("overlayShadowDirectionRange"),
+      shadowBlur: document.getElementById("overlayShadowBlurRange")
+    };
+
+    const textValueEls = {
+      size: document.getElementById("overlaySizeValue"),
+      opacity: document.getElementById("overlayOpacityValue"),
+      lineHeight: document.getElementById("overlayLineHeightValue"),
+      stroke: document.getElementById("overlayStrokeValue"),
+      shadow: document.getElementById("overlayShadowValue"),
+      shadowDirection: document.getElementById("overlayShadowDirectionValue"),
+      shadowBlur: document.getElementById("overlayShadowBlurValue")
+    };
+
+    let selectedFile = null;
+    let sourceImage = null;
+    let sourceObjectUrl = "";
+    let enhancedResult = null;
+    let renderQueued = false;
+    let textOverlays = [];
+    let selectedTextId = null;
+    let dragState = null;
+    let longPressDragState = null;
+    let mobileTextModalWasOpen = false;
+    let resizeSyncTimer = null;
+    const TOOL_SESSION_ID = "image-enhancer";
+    const ENHANCER_DRAFT_KEY = "the-best-image-enhancer-draft-v1";
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getBaseName(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+    }
+
+    function setStatus(message = "", type = "") {
+      statusEl.textContent = message;
+      statusEl.className = "status";
+      if (type === "success") statusEl.classList.add("status--success");
+      if (type === "error") statusEl.classList.add("status--error");
+    }
+
+    function clamp(value, min, max) {
+      if (max < min) return min;
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function getSettings() {
+      return {
+        exposure: adjustmentState.exposure,
+        brightness: adjustmentState.brightness,
+        contrast: adjustmentState.contrast,
+        highlights: adjustmentState.highlights,
+        shadows: adjustmentState.shadows,
+        saturation: adjustmentState.saturation,
+        warmth: adjustmentState.warmth,
+        sharpness: adjustmentState.sharpness,
+        blur: adjustmentState.blur,
+        sketch: adjustmentState.sketch,
+        charcoal: adjustmentState.charcoal,
+        ink: adjustmentState.ink,
+        comicpop: adjustmentState.comicpop,
+        outline: adjustmentState.outline,
+        vignette: adjustmentState.vignette,
+        poster: adjustmentState.poster,
+        outlineColor: controls.outlineColor.value,
+        blackWhite: controls.blackWhite.checked,
+        invert: controls.invert.checked
+      };
+    }
+
+    function createTextOverlay() {
+      return {
+        id: `text-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        text: "",
+        font: "clean",
+        size: 48,
+        opacity: 0.95,
+        lineHeight: 1.18,
+        color: "#ffffff",
+        strokeColor: "#000000",
+        stroke: 4,
+        shadowColor: "#000000",
+        shadow: 0,
+        shadowDirection: 45,
+        shadowBlur: 0,
+        xPct: 0.18,
+        yPct: 0.18
+      };
+    }
+
+    function getSelectedTextOverlay() {
+      return textOverlays.find((item) => item.id === selectedTextId) || null;
+    }
+
+    function ensureSelectedTextOverlay() {
+      if (!textOverlays.length) {
+        selectedTextId = null;
+        return null;
+      }
+      const selected = getSelectedTextOverlay();
+      if (selected) return selected;
+      selectedTextId = textOverlays[0].id;
+      return textOverlays[0];
+    }
+
+    function saveDraftState() {
+      try {
+        const draft = {
+          activeAdjustment,
+          adjustmentState,
+          outlineColor: controls.outlineColor.value,
+          blackWhite: controls.blackWhite.checked,
+          invert: controls.invert.checked,
+          textOverlays,
+          selectedTextId
+        };
+        window.localStorage.setItem(ENHANCER_DRAFT_KEY, JSON.stringify(draft));
+      } catch (error) {
+        console.warn("Could not save enhancer draft state.", error);
+      }
+    }
+
+    function loadDraftState() {
+      try {
+        const raw = window.localStorage.getItem(ENHANCER_DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        console.warn("Could not restore enhancer draft state.", error);
+        return null;
+      }
+    }
+
+    function clearDraftState() {
+      try {
+        window.localStorage.removeItem(ENHANCER_DRAFT_KEY);
+      } catch (error) {
+        console.warn("Could not clear enhancer draft state.", error);
+      }
+    }
+
+    function applyDraftState(draft) {
+      if (!draft || typeof draft !== "object") return;
+      if (draft.activeAdjustment && adjustmentConfig[draft.activeAdjustment]) {
+        activeAdjustment = draft.activeAdjustment;
+      }
+      if (draft.adjustmentState && typeof draft.adjustmentState === "object") {
+        Object.keys(adjustmentState).forEach((key) => {
+          if (typeof draft.adjustmentState[key] === "number") {
+            adjustmentState[key] = draft.adjustmentState[key];
+          }
+        });
+      }
+      if (typeof draft.outlineColor === "string" && /^#[0-9a-f]{6}$/i.test(draft.outlineColor)) {
+        controls.outlineColor.value = draft.outlineColor;
+      }
+      controls.blackWhite.checked = Boolean(draft.blackWhite);
+      controls.invert.checked = Boolean(draft.invert);
+      textOverlays = Array.isArray(draft.textOverlays)
+        ? draft.textOverlays.map((overlay) => ({
+            id: overlay.id || createTextOverlay().id,
+            text: String(overlay.text || ""),
+            font: overlay.font || "clean",
+            size: Number(overlay.size) || 48,
+            opacity: typeof overlay.opacity === "number" ? overlay.opacity : 0.95,
+            lineHeight: typeof overlay.lineHeight === "number" ? overlay.lineHeight : 1.18,
+            color: overlay.color || "#ffffff",
+            strokeColor: overlay.strokeColor || "#000000",
+            stroke: Number(overlay.stroke) || 0,
+            shadowColor: overlay.shadowColor || "#000000",
+            shadow: Number(overlay.shadow) || 0,
+            shadowDirection: typeof overlay.shadowDirection === "number" ? overlay.shadowDirection : 45,
+            shadowBlur: Number(overlay.shadowBlur) || 0,
+            xPct: typeof overlay.xPct === "number" ? overlay.xPct : 0.18,
+            yPct: typeof overlay.yPct === "number" ? overlay.yPct : 0.18
+          }))
+        : [];
+      selectedTextId = textOverlays.some((overlay) => overlay.id === draft.selectedTextId)
+        ? draft.selectedTextId
+        : (textOverlays[0] ? textOverlays[0].id : null);
+    }
+
+    function syncControlLabels() {
+      ensureSelectedTextOverlay();
+      const config = adjustmentConfig[activeAdjustment];
+      controls.sharedRange.min = String(config.min);
+      controls.sharedRange.max = String(config.max);
+      controls.sharedRange.value = String(adjustmentState[activeAdjustment]);
+      sharedAdjustmentEls.label.textContent = config.label;
+      sharedAdjustmentEls.hint.textContent = config.hint;
+      sharedAdjustmentEls.value.textContent = String(adjustmentState[activeAdjustment]);
+      sharedAdjustmentEls.suffix.textContent = config.suffix;
+      const outlineColorField = document.getElementById("outlineColorField");
+      if (outlineColorField) outlineColorField.hidden = activeAdjustment !== "outline";
+      adjustmentButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.adjustment === activeAdjustment);
+      });
+      const selectedText = getSelectedTextOverlay();
+      textControls.font.disabled = !selectedText;
+      textControls.size.disabled = !selectedText;
+      textControls.opacity.disabled = !selectedText;
+      textControls.lineHeight.disabled = !selectedText;
+      textControls.color.disabled = !selectedText;
+      textControls.strokeColor.disabled = !selectedText;
+      textControls.stroke.disabled = !selectedText;
+      textControls.shadowColor.disabled = !selectedText;
+      textControls.shadow.disabled = !selectedText;
+      textControls.shadowDirection.disabled = !selectedText;
+      textControls.shadowBlur.disabled = !selectedText;
+      deleteTextBtn.disabled = !selectedText;
+      if (mobileOverlayTextInput) mobileOverlayTextInput.disabled = !selectedText;
+      if (moveTextUpBtn) moveTextUpBtn.disabled = !selectedText;
+      if (moveTextLeftBtn) moveTextLeftBtn.disabled = !selectedText;
+      if (moveTextDownBtn) moveTextDownBtn.disabled = !selectedText;
+      if (moveTextRightBtn) moveTextRightBtn.disabled = !selectedText;
+      if (selectedText) {
+        textControls.font.value = selectedText.font;
+        textControls.size.value = String(selectedText.size);
+        textControls.opacity.value = String(Math.round(selectedText.opacity * 100));
+        textControls.lineHeight.value = String(Math.round(selectedText.lineHeight * 100));
+        textControls.color.value = selectedText.color;
+        textControls.strokeColor.value = selectedText.strokeColor;
+        textControls.stroke.value = String(selectedText.stroke);
+        textControls.shadowColor.value = selectedText.shadowColor;
+        textControls.shadow.value = String(selectedText.shadow);
+        textControls.shadowDirection.value = String(selectedText.shadowDirection);
+        textControls.shadowBlur.value = String(selectedText.shadowBlur);
+        if (mobileOverlayTextInput && mobileOverlayTextInput.value !== selectedText.text) {
+          mobileOverlayTextInput.value = selectedText.text;
+        }
+        if (mobileTextModalInput && mobileTextModalInput.value !== selectedText.text && !mobileTextModalWasOpen) {
+          mobileTextModalInput.value = selectedText.text;
+        }
+      } else if (mobileOverlayTextInput && mobileOverlayTextInput.value) {
+        mobileOverlayTextInput.value = "";
+        if (mobileTextModalInput) mobileTextModalInput.value = "";
+      }
+      textValueEls.size.textContent = selectedText ? String(Number(textControls.size.value)) : "0";
+      textValueEls.opacity.textContent = selectedText ? String(Number(textControls.opacity.value)) : "0";
+      textValueEls.lineHeight.textContent = selectedText ? String(Number(textControls.lineHeight.value)) : "0";
+      textValueEls.stroke.textContent = selectedText ? String(Number(textControls.stroke.value)) : "0";
+      textValueEls.shadow.textContent = selectedText ? String(Number(textControls.shadow.value)) : "0";
+      textValueEls.shadowDirection.textContent = selectedText ? String(Number(textControls.shadowDirection.value)) : "0";
+      textValueEls.shadowBlur.textContent = selectedText ? String(Number(textControls.shadowBlur.value)) : "0";
+    }
+
+    function resetSettings() {
+      Object.keys(adjustmentState).forEach((key) => {
+        adjustmentState[key] = adjustmentConfig[key].defaultValue;
+      });
+      controls.blackWhite.checked = false;
+      controls.invert.checked = false;
+      controls.outlineColor.value = "#ffffff";
+      textOverlays = [];
+      selectedTextId = null;
+      textControls.font.value = "clean";
+      textControls.size.value = "48";
+      textControls.opacity.value = "95";
+      textControls.lineHeight.value = "118";
+      textControls.color.value = "#ffffff";
+      textControls.strokeColor.value = "#000000";
+      textControls.stroke.value = "4";
+      textControls.shadowColor.value = "#000000";
+      textControls.shadow.value = "0";
+      textControls.shadowDirection.value = "45";
+      textControls.shadowBlur.value = "0";
+      renderTextOverlays();
+      syncControlLabels();
+      saveDraftState();
+      queueEnhance();
+    }
+
+    function resetSettingsForFreshImage() {
+      Object.keys(adjustmentState).forEach((key) => {
+        adjustmentState[key] = adjustmentConfig[key].defaultValue;
+      });
+      activeAdjustment = "exposure";
+      controls.blackWhite.checked = false;
+      controls.invert.checked = false;
+      controls.outlineColor.value = "#ffffff";
+      textOverlays = [];
+      selectedTextId = null;
+      textControls.font.value = "clean";
+      textControls.size.value = "48";
+      textControls.opacity.value = "95";
+      textControls.lineHeight.value = "118";
+      textControls.color.value = "#ffffff";
+      textControls.strokeColor.value = "#000000";
+      textControls.stroke.value = "4";
+      textControls.shadowColor.value = "#000000";
+      textControls.shadow.value = "0";
+      textControls.shadowDirection.value = "45";
+      textControls.shadowBlur.value = "0";
+      clearDraftState();
+      renderTextOverlays();
+      syncControlLabels();
+    }
+
+    function clearEnhancedResult() {
+      enhancedResult = null;
+      downloadBtn.disabled = true;
+      saveToMyImagesBtn.disabled = true;
+      enhancedCtx.clearRect(0, 0, enhancedCanvas.width, enhancedCanvas.height);
+      enhancedCanvas.hidden = true;
+      previewStage.hidden = true;
+      previewImageWrap.classList.add("is-empty");
+      previewPlaceholder.hidden = false;
+      textOverlayLayer.innerHTML = "";
+      enhancedMeta.textContent = "No image loaded yet.";
+    }
+
+    function updateButtons() {
+      const hasImage = Boolean(selectedFile && sourceImage);
+      resetBtn.disabled = !hasImage;
+      clearImageBtn.disabled = !hasImage;
+      downloadBtn.disabled = !enhancedResult;
+      saveToMyImagesBtn.disabled = !enhancedResult;
+      if (textPanelDownloadBtn) textPanelDownloadBtn.disabled = !enhancedResult;
+      if (textPanelSaveToMyImagesBtn) textPanelSaveToMyImagesBtn.disabled = !enhancedResult;
+      if (mobileClearImageBtn) mobileClearImageBtn.disabled = !hasImage;
+      if (mobileResetBtn) mobileResetBtn.disabled = !hasImage;
+    }
+
+    async function clearCurrentImage() {
+      if (sourceObjectUrl && sourceObjectUrl.startsWith("blob:")) URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = "";
+      sourceImage = null;
+      selectedFile = null;
+      imageInput.value = "";
+      if (window.toolSession) await window.toolSession.clearImage(TOOL_SESSION_ID);
+      resetSettings();
+      clearDraftState();
+      clearEnhancedResult();
+      fileMeta.textContent = "No image loaded yet.";
+      setStatus("");
+      updateButtons();
+    }
+
+    function isImageFile(file) {
+      return Boolean(file && (
+        (file.type && file.type.startsWith("image/")) ||
+        /\.(avif|bmp|gif|heic|heif|jpe?g|png|webp)$/i.test(file.name || "")
+      ));
+    }
+
+    function isLikelyHeicFile(file) {
+      return Boolean(file && (
+        /image\/hei[cf]/i.test(file.type || "") ||
+        /\.(heic|heif)$/i.test(file.name || "")
+      ));
+    }
+
+    function isMobileLikeBrowser() {
+      return (
+        window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+      ) || /Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent || "");
+    }
+
+    function syncMobileDisclosures() {
+      const isMobileViewport = window.innerWidth <= 760;
+      mobileDisclosures.forEach((section) => {
+        const toggle = section.querySelector(".mobileDisclosure__toggle");
+        if (!toggle) return;
+        if (!isMobileViewport) {
+          section.classList.add("is-open");
+          toggle.setAttribute("aria-expanded", "true");
+          return;
+        }
+        if (!section.dataset.mobileDisclosureReady) {
+          const defaultOpen = section.dataset.defaultOpen !== "false";
+          section.classList.toggle("is-open", defaultOpen);
+          toggle.setAttribute("aria-expanded", defaultOpen ? "true" : "false");
+          section.dataset.mobileDisclosureReady = "true";
+        }
+      });
+    }
+
+    function setMobileDisclosureOpen(targetSection, shouldOpen) {
+      const isMobileViewport = window.innerWidth <= 760;
+      mobileDisclosures.forEach((section) => {
+        const toggle = section.querySelector(".mobileDisclosure__toggle");
+        if (!toggle) return;
+        if (!isMobileViewport) {
+          section.classList.add("is-open");
+          toggle.setAttribute("aria-expanded", "true");
+          return;
+        }
+        const openThisSection = section === targetSection ? shouldOpen : false;
+        section.classList.toggle("is-open", openThisSection);
+        toggle.setAttribute("aria-expanded", openThisSection ? "true" : "false");
+      });
+    }
+
+    function loadImageFromDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => resolve({ img: fallbackImg, url: reader.result });
+          fallbackImg.onerror = () => reject(new Error(`Could not load ${file.name}`));
+          fallbackImg.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error(`Could not load ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(file, sourceUrl = "") {
+      return new Promise((resolve, reject) => {
+        if (sourceUrl) {
+          const directImg = new Image();
+          directImg.onload = () => resolve({ img: directImg, url: sourceUrl });
+          directImg.onerror = () => reject(new Error(`Could not load ${file.name}`));
+          directImg.src = sourceUrl;
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          loadImageFromDataUrl(file).then(resolve).catch(reject);
+        };
+        img.src = url;
+      });
+    }
+
+    function getWorkingCanvasSize(img) {
+      const width = img.naturalWidth || img.width || 1;
+      const height = img.naturalHeight || img.height || 1;
+      if (!isMobileLikeBrowser()) return { width, height };
+
+      const maxSide = 1400;
+      const maxPixels = 1600000;
+      const scale = Math.min(1, maxSide / width, maxSide / height, Math.sqrt(maxPixels / (width * height)));
+      return {
+        width: Math.max(1, Math.round(width * scale)),
+        height: Math.max(1, Math.round(height * scale))
+      };
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Image enhancement failed."));
+        }, mimeType, quality);
+      });
+    }
+
+    function clampChannel(value) {
+      return Math.max(0, Math.min(255, value));
+    }
+
+    function applyToneAndColor(imageData, settings) {
+      const data = imageData.data;
+      const brightness = settings.brightness / 100;
+      const contrast = settings.contrast / 100;
+      const exposureOffset = settings.exposure * 1.8;
+      const highlightAdjust = settings.highlights / 100;
+      const shadowAdjust = settings.shadows / 100;
+      const saturation = settings.blackWhite ? 0 : settings.saturation / 100;
+      const redBoost = settings.blackWhite ? 0 : settings.warmth * 1.4;
+      const blueShift = settings.blackWhite ? 0 : settings.warmth * -1.2;
+
+      for (let i = 0; i < data.length; i += 4) {
+        let red = data[i] * brightness + exposureOffset;
+        let green = data[i + 1] * brightness + exposureOffset;
+        let blue = data[i + 2] * brightness + exposureOffset;
+
+        red = (red - 128) * contrast + 128;
+        green = (green - 128) * contrast + 128;
+        blue = (blue - 128) * contrast + 128;
+
+        const luminance = (red + green + blue) / 3;
+        if (highlightAdjust !== 0 && luminance > 128) {
+          const highlightMix = (luminance - 128) / 127;
+          red += 255 * highlightAdjust * highlightMix * 0.35;
+          green += 255 * highlightAdjust * highlightMix * 0.35;
+          blue += 255 * highlightAdjust * highlightMix * 0.35;
+        }
+        if (shadowAdjust !== 0 && luminance < 128) {
+          const shadowMix = (128 - luminance) / 128;
+          red += 255 * shadowAdjust * shadowMix * 0.28;
+          green += 255 * shadowAdjust * shadowMix * 0.28;
+          blue += 255 * shadowAdjust * shadowMix * 0.28;
+        }
+
+        let gray = red * 0.299 + green * 0.587 + blue * 0.114;
+        if (settings.blackWhite) {
+          red = gray;
+          green = gray;
+          blue = gray;
+        }
+
+        gray = red * 0.299 + green * 0.587 + blue * 0.114;
+        red = gray + (red - gray) * saturation + redBoost;
+        green = gray + (green - gray) * saturation;
+        blue = gray + (blue - gray) * saturation + blueShift;
+
+        if (settings.invert) {
+          red = 255 - red;
+          green = 255 - green;
+          blue = 255 - blue;
+        }
+
+        data[i] = clampChannel(red);
+        data[i + 1] = clampChannel(green);
+        data[i + 2] = clampChannel(blue);
+      }
+
+      return imageData;
+    }
+
+    function applyVignette(imageData, amount) {
+      if (!amount) return imageData;
+      const data = imageData.data;
+      const width = imageData.width;
+      const height = imageData.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const maxDistance = Math.sqrt(centerX * centerX + centerY * centerY);
+      const strength = amount / 100;
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const idx = (y * width + x) * 4;
+          const distance = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
+          const edge = distance / maxDistance;
+          const factor = 1 - Math.max(0, edge - 0.25) * strength * 1.2;
+          data[idx] = clampChannel(data[idx] * factor);
+          data[idx + 1] = clampChannel(data[idx + 1] * factor);
+          data[idx + 2] = clampChannel(data[idx + 2] * factor);
+        }
+      }
+
+      return imageData;
+    }
+
+    function applyPoster(imageData, amount) {
+      if (!amount) return imageData;
+
+      const data = imageData.data;
+      const strength = clamp(amount / 100, 0, 1);
+      const levels = Math.max(2, Math.round(8 - strength * 5));
+      const step = 255 / Math.max(1, levels - 1);
+      const contrastBoost = 1 + strength * 0.28;
+
+      for (let i = 0; i < data.length; i += 4) {
+        let red = clampChannel((data[i] - 128) * contrastBoost + 128);
+        let green = clampChannel((data[i + 1] - 128) * contrastBoost + 128);
+        let blue = clampChannel((data[i + 2] - 128) * contrastBoost + 128);
+
+        red = Math.round(red / step) * step;
+        green = Math.round(green / step) * step;
+        blue = Math.round(blue / step) * step;
+
+        data[i] = clampChannel(red);
+        data[i + 1] = clampChannel(green);
+        data[i + 2] = clampChannel(blue);
+      }
+
+      return imageData;
+    }
+
+    function applySharpen(imageData, amount) {
+      if (!amount) return imageData;
+      const width = imageData.width;
+      const height = imageData.height;
+      const src = imageData.data;
+      const output = new Uint8ClampedArray(src);
+      const strength = amount / 100;
+      const center = 1 + 4 * strength;
+      const side = -strength;
+
+      for (let y = 1; y < height - 1; y += 1) {
+        for (let x = 1; x < width - 1; x += 1) {
+          const idx = (y * width + x) * 4;
+          const top = idx - width * 4;
+          const bottom = idx + width * 4;
+          const left = idx - 4;
+          const right = idx + 4;
+
+          for (let channel = 0; channel < 3; channel += 1) {
+            const value =
+              src[idx + channel] * center +
+              src[top + channel] * side +
+              src[bottom + channel] * side +
+              src[left + channel] * side +
+              src[right + channel] * side;
+            output[idx + channel] = clampChannel(value);
+          }
+        }
+      }
+
+      return new ImageData(output, width, height);
+    }
+
+    function applyPixelate(canvas, ctx, amount) {
+      if (!amount) return;
+
+      const strength = clamp(amount / 100, 0, 1);
+      const pixelSize = Math.max(2, Math.round(2 + strength * 22));
+      const scaledWidth = Math.max(1, Math.round(canvas.width / pixelSize));
+      const scaledHeight = Math.max(1, Math.round(canvas.height / pixelSize));
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = scaledWidth;
+      tempCanvas.height = scaledHeight;
+      const tempCtx = tempCanvas.getContext("2d");
+      tempCtx.imageSmoothingEnabled = true;
+      tempCtx.drawImage(canvas, 0, 0, scaledWidth, scaledHeight);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tempCanvas, 0, 0, scaledWidth, scaledHeight, 0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = true;
+    }
+
+    function applySketch(imageData, amount) {
+      if (!amount) return imageData;
+
+      const width = imageData.width;
+      const height = imageData.height;
+      const src = imageData.data;
+      const output = new Uint8ClampedArray(src.length);
+      const strength = clamp(amount / 100, 0, 1);
+      const grayscale = new Float32Array(width * height);
+
+      for (let i = 0, pixel = 0; i < src.length; i += 4, pixel += 1) {
+        grayscale[pixel] = src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114;
+      }
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const pixel = y * width + x;
+          const idx = pixel * 4;
+          const left = grayscale[y * width + Math.max(0, x - 1)];
+          const right = grayscale[y * width + Math.min(width - 1, x + 1)];
+          const top = grayscale[Math.max(0, y - 1) * width + x];
+          const bottom = grayscale[Math.min(height - 1, y + 1) * width + x];
+          const center = grayscale[pixel];
+          const edge = Math.min(255, Math.abs(right - left) + Math.abs(bottom - top));
+          const lineValue = 255 - edge * 1.8;
+          const paperValue = Math.min(255, center * 1.06 + 18);
+          const sketchValue = clampChannel(paperValue * (1 - strength) + lineValue * strength);
+
+          output[idx] = sketchValue;
+          output[idx + 1] = sketchValue;
+          output[idx + 2] = sketchValue;
+          output[idx + 3] = src[idx + 3];
+        }
+      }
+
+      return new ImageData(output, width, height);
+    }
+
+    function applyCharcoal(imageData, amount) {
+      if (!amount) return imageData;
+
+      const width = imageData.width;
+      const height = imageData.height;
+      const src = imageData.data;
+      const output = new Uint8ClampedArray(src.length);
+      const strength = clamp(amount / 100, 0, 1);
+      const grayscale = new Float32Array(width * height);
+      const paperTone = 228 - strength * 34;
+      const grainAmount = 10 + strength * 18;
+      const shadeStrength = 0.3 + strength * 0.55;
+
+      for (let i = 0, pixel = 0; i < src.length; i += 4, pixel += 1) {
+        grayscale[pixel] = src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114;
+      }
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const pixel = y * width + x;
+          const idx = pixel * 4;
+          const left = grayscale[y * width + Math.max(0, x - 1)];
+          const right = grayscale[y * width + Math.min(width - 1, x + 1)];
+          const top = grayscale[Math.max(0, y - 1) * width + x];
+          const bottom = grayscale[Math.min(height - 1, y + 1) * width + x];
+          const center = grayscale[pixel];
+          const edge = Math.abs(right - left) + Math.abs(bottom - top);
+          const diagonalA = grayscale[Math.max(0, y - 1) * width + Math.max(0, x - 1)];
+          const diagonalB = grayscale[Math.min(height - 1, y + 1) * width + Math.min(width - 1, x + 1)];
+          const diagonalC = grayscale[Math.max(0, y - 1) * width + Math.min(width - 1, x + 1)];
+          const diagonalD = grayscale[Math.min(height - 1, y + 1) * width + Math.max(0, x - 1)];
+          const diagonalEdge = Math.abs(diagonalB - diagonalA) + Math.abs(diagonalD - diagonalC);
+          const outlineStrength = clamp((edge + diagonalEdge * 0.8) / 150, 0, 1);
+          const toneDepth = clamp((255 - center) / 255, 0, 1);
+          const charcoalNoise = Math.sin(x * 0.09 + y * 0.14) * 0.5 + Math.cos(x * 0.04 - y * 0.08) * 0.5;
+          const grain = charcoalNoise * grainAmount;
+          const smudge = (Math.sin((x + y) * 0.12) + Math.cos((x - y) * 0.08)) * 0.5;
+          const shadowBase = toneDepth * (72 + strength * 74);
+          const outlineDarkness = outlineStrength * (165 + strength * 70);
+          const charcoalValue = clampChannel(
+            paperTone -
+            shadowBase * shadeStrength -
+            outlineDarkness -
+            smudge * (10 + strength * 18) +
+            grain
+          );
+
+          output[idx] = charcoalValue;
+          output[idx + 1] = charcoalValue;
+          output[idx + 2] = charcoalValue;
+          output[idx + 3] = src[idx + 3];
+        }
+      }
+
+      return new ImageData(output, width, height);
+    }
+
+    function applyInk(imageData, amount) {
+      if (!amount) return imageData;
+
+      const width = imageData.width;
+      const height = imageData.height;
+      const src = imageData.data;
+      const output = new Uint8ClampedArray(src.length);
+      const strength = clamp(amount / 100, 0, 1);
+      const grayscale = new Float32Array(width * height);
+      const threshold = 196 - strength * 92;
+      const lineBoost = 1.35 + strength * 1.7;
+      const toneMix = 1 - strength * 0.85;
+
+      for (let i = 0, pixel = 0; i < src.length; i += 4, pixel += 1) {
+        grayscale[pixel] = src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114;
+      }
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const pixel = y * width + x;
+          const idx = pixel * 4;
+          const left = grayscale[y * width + Math.max(0, x - 1)];
+          const right = grayscale[y * width + Math.min(width - 1, x + 1)];
+          const top = grayscale[Math.max(0, y - 1) * width + x];
+          const bottom = grayscale[Math.min(height - 1, y + 1) * width + x];
+          const center = grayscale[pixel];
+          const edge = Math.abs(right - left) + Math.abs(bottom - top);
+          const inkEdge = clampChannel(255 - edge * lineBoost);
+          const thresholdTone = center < threshold ? 22 : 248;
+          const inkValue = clampChannel(thresholdTone * (1 - strength * 0.25) + inkEdge * toneMix);
+
+          output[idx] = inkValue;
+          output[idx + 1] = inkValue;
+          output[idx + 2] = inkValue;
+          output[idx + 3] = src[idx + 3];
+        }
+      }
+
+      return new ImageData(output, width, height);
+    }
+
+    function applyComicPop(imageData, amount) {
+      if (!amount) return imageData;
+
+      const width = imageData.width;
+      const height = imageData.height;
+      const src = imageData.data;
+      const output = new Uint8ClampedArray(src.length);
+      const strength = clamp(amount / 100, 0, 1);
+      const step = 255 / Math.max(1, Math.round(7 - strength * 4));
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          const idx = (y * width + x) * 4;
+          const leftIdx = (y * width + Math.max(0, x - 1)) * 4;
+          const rightIdx = (y * width + Math.min(width - 1, x + 1)) * 4;
+          const topIdx = (Math.max(0, y - 1) * width + x) * 4;
+          const bottomIdx = (Math.min(height - 1, y + 1) * width + x) * 4;
+
+          const red = src[idx];
+          const green = src[idx + 1];
+          const blue = src[idx + 2];
+          const edge =
+            Math.abs(src[rightIdx] - src[leftIdx]) +
+            Math.abs(src[rightIdx + 1] - src[leftIdx + 1]) +
+            Math.abs(src[rightIdx + 2] - src[leftIdx + 2]) +
+            Math.abs(src[bottomIdx] - src[topIdx]) +
+            Math.abs(src[bottomIdx + 1] - src[topIdx + 1]) +
+            Math.abs(src[bottomIdx + 2] - src[topIdx + 2]);
+
+          const edgeStrength = clamp(edge / 420, 0, 1);
+          const popContrast = 1.05 + strength * 0.5;
+          let outRed = clampChannel((red - 128) * popContrast + 128);
+          let outGreen = clampChannel((green - 128) * popContrast + 128);
+          let outBlue = clampChannel((blue - 128) * popContrast + 128);
+
+          outRed = Math.round(outRed / step) * step;
+          outGreen = Math.round(outGreen / step) * step;
+          outBlue = Math.round(outBlue / step) * step;
+
+          const inkMix = Math.min(1, edgeStrength * (0.7 + strength * 0.9));
+          output[idx] = clampChannel(outRed * (1 - inkMix));
+          output[idx + 1] = clampChannel(outGreen * (1 - inkMix));
+          output[idx + 2] = clampChannel(outBlue * (1 - inkMix));
+          output[idx + 3] = src[idx + 3];
+        }
+      }
+
+      return new ImageData(output, width, height);
+    }
+
+    function applyOutlineToCanvas(canvas, amount, color) {
+      if (!amount || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const sourceData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparentPixels = 0;
+      for (let i = 3; i < sourceData.length; i += 4) {
+        if (sourceData[i] < 250) transparentPixels += 1;
+      }
+      if (transparentPixels < (canvas.width * canvas.height) * 0.01) return;
+
+      const radius = Math.max(1, Math.round(1 + (amount / 100) * 18));
+      const sourceCanvas = document.createElement("canvas");
+      sourceCanvas.width = canvas.width;
+      sourceCanvas.height = canvas.height;
+      const sourceCtx = sourceCanvas.getContext("2d");
+      sourceCtx.drawImage(canvas, 0, 0);
+
+      const silhouetteCanvas = document.createElement("canvas");
+      silhouetteCanvas.width = canvas.width;
+      silhouetteCanvas.height = canvas.height;
+      const silhouetteCtx = silhouetteCanvas.getContext("2d");
+      silhouetteCtx.drawImage(sourceCanvas, 0, 0);
+      silhouetteCtx.globalCompositeOperation = "source-in";
+      silhouetteCtx.fillStyle = color || "#ffffff";
+      silhouetteCtx.fillRect(0, 0, silhouetteCanvas.width, silhouetteCanvas.height);
+      silhouetteCtx.globalCompositeOperation = "source-over";
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let offsetY = -radius; offsetY <= radius; offsetY += 1) {
+        for (let offsetX = -radius; offsetX <= radius; offsetX += 1) {
+          if ((offsetX * offsetX) + (offsetY * offsetY) > radius * radius) continue;
+          ctx.drawImage(silhouetteCanvas, offsetX, offsetY);
+        }
+      }
+      ctx.drawImage(sourceCanvas, 0, 0);
+    }
+
+
+    function getOutputMimeType(file) {
+      if (file.type === "image/jpeg") return "image/jpeg";
+      if (file.type === "image/webp") return "image/webp";
+      return "image/png";
+    }
+
+    function getOverlayFontFamily(style) {
+      const fonts = {
+        clean: "Arial, Helvetica, sans-serif",
+        modern: "'Roboto Flex', Arial, Helvetica, sans-serif",
+        serif: "Georgia, 'Times New Roman', serif",
+        editorial: "'Playfair Display', Georgia, serif",
+        classic: "Merriweather, Georgia, serif",
+        display: "Impact, 'Arial Black', sans-serif",
+        headline: "'Bebas Neue', Impact, sans-serif",
+        condensed: "Oswald, 'Arial Narrow', Arial, sans-serif",
+        inter: "Inter, 'Roboto Flex', Arial, Helvetica, sans-serif",
+        montserrat: "Montserrat, 'Roboto Flex', Arial, Helvetica, sans-serif",
+        opensans: "'Open Sans', Arial, Helvetica, sans-serif",
+        lato: "Lato, Arial, Helvetica, sans-serif",
+        dmsans: "'DM Sans', 'Roboto Flex', Arial, Helvetica, sans-serif",
+        poppins: "Poppins, 'Roboto Flex', Arial, Helvetica, sans-serif",
+        helvetica: "Helvetica, 'Helvetica Neue', Arial, sans-serif",
+        playfair: "'Playfair Display', Georgia, serif",
+        abril: "'Abril Fatface', 'Times New Roman', serif",
+        handwritten: "'Comic Sans MS', 'Bradley Hand', cursive",
+        casual: "Caveat, 'Bradley Hand', cursive",
+        typewriter: "'Courier New', Courier, monospace",
+        rounded: "'Trebuchet MS', Verdana, sans-serif",
+        script: "'Brush Script MT', 'Apple Chancery', cursive",
+        signature: "Pacifico, Lobster, 'Brush Script MT', cursive"
+      };
+      return fonts[style] || fonts.clean;
+    }
+
+    function getOverlayFontWeight(style) {
+      const weights = {
+        casual: 700,
+        inter: 800,
+        montserrat: 800,
+        opensans: 800,
+        lato: 800,
+        dmsans: 800,
+        poppins: 700,
+        playfair: 700,
+        abril: 400,
+        script: 400,
+        signature: 400,
+        headline: 400
+      };
+      return weights[style] || 900;
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const paragraphs = text.split(/\n+/).map(line => line.trim()).filter(Boolean);
+      const lines = [];
+      paragraphs.forEach((paragraph) => {
+        const words = paragraph.split(/\s+/);
+        let currentLine = "";
+        words.forEach((word) => {
+          const testLine = currentLine ? `${currentLine} ${word}` : word;
+          if (ctx.measureText(testLine).width <= maxWidth || !currentLine) {
+            currentLine = testLine;
+          } else {
+            lines.push(currentLine);
+            currentLine = word;
+          }
+        });
+        if (currentLine) lines.push(currentLine);
+      });
+      return lines;
+    }
+
+    function getShadowMetrics(shadowDistance, shadowDirection, shadowBlur) {
+      if (!shadowDistance && !shadowBlur) {
+        return { x: 0, y: 0, blur: 0 };
+      }
+      const radians = ((shadowDirection || 0) - 90) * (Math.PI / 180);
+      const x = Math.round(Math.cos(radians) * shadowDistance);
+      const y = Math.round(Math.sin(radians) * shadowDistance);
+      return {
+        x,
+        y,
+        blur: Math.max(0, shadowBlur)
+      };
+    }
+
+    function toShadowRgba(color, alpha = 0.68) {
+      const hex = String(color || "").trim();
+      const normalized = hex.startsWith("#") ? hex.slice(1) : hex;
+      if (normalized.length !== 6) return color;
+      const red = parseInt(normalized.slice(0, 2), 16);
+      const green = parseInt(normalized.slice(2, 4), 16);
+      const blue = parseInt(normalized.slice(4, 6), 16);
+      if ([red, green, blue].some(Number.isNaN)) return color;
+      return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+    }
+
+    function buildTextShadow(shadowDistance, shadowDirection, shadowBlur, shadowColor) {
+      const metrics = getShadowMetrics(shadowDistance, shadowDirection, shadowBlur);
+      if (!metrics.x && !metrics.y && !metrics.blur) return "none";
+      const softColor = toShadowRgba(shadowColor, 0.68);
+      const deepColor = toShadowRgba(shadowColor, 0.4);
+      const nearBlur = Math.max(0, Math.round(metrics.blur * 0.45));
+      const farBlur = Math.max(metrics.blur, 1);
+      return [
+        `${metrics.x}px ${metrics.y}px ${nearBlur}px ${softColor}`,
+        `${Math.round(metrics.x * 1.35)}px ${Math.round(metrics.y * 1.35)}px ${farBlur}px ${deepColor}`
+      ].join(", ");
+    }
+
+    function buildShadowFilter(shadowDistance, shadowDirection, shadowBlur, shadowColor) {
+      const metrics = getShadowMetrics(shadowDistance, shadowDirection, shadowBlur);
+      if (!metrics.x && !metrics.y && !metrics.blur) return "none";
+      return `drop-shadow(${metrics.x}px ${metrics.y}px ${Math.max(1, metrics.blur)}px ${shadowColor})`;
+    }
+
+    function clearTextSelection() {
+      selectedTextId = null;
+      blurActiveTextOverlay();
+      updateTextOverlaySelection();
+      updateTextLayerList();
+      syncControlLabels();
+    }
+
+    function blurActiveTextOverlay() {
+      const activeElement = document.activeElement;
+      if (activeElement && activeElement.classList && activeElement.classList.contains("textOverlayItem")) {
+        activeElement.blur();
+      }
+      const selection = window.getSelection ? window.getSelection() : null;
+      if (selection && selection.rangeCount) {
+        selection.removeAllRanges();
+      }
+    }
+
+    function blurMobileTextInput() {
+      if (!mobileOverlayTextInput) return;
+      if (document.activeElement === mobileOverlayTextInput) {
+        mobileOverlayTextInput.blur();
+      }
+    }
+
+    function revealMobileTextTools() {
+      if (!isMobileLikeBrowser()) return;
+      const textSection = document.querySelector(".textToolsSection");
+      if (textSection) {
+        setMobileDisclosureOpen(textSection, true);
+      }
+      if (mobileOverlayTextField) {
+        mobileOverlayTextField.hidden = false;
+      }
+      if (mobileOverlayTextInput) {
+        mobileOverlayTextInput.disabled = false;
+      }
+      window.requestAnimationFrame(() => {
+        if (mobileOverlayTextField) {
+          mobileOverlayTextField.scrollIntoView({ behavior:"smooth", block:"center" });
+        }
+        if (mobileOverlayTextInput) {
+          try {
+            mobileOverlayTextInput.focus({ preventScroll:true });
+          } catch (error) {
+            mobileOverlayTextInput.focus();
+          }
+        }
+      });
+    }
+
+    function exitMobileTextEditing() {
+      if (!mobileOverlayTextInput) return;
+      mobileOverlayTextInput.setAttribute("readonly", "readonly");
+      mobileOverlayTextInput.blur();
+      blurActiveTextOverlay();
+      clearTextSelection();
+      window.setTimeout(() => {
+        mobileOverlayTextInput.removeAttribute("readonly");
+      }, 0);
+    }
+
+    function openMobileTextModal() {
+      if (!mobileTextModal || !mobileTextModalInput) return;
+      const selectedText = getSelectedTextOverlay();
+      mobileTextModalInput.value = selectedText ? selectedText.text : "";
+      mobileTextModal.classList.add("is-open");
+      mobileTextModal.setAttribute("aria-hidden", "false");
+      mobileTextModalWasOpen = true;
+      document.body.style.overflow = "hidden";
+      try {
+        mobileTextModalInput.focus({ preventScroll:true });
+      } catch (error) {
+        mobileTextModalInput.focus();
+      }
+      mobileTextModalInput.setSelectionRange(mobileTextModalInput.value.length, mobileTextModalInput.value.length);
+    }
+
+    function closeMobileTextModal() {
+      if (!mobileTextModal || !mobileTextModalInput) return;
+      mobileTextModalInput.blur();
+      mobileTextModal.classList.remove("is-open");
+      mobileTextModal.setAttribute("aria-hidden", "true");
+      mobileTextModalWasOpen = false;
+      document.body.style.overflow = "";
+    }
+
+    function getImmediateActionTarget(target) {
+      if (!target || !target.closest) return null;
+      return target.closest("button, a, label, select, .textLayerChip, .mobileDisclosure__toggle");
+    }
+
+    function removeSelectedTextOverlay() {
+      if (!selectedTextId) return false;
+      textOverlays = textOverlays.filter((overlay) => overlay.id !== selectedTextId);
+      selectedTextId = textOverlays.length ? textOverlays[textOverlays.length - 1].id : null;
+      renderTextOverlays();
+      syncControlLabels();
+      saveDraftState();
+      queueEnhance();
+      return true;
+    }
+
+    function updateTextLayerList() {
+      textLayerList.innerHTML = "";
+      textOverlays.forEach((overlay, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `textLayerChip${overlay.id === selectedTextId ? " is-active" : ""}`;
+        button.textContent = overlay.text.trim() ? overlay.text.trim().slice(0, 18) : `Text ${index + 1}`;
+        button.addEventListener("click", () => {
+          selectedTextId = overlay.id;
+          updateTextOverlaySelection();
+          updateTextLayerList();
+          syncControlLabels();
+          if (isMobileLikeBrowser()) {
+            openMobileTextModal();
+          } else {
+            focusTextOverlay(overlay.id);
+          }
+        });
+        textLayerList.appendChild(button);
+      });
+    }
+
+    function updateTextOverlaySelection() {
+      Array.from(textOverlayLayer.children).forEach((element) => {
+        element.classList.toggle("is-active", element.dataset.textId === selectedTextId);
+      });
+    }
+
+    function syncSelectedTextFromControls() {
+      const selectedText = getSelectedTextOverlay();
+      if (!selectedText) return;
+      const nextShadowDistance = Number(textControls.shadow.value);
+      const nextShadowDirection = Number(textControls.shadowDirection.value);
+      const nextShadowBlur = Number(textControls.shadowBlur.value);
+      selectedText.font = textControls.font.value;
+      selectedText.size = Number(textControls.size.value);
+      selectedText.opacity = Number(textControls.opacity.value) / 100;
+      selectedText.lineHeight = Number(textControls.lineHeight.value) / 100;
+      selectedText.color = textControls.color.value;
+      selectedText.strokeColor = textControls.strokeColor.value;
+      selectedText.stroke = Number(textControls.stroke.value);
+      selectedText.shadowColor = textControls.shadowColor.value;
+      selectedText.shadow = nextShadowDistance;
+      selectedText.shadowDirection = nextShadowDirection;
+      selectedText.shadowBlur = nextShadowBlur;
+      const activeElement = textOverlayLayer.querySelector(`[data-text-id="${selectedText.id}"]`);
+      if (activeElement) applyOverlayElementStyles(activeElement, selectedText);
+      syncControlLabels();
+      saveDraftState();
+      queueEnhance();
+    }
+
+    function updateSelectedTextContent(nextText) {
+      const selectedText = getSelectedTextOverlay();
+      if (!selectedText) return;
+      selectedText.text = String(nextText || "");
+      const activeElement = textOverlayLayer.querySelector(`[data-text-id="${selectedText.id}"]`);
+      if (activeElement) {
+        activeElement.textContent = selectedText.text;
+      }
+      updateTextLayerList();
+      saveDraftState();
+      queueEnhance();
+    }
+
+    function syncSelectedTextFromModal() {
+      if (!mobileTextModalInput) return;
+      updateSelectedTextContent(mobileTextModalInput.value);
+    }
+
+    function nudgeSelectedText(deltaXPct, deltaYPct) {
+      const selectedText = getSelectedTextOverlay();
+      if (!selectedText) return;
+      selectedText.xPct = clamp(selectedText.xPct + deltaXPct, 0.02, 0.9);
+      selectedText.yPct = clamp(selectedText.yPct + deltaYPct, 0.02, 0.9);
+      const activeElement = textOverlayLayer.querySelector(`[data-text-id="${selectedText.id}"]`);
+      if (activeElement) applyOverlayElementStyles(activeElement, selectedText);
+      saveDraftState();
+      queueEnhance();
+    }
+
+    let moveHoldTimeout = null;
+    let moveHoldInterval = null;
+
+    function stopMoveButtonHold() {
+      if (moveHoldTimeout) {
+        window.clearTimeout(moveHoldTimeout);
+        moveHoldTimeout = null;
+      }
+      if (moveHoldInterval) {
+        window.clearInterval(moveHoldInterval);
+        moveHoldInterval = null;
+      }
+    }
+
+    function startMoveButtonHold(button, deltaXPct, deltaYPct, event) {
+      if (!button || button.disabled) return;
+      if (event && event.pointerType && event.pointerType !== "mouse") {
+        event.preventDefault();
+      }
+
+      stopMoveButtonHold();
+      nudgeSelectedText(deltaXPct, deltaYPct);
+
+      moveHoldTimeout = window.setTimeout(() => {
+        moveHoldInterval = window.setInterval(() => {
+          nudgeSelectedText(deltaXPct, deltaYPct);
+        }, 75);
+      }, 240);
+    }
+
+    function bindMoveButtonHold(button, deltaXPct, deltaYPct) {
+      if (!button) return;
+
+      button.addEventListener("pointerdown", (event) => {
+        startMoveButtonHold(button, deltaXPct, deltaYPct, event);
+      });
+
+      button.addEventListener("pointerup", stopMoveButtonHold);
+      button.addEventListener("pointercancel", stopMoveButtonHold);
+      button.addEventListener("pointerleave", stopMoveButtonHold);
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+      });
+    }
+
+    function applyOverlayElementStyles(element, overlay) {
+      element.style.left = `${overlay.xPct * 100}%`;
+      element.style.top = `${overlay.yPct * 100}%`;
+      element.style.fontFamily = getOverlayFontFamily(overlay.font);
+      element.style.fontWeight = String(getOverlayFontWeight(overlay.font));
+      element.style.fontSize = `${overlay.size}px`;
+      element.style.lineHeight = String(overlay.lineHeight || 1.18);
+      element.style.opacity = String(overlay.opacity);
+      element.style.color = overlay.color;
+      element.style.textShadow = "none";
+      element.style.filter = buildShadowFilter(overlay.shadow, overlay.shadowDirection, overlay.shadowBlur, overlay.shadowColor);
+      element.style.webkitTextStroke = overlay.stroke > 0 ? `${overlay.stroke}px ${overlay.strokeColor}` : "0 transparent";
+      element.style.paintOrder = "stroke fill";
+    }
+
+    function renderTextOverlays() {
+      ensureSelectedTextOverlay();
+      textOverlayLayer.innerHTML = "";
+      textOverlays.forEach((overlay) => {
+        const element = document.createElement("div");
+        element.className = `textOverlayItem${overlay.id === selectedTextId ? " is-active" : ""}`;
+        element.dataset.textId = overlay.id;
+        const mobileEditing = isMobileLikeBrowser();
+        element.contentEditable = mobileEditing ? "false" : "true";
+        element.style.pointerEvents = mobileEditing ? "none" : "auto";
+        element.spellcheck = false;
+        if (!mobileEditing) {
+          element.setAttribute("role", "textbox");
+          element.setAttribute("inputmode", "text");
+          element.setAttribute("autocapitalize", "sentences");
+          element.setAttribute("autocorrect", "on");
+        }
+        element.style.transform = "translate(0, 0)";
+        element.textContent = overlay.text;
+        applyOverlayElementStyles(element, overlay);
+
+        element.addEventListener("focus", () => {
+          selectedTextId = overlay.id;
+          updateTextOverlaySelection();
+          updateTextLayerList();
+          syncControlLabels();
+        });
+
+        element.addEventListener("input", () => {
+          if (mobileEditing) return;
+          overlay.text = element.textContent || "";
+          updateTextLayerList();
+          saveDraftState();
+          queueEnhance();
+        });
+
+        element.addEventListener("blur", () => {
+          if (mobileEditing) return;
+          if ((element.textContent || "").trim()) return;
+          if (selectedTextId === overlay.id) {
+            removeSelectedTextOverlay();
+          } else {
+            textOverlays = textOverlays.filter((item) => item.id !== overlay.id);
+            renderTextOverlays();
+            syncControlLabels();
+            saveDraftState();
+            queueEnhance();
+          }
+        });
+
+        element.addEventListener("pointerdown", startTextDrag);
+        element.addEventListener("pointermove", moveTextDrag);
+        element.addEventListener("pointerup", stopTextDrag);
+        element.addEventListener("pointercancel", stopTextDrag);
+
+        textOverlayLayer.appendChild(element);
+      });
+      updateTextOverlaySelection();
+      updateTextLayerList();
+    }
+
+    function focusTextOverlay(id) {
+      const element = textOverlayLayer.querySelector(`[data-text-id="${id}"]`);
+      if (!element) return;
+      try {
+        element.focus({ preventScroll:true });
+      } catch (error) {
+        element.focus();
+      }
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      range.collapse(false);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    function getScaledOverlayLayout(overlay, width, height) {
+      const previewWidth = textOverlayLayer.clientWidth || enhancedCanvas.clientWidth || width;
+      const previewHeight = textOverlayLayer.clientHeight || enhancedCanvas.clientHeight || height;
+      const scaleX = previewWidth ? width / previewWidth : 1;
+      const scaleY = previewHeight ? height / previewHeight : 1;
+      const scale = Math.max(0.01, Math.min(scaleX, scaleY));
+      const previewPadding = Math.max(18, Math.round(previewWidth * 0.04));
+      const fontSize = Math.max(12, Math.round(overlay.size * scale));
+      const lineHeight = Math.round(fontSize * (overlay.lineHeight || 1.18));
+      const padding = Math.max(18, Math.round(previewPadding * scaleX));
+      const maxWidth = Math.max(fontSize * 2, Math.round((previewWidth - previewPadding * 2) * scaleX));
+      const strokeWidth = Math.max(0, overlay.stroke * scale);
+      const shadow = Math.max(0, overlay.shadow * scale);
+      const shadowDirection = typeof overlay.shadowDirection === "number" ? overlay.shadowDirection : 45;
+      const shadowBlur = Math.max(0, overlay.shadowBlur * scale);
+      return { fontSize, lineHeight, padding, maxWidth, strokeWidth, shadow, shadowDirection, shadowBlur };
+    }
+
+    function escapeSvgText(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getOverlayRenderSnapshot(overlay, width, height) {
+      const element = textOverlayLayer.querySelector(`[data-text-id="${overlay.id}"]`);
+      if (!element) {
+        return null;
+      }
+
+      const previewWidth = textOverlayLayer.clientWidth || enhancedCanvas.clientWidth || width;
+      const previewHeight = textOverlayLayer.clientHeight || enhancedCanvas.clientHeight || height;
+      const scaleX = previewWidth ? width / previewWidth : 1;
+      const scaleY = previewHeight ? height / previewHeight : 1;
+      const computed = window.getComputedStyle(element);
+      const paddingLeft = parseFloat(computed.paddingLeft || "0");
+      const paddingRight = parseFloat(computed.paddingRight || "0");
+      const paddingTop = parseFloat(computed.paddingTop || "0");
+      const fontSize = parseFloat(computed.fontSize || "0");
+      const lineHeightValue = parseFloat(computed.lineHeight || "0");
+      const contentWidth = Math.max(1, element.clientWidth - paddingLeft - paddingRight);
+      const wrapBuffer = Math.max(6, fontSize * 0.18);
+
+      return {
+        width: Math.max(1, element.offsetWidth * scaleX),
+        height: Math.max(1, element.offsetHeight * scaleY),
+        x: (element.offsetLeft + paddingLeft) * scaleX,
+        y: (element.offsetTop + paddingTop) * scaleY,
+        fontSize: Math.max(12, fontSize * scaleX),
+        lineHeight: Math.max(12, (lineHeightValue || fontSize * 1.18) * scaleY),
+        maxWidth: Math.max(1, (contentWidth + wrapBuffer) * scaleX),
+        strokeWidth: Math.max(0, overlay.stroke * Math.min(scaleX, scaleY)),
+        shadow: Math.max(0, overlay.shadow * Math.min(scaleX, scaleY)),
+        shadowDirection: typeof overlay.shadowDirection === "number" ? overlay.shadowDirection : 45,
+        shadowBlur: Math.max(0, overlay.shadowBlur * Math.min(scaleX, scaleY))
+      };
+    }
+
+    function loadImageFromUrl(url) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Could not render text overlay."));
+        image.src = url;
+      });
+    }
+
+    async function drawTextOverlayFromDom(ctx, width, height) {
+      for (const overlay of textOverlays) {
+        const trimmedText = overlay.text.trim();
+        if (!trimmedText) continue;
+
+        const element = textOverlayLayer.querySelector(`[data-text-id="${overlay.id}"]`);
+        const snapshot = getOverlayRenderSnapshot(overlay, width, height);
+        if (!element || !snapshot) {
+          continue;
+        }
+
+        const previewWidth = textOverlayLayer.clientWidth || enhancedCanvas.clientWidth || width;
+        const previewHeight = textOverlayLayer.clientHeight || enhancedCanvas.clientHeight || height;
+        const scaleX = previewWidth ? width / previewWidth : 1;
+        const scaleY = previewHeight ? height / previewHeight : 1;
+        const computed = window.getComputedStyle(element);
+        const exportShadow = getShadowMetrics(
+          snapshot.shadow,
+          snapshot.shadowDirection,
+          snapshot.shadowBlur
+        );
+        const svgWidth = Math.max(1, Math.ceil(element.offsetWidth));
+        const svgHeight = Math.max(1, Math.ceil(element.offsetHeight));
+        const textMarkup = escapeSvgText(element.textContent || "").replace(/\n/g, "<br/>");
+        const foreignObject = [
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${svgWidth}" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}">`,
+          '<foreignObject width="100%" height="100%">',
+          '<div xmlns="http://www.w3.org/1999/xhtml" style="',
+          `width:${svgWidth}px;`,
+          `height:${svgHeight}px;`,
+          `box-sizing:border-box;`,
+          `padding:${computed.paddingTop} ${computed.paddingRight} ${computed.paddingBottom} ${computed.paddingLeft};`,
+          `font-family:${computed.fontFamily};`,
+          `font-size:${computed.fontSize};`,
+          `font-weight:${computed.fontWeight};`,
+          `line-height:${computed.lineHeight};`,
+          `color:${computed.color};`,
+          `-webkit-text-stroke:${overlay.stroke > 0 ? `${overlay.stroke}px ${overlay.strokeColor}` : "0 transparent"};`,
+          `paint-order:stroke fill;`,
+          `white-space:pre-wrap;`,
+          `word-break:break-word;`,
+          `overflow-wrap:anywhere;`,
+          `text-shadow:none;`,
+          `filter:${overlay.shadow > 0 || overlay.shadowBlur > 0 ? `drop-shadow(${exportShadow.x}px ${exportShadow.y}px ${Math.max(1, exportShadow.blur)}px ${overlay.shadowColor})` : "none"};`,
+          `opacity:${overlay.opacity};`,
+          'background:transparent;">',
+          textMarkup,
+          "</div></foreignObject></svg>"
+        ].join("");
+
+        const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(foreignObject)}`;
+        try {
+          const image = await loadImageFromUrl(dataUrl);
+          ctx.drawImage(
+            image,
+            snapshot.x - (parseFloat(computed.paddingLeft || "0") * scaleX),
+            snapshot.y - (parseFloat(computed.paddingTop || "0") * scaleY),
+            svgWidth * scaleX,
+            svgHeight * scaleY
+          );
+        } catch (error) {
+          console.warn("Falling back to canvas text rendering for this overlay.", error);
+          drawTextOverlay(ctx, width, height);
+          return;
+        }
+      }
+    }
+
+    function drawTextOverlay(ctx, width, height) {
+      textOverlays.forEach((overlay) => {
+        const trimmedText = overlay.text.trim();
+        if (!trimmedText) return;
+
+        const snapshot = getOverlayRenderSnapshot(overlay, width, height);
+        const fallback = getScaledOverlayLayout(overlay, width, height);
+        const fontSize = snapshot ? snapshot.fontSize : fallback.fontSize;
+        const lineHeight = snapshot ? snapshot.lineHeight : fallback.lineHeight;
+        const maxWidth = snapshot ? snapshot.maxWidth : fallback.maxWidth;
+        const strokeWidth = snapshot ? snapshot.strokeWidth : fallback.strokeWidth;
+        const shadow = snapshot ? snapshot.shadow : fallback.shadow;
+        const shadowDirection = snapshot ? snapshot.shadowDirection : overlay.shadowDirection;
+        const shadowBlur = snapshot ? snapshot.shadowBlur : fallback.shadowBlur;
+        const padding = fallback.padding;
+
+        ctx.save();
+        ctx.font = `${getOverlayFontWeight(overlay.font)} ${fontSize}px ${getOverlayFontFamily(overlay.font)}`;
+        const lines = wrapTextLines(ctx, trimmedText, maxWidth);
+        if (!lines.length) {
+          ctx.restore();
+          return;
+        }
+
+        const x = snapshot ? snapshot.x : clamp(overlay.xPct * width, padding, width - padding);
+        const y = snapshot ? snapshot.y : clamp(overlay.yPct * height, padding, height - padding);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = overlay.strokeColor;
+        ctx.lineWidth = strokeWidth;
+        ctx.fillStyle = overlay.color;
+        if (shadow > 0) {
+          const shadowMetrics = getShadowMetrics(shadow, shadowDirection, shadowBlur);
+          ctx.shadowColor = overlay.shadowColor;
+          ctx.shadowBlur = shadowMetrics.blur;
+          ctx.shadowOffsetX = shadowMetrics.x;
+          ctx.shadowOffsetY = shadowMetrics.y;
+        } else {
+          ctx.shadowColor = "transparent";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0;
+        }
+
+        lines.forEach((line, index) => {
+          const lineY = y + index * lineHeight;
+          if (ctx.lineWidth > 0) {
+            ctx.globalAlpha = 1;
+            ctx.strokeText(line, x, lineY, maxWidth);
+          }
+          ctx.globalAlpha = overlay.opacity;
+          ctx.fillText(line, x, lineY, maxWidth);
+        });
+        ctx.restore();
+      });
+    }
+
+    function syncTextOverlaysFromDom() {
+      textOverlays.forEach((overlay) => {
+        const element = textOverlayLayer.querySelector(`[data-text-id="${overlay.id}"]`);
+        if (!element) return;
+        overlay.text = element.textContent || "";
+        const previewWidth = textOverlayLayer.clientWidth || 1;
+        const previewHeight = textOverlayLayer.clientHeight || 1;
+        overlay.xPct = clamp(element.offsetLeft / previewWidth, 0, 1);
+        overlay.yPct = clamp(element.offsetTop / previewHeight, 0, 1);
+      });
+      updateTextLayerList();
+      saveDraftState();
+    }
+
+    async function flushPendingPreviewRender() {
+      if (!sourceImage) return;
+      if (renderQueued) {
+        await new Promise((resolve) => window.requestAnimationFrame(resolve));
+      }
+      if (!renderQueued) return;
+      await new Promise((resolve) => window.requestAnimationFrame(resolve));
+    }
+
+    async function buildEnhancedResultBlob() {
+      if (!selectedFile || !sourceImage) return null;
+      syncTextOverlaysFromDom();
+      await flushPendingPreviewRender();
+
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = enhancedCanvas.width;
+      exportCanvas.height = enhancedCanvas.height;
+      const exportCtx = exportCanvas.getContext("2d", { willReadFrequently:true });
+      exportCtx.drawImage(enhancedCanvas, 0, 0);
+      if (document.fonts && textOverlays.some((overlay) => overlay.text.trim())) await document.fonts.ready;
+      try {
+        await drawTextOverlayFromDom(exportCtx, exportCanvas.width, exportCanvas.height);
+      } catch (error) {
+        console.warn("Falling back to canvas text export.", error);
+        drawTextOverlay(exportCtx, exportCanvas.width, exportCanvas.height);
+      }
+
+      const mimeType = getOutputMimeType(selectedFile);
+      const blob = await canvasToBlob(exportCanvas, mimeType, mimeType === "image/png" ? undefined : 0.92);
+      const extension = mimeType === "image/jpeg" ? "jpg" : mimeType.split("/")[1] || "png";
+      return {
+        blob,
+        outputName: `${getBaseName(selectedFile.name)}-enhanced.${extension}`,
+        dimensions: `${exportCanvas.width} × ${exportCanvas.height}`
+      };
+    }
+
+    function startTextDrag(event) {
+      const target = event.currentTarget;
+      const overlay = textOverlays.find((item) => item.id === target.dataset.textId);
+      if (!overlay) return;
+
+      if (isMobileLikeBrowser()) return;
+
+      selectedTextId = overlay.id;
+      updateTextOverlaySelection();
+      updateTextLayerList();
+      syncControlLabels();
+      const isTouchLikePointer = event.pointerType && event.pointerType !== "mouse";
+      if (isTouchLikePointer && document.activeElement !== target) {
+        focusTextOverlay(overlay.id);
+        return;
+      }
+      if (isTouchLikePointer) {
+        if (longPressDragState && longPressDragState.pointerId !== event.pointerId) {
+          cancelPendingLongPressDrag();
+        }
+        longPressDragState = {
+          id: overlay.id,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startXPct: overlay.xPct,
+          startYPct: overlay.yPct,
+          width: textOverlayLayer.getBoundingClientRect().width,
+          height: textOverlayLayer.getBoundingClientRect().height,
+          target
+        };
+        longPressDragState.timer = window.setTimeout(() => {
+          if (!longPressDragState || longPressDragState.pointerId !== event.pointerId) return;
+          dragState = {
+            id: overlay.id,
+            pointerId: event.pointerId,
+            startX: longPressDragState.startX,
+            startY: longPressDragState.startY,
+            startXPct: longPressDragState.startXPct,
+            startYPct: longPressDragState.startYPct,
+            width: longPressDragState.width,
+            height: longPressDragState.height,
+            moved: false
+          };
+          target.classList.add("is-dragging");
+          previewImageWrap.classList.add("is-dragging-text");
+          if (target.setPointerCapture) target.setPointerCapture(event.pointerId);
+          longPressDragState = null;
+        }, 260);
+        return;
+      }
+      const rect = textOverlayLayer.getBoundingClientRect();
+      dragState = {
+        id: overlay.id,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startXPct: overlay.xPct,
+        startYPct: overlay.yPct,
+        width: rect.width,
+        height: rect.height,
+        moved: false
+      };
+      target.classList.add("is-dragging");
+      previewImageWrap.classList.add("is-dragging-text");
+      target.setPointerCapture(event.pointerId);
+    }
+
+    function moveTextDrag(event) {
+      if (longPressDragState && event.pointerId === longPressDragState.pointerId) {
+        const deltaX = event.clientX - longPressDragState.startX;
+        const deltaY = event.clientY - longPressDragState.startY;
+        if (Math.hypot(deltaX, deltaY) > 10) {
+          cancelPendingLongPressDrag();
+        }
+      }
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const overlay = textOverlays.find((item) => item.id === dragState.id);
+      const element = textOverlayLayer.querySelector(`[data-text-id="${dragState.id}"]`);
+      if (!overlay || !element) return;
+
+      const deltaXPct = dragState.width ? (event.clientX - dragState.startX) / dragState.width : 0;
+      const deltaYPct = dragState.height ? (event.clientY - dragState.startY) / dragState.height : 0;
+      overlay.xPct = clamp(dragState.startXPct + deltaXPct, 0.02, 0.9);
+      overlay.yPct = clamp(dragState.startYPct + deltaYPct, 0.02, 0.9);
+      dragState.moved = true;
+      applyOverlayElementStyles(element, overlay);
+    }
+
+    function cancelPendingLongPressDrag() {
+      if (!longPressDragState) return;
+      if (longPressDragState.timer) window.clearTimeout(longPressDragState.timer);
+      longPressDragState = null;
+    }
+
+    function stopTextDrag(event) {
+      if (longPressDragState && event.pointerId === longPressDragState.pointerId) {
+        cancelPendingLongPressDrag();
+      }
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const element = textOverlayLayer.querySelector(`[data-text-id="${dragState.id}"]`);
+      if (element) {
+        element.classList.remove("is-dragging");
+        if (element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+      }
+      previewImageWrap.classList.remove("is-dragging-text");
+      const shouldRefocus = !dragState.moved;
+      dragState = null;
+      updateTextLayerList();
+      saveDraftState();
+      queueEnhance();
+      if (shouldRefocus && element) {
+        window.requestAnimationFrame(() => focusTextOverlay(element.dataset.textId));
+      }
+    }
+
+    async function enhanceImage({ silent = false } = {}) {
+      if (!selectedFile || !sourceImage) {
+        setStatus("Please upload an image first.", "error");
+        return;
+      }
+
+      const settings = getSettings();
+      const workingSize = getWorkingCanvasSize(sourceImage);
+      enhancedCanvas.width = workingSize.width;
+      enhancedCanvas.height = workingSize.height;
+      enhancedCtx.drawImage(sourceImage, 0, 0, workingSize.width, workingSize.height);
+
+      let imageData = enhancedCtx.getImageData(0, 0, enhancedCanvas.width, enhancedCanvas.height);
+      imageData = applyToneAndColor(imageData, settings);
+      imageData = applySharpen(imageData, settings.sharpness);
+      imageData = applySketch(imageData, settings.sketch);
+      imageData = applyCharcoal(imageData, settings.charcoal);
+      imageData = applyInk(imageData, settings.ink);
+      imageData = applyComicPop(imageData, settings.comicpop);
+      imageData = applyVignette(imageData, settings.vignette);
+      imageData = applyPoster(imageData, settings.poster);
+      enhancedCtx.putImageData(imageData, 0, 0);
+      applyPixelate(enhancedCanvas, enhancedCtx, settings.blur);
+      applyOutlineToCanvas(enhancedCanvas, settings.outline, settings.outlineColor);
+      enhancedResult = {
+        blob: null,
+        outputName: `${getBaseName(selectedFile.name)}-enhanced.${getOutputMimeType(selectedFile) === "image/jpeg" ? "jpg" : getOutputMimeType(selectedFile).split("/")[1] || "png"}`,
+        dimensions: `${enhancedCanvas.width} × ${enhancedCanvas.height}`
+      };
+
+      enhancedCanvas.hidden = false;
+      previewStage.hidden = false;
+      previewImageWrap.classList.remove("is-empty");
+      previewPlaceholder.hidden = true;
+      enhancedMeta.innerHTML = `${selectedFile.name} • Enhanced preview ready • ${enhancedResult.dimensions}`;
+      updateButtons();
+      if (!silent) setStatus("Image enhanced successfully.", "success");
+    }
+
+    function queueEnhance() {
+      syncControlLabels();
+      if (!sourceImage) return;
+      if (renderQueued) return;
+      renderQueued = true;
+      window.requestAnimationFrame(async () => {
+        renderQueued = false;
+        try {
+          await enhanceImage({ silent:true });
+        } catch (error) {
+          console.error(error);
+          setStatus("Something went wrong while previewing the enhancement.", "error");
+        }
+      });
+    }
+
+    function syncPreviewAfterResize() {
+      if (!sourceImage || previewStage.hidden) return;
+      renderTextOverlays();
+      queueEnhance();
+    }
+
+    async function useSelectedFile(file, options = {}) {
+      const shouldSave = options.save !== false;
+      const preserveDraft = options.preserveDraft === true;
+      clearEnhancedResult();
+
+      if (sourceObjectUrl && sourceObjectUrl.startsWith("blob:")) URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = "";
+      sourceImage = null;
+      selectedFile = null;
+
+      if (!preserveDraft) {
+        resetSettingsForFreshImage();
+      }
+
+      if (!isImageFile(file)) {
+        fileMeta.textContent = "No image loaded yet.";
+        updateButtons();
+        setStatus("");
+        return;
+      }
+
+      if (isLikelyHeicFile(file)) {
+        fileMeta.textContent = "No image loaded yet.";
+        updateButtons();
+        setStatus("iPhone HEIC photos are not supported here yet. Please choose or export a JPG, PNG, or WEBP image.", "error");
+        return;
+      }
+
+      try {
+        const { img, url } = await loadImage(file, options.sourceUrl || "");
+        selectedFile = file;
+        sourceImage = img;
+        sourceObjectUrl = url;
+        fileMeta.textContent = `${file.name} • ${formatBytes(file.size)} • ${img.naturalWidth} × ${img.naturalHeight}`;
+        if (shouldSave && window.toolSession) {
+          window.toolSession.saveImage(TOOL_SESSION_ID, file).catch((error) => {
+            console.warn("Could not save the current enhancer image for return visits.", error);
+          });
+        }
+        updateButtons();
+        setStatus("Image loaded. Adjust the settings to preview changes automatically.", "success");
+      } catch (error) {
+        console.error(error);
+        fileMeta.textContent = "No image loaded yet.";
+        clearEnhancedResult();
+        updateButtons();
+        setStatus("Could not load that image.", "error");
+        return;
+      }
+
+      try {
+        await enhanceImage({ silent:true });
+        renderTextOverlays();
+        syncControlLabels();
+      } catch (error) {
+        console.error(error);
+        enhancedCanvas.hidden = true;
+        previewStage.hidden = true;
+        previewImageWrap.classList.add("is-empty");
+        previewPlaceholder.hidden = false;
+        updateButtons();
+        setStatus("The image loaded, but iPhone Safari could not process the preview. Try a smaller JPG or PNG image.", "error");
+      }
+    }
+
+    imageInput.addEventListener("change", async () => {
+      const file = imageInput.files && imageInput.files[0];
+      await useSelectedFile(file);
+    });
+
+    imageInput.addEventListener("myimages:files", async (event) => {
+      const file = event.detail && event.detail.file;
+      if (file) await useSelectedFile(file, { sourceUrl: event.detail && event.detail.dataUrl });
+    });
+
+    mobileDisclosures.forEach((section) => {
+      const toggle = section.querySelector(".mobileDisclosure__toggle");
+      if (!toggle) return;
+      toggle.addEventListener("click", () => {
+        if (window.innerWidth > 760) return;
+        const shouldOpen = !section.classList.contains("is-open");
+        setMobileDisclosureOpen(section, shouldOpen);
+      });
+    });
+
+    if (mobileUploadBtn) {
+      mobileUploadBtn.addEventListener("click", () => {
+        imageInput.click();
+      });
+    }
+
+    if (textPanelDownloadBtn) {
+      textPanelDownloadBtn.addEventListener("click", () => {
+        if (!downloadBtn.disabled) downloadBtn.click();
+      });
+    }
+
+    if (textPanelSaveToMyImagesBtn) {
+      textPanelSaveToMyImagesBtn.addEventListener("click", () => {
+        if (!saveToMyImagesBtn.disabled) saveToMyImagesBtn.click();
+      });
+    }
+
+    if (mobileClearImageBtn) {
+      mobileClearImageBtn.addEventListener("click", () => {
+        if (!clearImageBtn.disabled) clearImageBtn.click();
+      });
+    }
+
+    if (mobileResetBtn) {
+      mobileResetBtn.addEventListener("click", () => {
+        if (!resetBtn.disabled) resetBtn.click();
+      });
+    }
+
+    if (mobileOverlayTextInput) {
+      mobileOverlayTextInput.addEventListener("input", () => {
+        updateSelectedTextContent(mobileOverlayTextInput.value);
+      });
+    }
+
+    if (mobileTextModalInput) {
+      mobileTextModalInput.addEventListener("input", () => {
+        syncSelectedTextFromModal();
+      });
+    }
+
+    if (mobileTextModalDoneBtn) {
+      mobileTextModalDoneBtn.addEventListener("click", () => {
+        syncSelectedTextFromModal();
+        mobileTextModalWasOpen = false;
+        closeMobileTextModal();
+      });
+    }
+
+    if (mobileTextModalCancelBtn) {
+      mobileTextModalCancelBtn.addEventListener("click", () => {
+        mobileTextModalWasOpen = false;
+        closeMobileTextModal();
+      });
+    }
+
+    if (mobileTextModal) {
+      mobileTextModal.addEventListener("click", (event) => {
+        if (event.target !== mobileTextModal) return;
+        mobileTextModalWasOpen = false;
+        closeMobileTextModal();
+      });
+    }
+
+    if (doneEditingTextBtn) {
+      doneEditingTextBtn.addEventListener("click", () => {
+        exitMobileTextEditing();
+      });
+    }
+
+    bindMoveButtonHold(moveTextUpBtn, 0, -0.02);
+    bindMoveButtonHold(moveTextLeftBtn, -0.02, 0);
+    bindMoveButtonHold(moveTextDownBtn, 0, 0.02);
+    bindMoveButtonHold(moveTextRightBtn, 0.02, 0);
+
+    document.addEventListener("pointerup", stopMoveButtonHold);
+    document.addEventListener("pointercancel", stopMoveButtonHold);
+
+    async function restoreToolImage() {
+      if (!window.toolSession) return;
+
+      try {
+        const file = await window.toolSession.getImage(TOOL_SESSION_ID);
+        if (!file) return;
+        await useSelectedFile(file, { save:false, preserveDraft:true });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    controls.sharedRange.addEventListener("input", () => {
+      adjustmentState[activeAdjustment] = Number(controls.sharedRange.value);
+      syncControlLabels();
+      saveDraftState();
+      queueEnhance();
+    });
+
+    if (controls.outlineColor) {
+      controls.outlineColor.addEventListener("input", () => {
+        saveDraftState();
+        queueEnhance();
+      });
+    }
+    controls.blackWhite.addEventListener("change", () => {
+      saveDraftState();
+      queueEnhance();
+    });
+    controls.invert.addEventListener("change", () => {
+      saveDraftState();
+      queueEnhance();
+    });
+
+    adjustmentButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeAdjustment = button.dataset.adjustment;
+        syncControlLabels();
+        saveDraftState();
+      });
+    });
+
+    Object.values(textControls).forEach((input) => {
+      input.addEventListener("input", syncSelectedTextFromControls);
+      input.addEventListener("change", syncSelectedTextFromControls);
+    });
+
+    textControls.shadowDirection.addEventListener("input", () => {
+      if (Number(textControls.shadow.value) > 0 || Number(textControls.shadowBlur.value) > 0) return;
+      textControls.shadow.value = "8";
+      syncSelectedTextFromControls();
+    });
+
+    textControls.shadowBlur.addEventListener("input", () => {
+      if (Number(textControls.shadow.value) > 0) return;
+      textControls.shadow.value = "8";
+      syncSelectedTextFromControls();
+    });
+
+    addTextBtn.addEventListener("click", () => {
+      const overlay = createTextOverlay();
+      textOverlays.push(overlay);
+      selectedTextId = overlay.id;
+      renderTextOverlays();
+      syncControlLabels();
+      saveDraftState();
+      queueEnhance();
+      if (isMobileLikeBrowser()) {
+        revealMobileTextTools();
+      } else {
+        focusTextOverlay(overlay.id);
+        window.setTimeout(() => {
+          if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.textId === overlay.id) return;
+          focusTextOverlay(overlay.id);
+        }, 0);
+      }
+    });
+
+    deleteTextBtn.addEventListener("click", () => {
+      removeSelectedTextOverlay();
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!selectedTextId) return;
+      if (isMobileLikeBrowser()) return;
+      if (event.target.closest(".textOverlayItem")) return;
+      if (event.target.closest(".textOverlayPanel")) {
+        blurActiveTextOverlay();
+        return;
+      }
+      if (event.target.closest(".mobileTextModal")) return;
+      cancelPendingLongPressDrag();
+      clearTextSelection();
+    });
+
+    document.addEventListener("touchstart", (event) => {
+      if (!isMobileLikeBrowser()) return;
+      if (selectedTextId) return;
+      const target = event.target;
+      if (!target || !target.closest) return;
+      if (target.closest(".textOverlayItem")) return;
+      if (target.closest(".mobileTextModal")) return;
+      if (target.closest(".textOverlayPanel")) return;
+      if (target.closest("button, select, input, textarea, label, .textLayerChip, .mobileDisclosure__toggle, .siteNav__toggle, .siteNav__menu a")) {
+        blurActiveTextOverlay();
+        blurMobileTextInput();
+      } else {
+        blurMobileTextInput();
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener("touchend", (event) => {
+      if (!isMobileLikeBrowser()) return;
+      if (selectedTextId) return;
+      if (!mobileOverlayTextInput) return;
+      if (document.activeElement !== mobileOverlayTextInput) return;
+
+      const actionTarget = getImmediateActionTarget(event.target);
+      if (!actionTarget) return;
+      if (actionTarget.closest(".mobileTextModal")) return;
+      if (actionTarget.closest(".textOverlayPanel")) return;
+
+      event.preventDefault();
+      blurMobileTextInput();
+      blurActiveTextOverlay();
+      window.setTimeout(() => {
+        if (typeof actionTarget.click === "function") {
+          actionTarget.click();
+        }
+      }, 0);
+    }, { passive: false, capture: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (!selectedTextId) return;
+      const activeElement = document.activeElement;
+      if (activeElement && activeElement.classList && activeElement.classList.contains("textOverlayItem")) {
+        return;
+      }
+      if (event.key !== "Delete" && event.key !== "Backspace") return;
+      event.preventDefault();
+      removeSelectedTextOverlay();
+    });
+
+    resetBtn.addEventListener("click", resetSettings);
+    clearImageBtn.addEventListener("click", clearCurrentImage);
+
+    downloadBtn.addEventListener("click", async () => {
+      if (!enhancedResult) {
+        setStatus("Enhance an image first.", "error");
+        return;
+      }
+
+      try {
+        const exportResult = await buildEnhancedResultBlob();
+        if (!exportResult) {
+          setStatus("Enhance an image first.", "error");
+          return;
+        }
+        const url = URL.createObjectURL(exportResult.blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = exportResult.outputName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus("Your enhanced image download has started.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not prepare the download.", "error");
+      }
+    });
+
+    saveToMyImagesBtn.addEventListener("click", async () => {
+      if (!enhancedResult || !window.myImagesBucket) {
+        setStatus("Enhance an image first.", "error");
+        return;
+      }
+
+      try {
+        const exportResult = await buildEnhancedResultBlob();
+        if (!exportResult) {
+          setStatus("Enhance an image first.", "error");
+          return;
+        }
+        await window.myImagesBucket.addImage({
+          blob: exportResult.blob,
+          name: exportResult.outputName,
+          type: exportResult.blob.type
+        });
+        window.myImagesBucket.refresh();
+        window.setTimeout(() => window.myImagesBucket.refresh(), 250);
+        setStatus("Added to My Images.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not add that image to My Images.", "error");
+      }
+    });
+
+    syncControlLabels();
+    applyDraftState(loadDraftState());
+    renderTextOverlays();
+    syncControlLabels();
+    updateButtons();
+    syncMobileDisclosures();
+    window.addEventListener("resize", () => {
+      syncMobileDisclosures();
+      if (resizeSyncTimer) window.clearTimeout(resizeSyncTimer);
+      resizeSyncTimer = window.setTimeout(() => {
+        syncPreviewAfterResize();
+      }, 120);
+    });
+    restoreToolImage();
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

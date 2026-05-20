@@ -1,0 +1,4878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Background Remover (Free AI Tool) | Remove Image Background Instantly</title>
+  <meta name="description" content="Remove image backgrounds with AI or color targeting. Edit people, products, logos, and artwork, then download transparent PNGs or styled backgrounds." />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/background-remover.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#e7f0ec" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The BEST Background Remover | AI & Precision Background Removal" />
+  <meta property="og:description" content="Remove backgrounds from people, products, artwork, sketches, and logos with AI and precision tools, then export or place them into styled scenes." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/background-remover.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The BEST Background Remover | AI & Precision Background Removal" />
+  <meta name="twitter:description" content="Remove backgrounds from people, products, artwork, sketches, and logos with AI and precision tools, then export or place them into styled scenes." />
+   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+ <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --line-soft:#1f1f1f;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --shadow:none;
+      --radius:20px;
+      --radius-sm:20px;
+      --checker-a:#f3f3f3;
+      --checker-b:#e6e6e6;
+      --ok:#126b39;
+      --warn:#8a5a00;
+      --danger:#a61b1b;
+      --sticky-preview-top:84px;
+    }
+
+    * { box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:none;
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel--stickyPreview{
+      overflow:visible;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__head h1,
+    .panel__head h2{
+      margin:0 0 6px;
+    }
+
+    .panel__head h2{
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .panel__head p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .panel__body{ padding:18px; }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      border:none;
+      border-radius:0;
+      background:none;
+      box-shadow:none;
+      display:grid;
+      place-items:center;
+      overflow:visible;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.01em;
+      text-shadow:none;
+      background:none;
+      -webkit-background-clip:initial;
+      background-clip:initial;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .previewGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-bottom:18px;
+      align-items:start;
+    }
+
+    .previewCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .previewCard--result{
+      position:sticky;
+      top:calc(var(--sticky-preview-top) + 12px);
+      z-index:220;
+    }
+
+    .previewCard__label{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      background:var(--soft-2);
+      font-weight:700;
+      font-size:.92rem;
+    }
+
+    .previewCard__label--withTools{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .zoomControls{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:.8rem;
+      font-weight:800;
+    }
+
+    .zoomControls input{
+      width:110px;
+      accent-color:var(--brand);
+    }
+
+    .zoomControls button{
+      appearance:none;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#fff;
+      color:var(--text);
+      padding:5px 9px;
+      font:inherit;
+      font-size:.74rem;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .checker.is-eraser-active{
+  cursor: crosshair;
+}
+
+#processedCanvas.eraser-active{
+  cursor: crosshair;
+}
+
+#processedCanvas.magic-erase-active{
+  cursor: cell;
+}
+
+#processedCanvas.eraser-drawing{
+  cursor: crosshair;
+}
+
+    .checker{
+      background:
+        linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) -12px 0/24px 24px,
+        linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) -12px 0/24px 24px,
+        linear-gradient(var(--checker-b), var(--checker-b));
+      min-height:360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+    }
+
+    .checker.is-zoomed{
+      overflow:auto;
+      align-items:flex-start;
+      justify-content:flex-start;
+      max-height:70vh;
+    }
+
+    .checker img,
+    .checker canvas{
+      max-width:100%;
+      max-height:52vh;
+      display:block;
+      object-fit:contain;
+      border-radius:8px;
+    }
+
+    #processedCanvas{
+      touch-action:none;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    .workstationGrid{
+      display:grid;
+      grid-template-columns:1.05fr 1.2fr 1.2fr;
+      gap:16px;
+      align-items:start;
+    }
+
+    .lowerGrid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+      margin-top:16px;
+      align-items:stretch;
+    }
+
+    .controlsCard,
+    .downloadCard,
+    .sceneCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+      height:100%;
+    }
+
+    .controlsCard__head,
+    .downloadCard__head,
+    .sceneCard__head{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background:var(--soft-2);
+      font-weight:900;
+      font-size:1.18rem;
+      line-height:1.2;
+    }
+
+    .controlsCard__body,
+    .downloadCard__body,
+    .sceneCard__body{
+      padding:14px;
+    }
+
+    .uploadZone{
+      border:1.5px dashed var(--line);
+      background:var(--soft-2);
+      border-radius:var(--radius);
+      padding:18px;
+      text-align:center;
+    }
+
+    .btnRow,
+    .downloadRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+    }
+
+    .downloadGroups{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .downloadGroup{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      padding:14px;
+      display:grid;
+      gap:10px;
+      align-content:start;
+    }
+
+    .downloadGroup__title{
+      margin:0;
+      font-size:1rem;
+      line-height:1.25;
+      font-weight:900;
+      color:var(--text);
+    }
+
+    .downloadGroup__note{
+      margin:0;
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.45;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+    }
+
+    .infoCard h3{
+      margin:0 0 8px;
+      font-size:1rem;
+      line-height:1.25;
+      font-weight:900;
+      color:var(--text);
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      font-size:.94rem;
+      line-height:1.55;
+    }
+
+    .btn,
+    .fileLabel,
+    .presetBtn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      box-shadow:none;
+      cursor:pointer;
+      padding:12px 16px;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover,
+    .fileLabel:hover,
+    .presetBtn:hover{ background:var(--brand-dark); }
+
+    .btn:active,
+    .fileLabel:active,
+    .presetBtn:active,
+    .tabBtn:active,
+    .thumbBtn:active{
+      transform:translateY(1px);
+    }
+
+    .btn:disabled,
+    .fileLabel:disabled,
+    .presetBtn:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .btn--light,
+    .presetBtn{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover,
+    .presetBtn:hover{ background:#e3ebff; }
+    .btn--full{ width:100%; }
+
+    .btn--mini{
+      min-height:38px;
+      padding:8px 12px;
+      font-size:.84rem;
+      border-radius:10px;
+    }
+
+    .fileLabel.is-disabled{
+      opacity:.6;
+      cursor:not-allowed;
+      pointer-events:none;
+    }
+
+    input[type="file"]{
+      position:absolute;
+      inline-size:1px;
+      block-size:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .fileMeta,
+    .status,
+    .sceneMeta{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.45;
+      word-break:break-word;
+    }
+
+    .status--ok{ color:var(--ok); }
+    .status--warn{ color:var(--warn); }
+    .status--error{ color:var(--danger); }
+
+    .helperNote{
+      margin-top:10px;
+      font-size:.84rem;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .settingsStack{ display:grid; gap:14px; }
+
+    .field{
+      display:grid;
+      gap:7px;
+      align-content:start;
+    }
+
+    .field label{
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .field small{
+      color:var(--muted);
+      line-height:1.4;
+      font-size:.84rem;
+    }
+
+    select,
+    input[type="range"]{ width:100%; }
+
+    input[type="range"]{ accent-color:var(--brand); }
+
+    input[type="color"]{
+      width:100%;
+      height:46px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:4px;
+      cursor:pointer;
+    }
+
+    .valueLine{
+      color:var(--muted);
+      font-size:.9rem;
+      font-weight:700;
+    }
+
+    .subSection{
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:var(--soft-2);
+      display:grid;
+      gap:12px;
+    }
+
+    .subSection__title{
+      font-size:.88rem;
+      font-weight:800;
+      color:#344054;
+      margin:0;
+    }
+
+    .progressWrap{
+      margin-top:14px;
+      display:none;
+      text-align:left;
+    }
+
+    .progressWrap.active{ display:block; }
+
+    .progressLabel{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-size:.84rem;
+      font-weight:700;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .progressTrack{
+      width:100%;
+      height:12px;
+      border-radius:999px;
+      background:#e7eefc;
+      overflow:hidden;
+      border:1px solid #d3def5;
+    }
+
+    .progressBar{
+      width:0%;
+      height:100%;
+      background:var(--brand);
+      transition:width .25s ease;
+    }
+
+    .sceneSummary{ display:grid; gap:10px; }
+
+    .sceneBullet{
+      padding:10px 12px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      color:#475467;
+      font-size:.88rem;
+      line-height:1.45;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(15, 23, 42, .48);
+      z-index:3000;
+      padding:20px;
+      overscroll-behavior:contain;
+    }
+
+    .modal.active{ display:flex; }
+
+    .modalDialog{
+      width:min(1180px, 100%);
+      max-height:min(calc(100vh - 40px), calc(100dvh - 40px));
+      background:#fff;
+      border-radius:22px;
+      box-shadow:none;
+      border:1.5px solid var(--line);
+      overflow:hidden;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+    }
+
+    .modalHead,
+    .modalFoot{
+      padding:14px 18px;
+      border-bottom:1px solid var(--line);
+      background:var(--soft-2);
+    }
+
+    .modalFoot{
+      border-bottom:0;
+      border-top:1px solid var(--line);
+    }
+
+    .modalHeadRow,
+    .modalFootRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .modalTitle{
+      margin:0;
+      font-size:1.1rem;
+      font-weight:900;
+    }
+
+    .modalSub{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.45;
+    }
+
+    .modalBody{
+      padding:18px;
+      overflow:auto;
+      overscroll-behavior:contain;
+      display:grid;
+      grid-template-columns:minmax(0, 1.2fr) minmax(320px, .95fr);
+      gap:18px;
+      align-items:start;
+    }
+
+    .sceneStageCard,
+    .sceneControlsCard{
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+      overflow:visible;
+    }
+
+    .sceneStageCard__head,
+    .sceneControlsCard__head{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      background:var(--soft-2);
+      font-weight:800;
+      font-size:.95rem;
+    }
+
+    .sceneStageCard__body,
+    .sceneControlsCard__body{
+      padding:14px;
+    }
+
+    .sceneStageWrap{
+      background:
+        linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) -12px 0/24px 24px,
+        linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) -12px 0/24px 24px,
+        linear-gradient(var(--checker-b), var(--checker-b));
+      border-radius:var(--radius);
+      min-height:520px;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:16px;
+      touch-action:none;
+      user-select:none;
+    }
+
+    .sceneStageWrap canvas{
+      max-width:100%;
+      max-height:72vh;
+      display:block;
+      border-radius:10px;
+      background:#fff;
+      box-shadow:none;
+      cursor:grab;
+    }
+
+    .sceneStageWrap canvas.is-dragging{ cursor:grabbing; }
+
+    .scenePlacementControls{
+      margin-top:16px;
+      display:grid;
+      gap:14px;
+    }
+
+    .sceneControlsCard__body{
+      display:grid;
+      gap:14px;
+      align-content:start;
+    }
+
+    .sceneThumbGridWrap{
+      max-height:62vh;
+      overflow:auto;
+      padding-right:4px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .tabBtn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:#fff;
+      color:#334155;
+      padding:10px 12px;
+      min-height:42px;
+      border-radius:var(--radius-sm);
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .tabBtn.active{
+      background:#111111;
+      border-color:#111111;
+      color:#ffffff;
+    }
+
+    .thumbGrid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .thumbBtn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:#fff;
+      padding:8px;
+      border-radius:14px;
+      cursor:pointer;
+      display:grid;
+      gap:8px;
+      text-align:left;
+    }
+
+    .thumbBtn.active{
+      border-color:var(--line);
+      box-shadow:0 0 0 2px rgba(17,17,17,.08);
+      background:var(--soft-2);
+    }
+
+    .thumbBtn canvas{
+      width:100%;
+      aspect-ratio:4 / 3;
+      border-radius:10px;
+      display:block;
+      background:#f2f2ee;
+      border:1px solid #edf1f7;
+    }
+
+    .thumbTitle{
+      font-size:.78rem;
+      font-weight:800;
+      color:#344054;
+      line-height:1.25;
+    }
+
+    .sceneControlStack,
+    .presetGrid{
+      display:grid;
+      gap:14px;
+    }
+
+    .presetGrid{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .swatchBtn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius-sm);
+      padding:8px;
+      cursor:pointer;
+      display:grid;
+      gap:7px;
+      text-align:left;
+      min-height:78px;
+    }
+
+    .swatchBtn.active{
+      border-color:var(--line);
+      box-shadow:0 0 0 2px rgba(17,17,17,.08);
+      background:var(--soft-2);
+    }
+
+    .swatchChip{
+      width:100%;
+      height:34px;
+      border-radius:9px;
+      border:1px solid rgba(15,23,42,.08);
+    }
+
+    .swatchLabel{
+      font-size:.78rem;
+      font-weight:800;
+      color:#344054;
+      line-height:1.2;
+    }
+
+    .previewCard.is-pickable .checker{
+      outline:2px dashed var(--line);
+      outline-offset:-8px;
+    }
+
+    .previewCard.is-pickable img{
+      cursor:crosshair;
+    }
+
+    .inlineToggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      font-size:.9rem;
+      color:#475467;
+    }
+
+    .inlineToggle input{
+      width:18px;
+      height:18px;
+    }
+
+    .eraserToggleCard{
+      border:2px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:14px;
+      display:grid;
+      gap:8px;
+      color:var(--text);
+      cursor:pointer;
+      transition:background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+
+    .eraserToggleCard:hover{
+      background:#e3ebff;
+      transform:translateY(-1px);
+    }
+
+    .eraserToggleCard.is-active{
+      background:var(--brand);
+      color:#fff;
+      box-shadow:0 0 0 3px rgba(17,17,17,.12);
+    }
+
+    .eraserToggleCard__top{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:950;
+      font-size:1rem;
+      letter-spacing:-.01em;
+    }
+
+    .eraserToggleCard__top input{
+      width:22px;
+      height:22px;
+      accent-color:var(--brand);
+      flex:0 0 auto;
+    }
+
+    .eraserToggleCard.is-active .eraserToggleCard__top input{
+      accent-color:#fff;
+    }
+
+    .eraserToggleCard__note{
+      margin:0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:.86rem;
+      font-weight:650;
+    }
+
+    .eraserToggleCard.is-active .eraserToggleCard__note{
+      color:rgba(255,255,255,.86);
+    }
+
+    .cleanupModeGrid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .cleanupModeCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:12px;
+      display:grid;
+      gap:6px;
+      cursor:pointer;
+      transition:background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+
+    .cleanupModeCard:hover{
+      background:#e3ebff;
+      transform:translateY(-1px);
+    }
+
+    .cleanupModeCard.is-selected{
+      background:var(--brand);
+      color:#fff;
+      box-shadow:0 0 0 3px rgba(17,17,17,.12);
+    }
+
+    .cleanupModeCard__top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:900;
+    }
+
+    .cleanupModeCard__top input{
+      width:18px;
+      height:18px;
+      accent-color:var(--brand);
+    }
+
+    .cleanupModeCard.is-selected .cleanupModeCard__top input{
+      accent-color:#fff;
+    }
+
+    .cleanupModeCard__note{
+      margin:0;
+      color:var(--muted);
+      font-size:.82rem;
+      line-height:1.4;
+    }
+
+    .cleanupModeCard.is-selected .cleanupModeCard__note{
+      color:rgba(255,255,255,.86);
+    }
+
+    .miniNote{
+      color:var(--muted);
+      font-size:.82rem;
+      line-height:1.45;
+    }
+
+    .sceneGestureHint{
+      margin-top:16px;
+      padding:12px 14px;
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      background:var(--soft-2);
+      color:#475467;
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .sceneStylingPanel{
+      display:grid;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .sceneInlineTools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .sceneInlineTools .btn{
+      min-height:42px;
+      padding:10px 14px;
+    }
+
+    .sceneControlGroup{
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      background:var(--soft-2);
+      padding:12px;
+      display:grid;
+      gap:12px;
+    }
+
+    .sceneControlGroup[hidden]{ display:none !important; }
+
+    .sceneControlTitle{
+      margin:0;
+      font-size:.88rem;
+      font-weight:800;
+      color:#344054;
+    }
+
+
+    .accordionCard{
+      transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+
+    .accordionCard.is-open{
+      border-color:var(--line);
+      box-shadow:0 0 0 2px rgba(17,17,17,.08);
+      background:#f7f7f2;
+    }
+
+    .accordionCard.is-open .accordionToggle{
+      background:#f0f0ec;
+      color:var(--text);
+    }
+
+    .accordionCard.is-open .accordionBody{
+      background:var(--bg);
+    }
+
+    .accordionToggle{
+      width:100%;
+      border:0;
+      appearance:none;
+      background:var(--soft-2);
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      cursor:pointer;
+    }
+
+    .accordionIcon{
+      width:14px;
+      height:14px;
+      position:relative;
+      flex:0 0 14px;
+    }
+
+    .accordionIcon::before,
+    .accordionIcon::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:14px;
+      height:2px;
+      background:#2957c8;
+      border-radius:999px;
+      transform:translate(-50%, -50%);
+      transition:transform .2s ease, opacity .2s ease;
+    }
+
+    .accordionIcon::after{
+      transform:translate(-50%, -50%) rotate(90deg);
+    }
+
+    .accordionCard.is-open .accordionIcon::after{
+      opacity:0;
+      transform:translate(-50%, -50%) rotate(90deg) scale(.6);
+    }
+
+    .downloadMenuWrap{
+      position:relative;
+      width:100%;
+    }
+
+    .downloadMenuPanel{
+      display:none;
+      margin-top:10px;
+      padding:10px;
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      background:var(--soft-2);
+      box-shadow:none;
+      gap:10px;
+    }
+
+    .downloadMenuPanel.is-open{
+      display:grid;
+    }
+
+    .modalExportField{
+      min-width:220px;
+      gap:6px;
+    }
+
+    .modalExportField label{
+      font-size:.8rem;
+      font-weight:800;
+      color:#475467;
+    }
+
+    .modalExportField select{
+      min-width:220px;
+    }
+
+    .siteNav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(246,246,243,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--line);
+}
+
+.siteNav__inner{
+  max-width:1280px;
+  margin:0 auto;
+  padding:12px 14px;
+  display:grid;
+  gap:12px;
+}
+
+.siteNav__top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.siteNav__brand{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:900;
+  font-size:1rem;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+
+.siteNav__toggle{
+  appearance:none;
+  border:1.5px solid var(--line);
+  background:var(--soft);
+  color:var(--text);
+  border-radius:999px;
+  min-height:42px;
+  padding:8px 12px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:inherit;
+  font-size:.88rem;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.siteNav__toggleBars{
+  width:18px;
+  height:12px;
+  position:relative;
+  display:block;
+}
+
+.siteNav__toggleBars::before,
+.siteNav__toggleBars::after,
+.siteNav__toggleBars span{
+  content:"";
+  position:absolute;
+  left:0;
+  width:18px;
+  height:2px;
+  border-radius:999px;
+  background:currentColor;
+  transition:transform .18s ease, opacity .18s ease, top .18s ease;
+}
+
+.siteNav__toggleBars::before{ top:0; }
+.siteNav__toggleBars span{ top:5px; }
+.siteNav__toggleBars::after{ top:10px; }
+.siteNav.is-open .siteNav__toggleBars::before{ top:5px; transform:rotate(45deg); }
+.siteNav.is-open .siteNav__toggleBars span{ opacity:0; }
+.siteNav.is-open .siteNav__toggleBars::after{ top:5px; transform:rotate(-45deg); }
+
+.siteNav__menu{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding-top:2px;
+}
+
+.siteNav.is-open .siteNav__menu{
+  display:flex;
+}
+
+.siteNav__menu a{
+  display:inline-flex;
+  align-items:center;
+  width:min(100%, 280px);
+  max-width:100%;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--text);
+  border:1.5px solid var(--line);
+  background:var(--soft);
+  border-radius:999px;
+  padding:9px 12px;
+  font-size:.92rem;
+  font-weight:700;
+  transition:.15s;
+}
+
+.siteNav__menu a:hover{
+  background:var(--soft-2);
+  border-color:var(--line);
+}
+
+.siteNav__menu a.is-active{
+  background:var(--brand);
+  color:#fff;
+  border-color:var(--brand);
+}
+
+@media (min-width: 880px){
+  .siteNav__inner{
+    padding:12px 22px;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+  }
+
+  .siteNav__toggle{ display:none; }
+
+  .siteNav__menu{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .siteNav__menu a{
+    width:auto;
+    max-width:none;
+    border-color:transparent;
+    border-radius:999px;
+    padding:8px 12px;
+  }
+}
+
+    @media (max-width: 1180px){
+      .workstationGrid,
+      .lowerGrid,
+      .downloadGroups,
+      .helperGrid,
+      .modalBody{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .panel--stickyPreview .panel__body{
+        display:grid;
+        gap:12px;
+      }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{
+        width:60px;
+        margin:0;
+      }
+
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+
+      .heroTitle h1{
+        font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.012em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+        background:none;
+        -webkit-background-clip:initial;
+        background-clip:initial;
+        color:var(--text);
+        text-shadow:none;
+        padding:0;
+      }
+
+      .heroTitle p{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .previewIntroText{
+        display:none;
+      }
+
+      .previewGrid{
+        display:contents;
+      }
+
+      .previewCard--original,
+      .previewCard--result{
+        display:none;
+      }
+
+      .previewCard--original.is-visible,
+      .previewCard--result.is-visible{
+        display:block;
+      }
+
+      .previewCard--result{
+        position:sticky;
+        top:calc(var(--sticky-preview-top) + 12px);
+        z-index:260;
+      }
+
+      .accordionBody{
+        display:none;
+        border-top:1px solid var(--line);
+      }
+
+      .accordionCard.is-open .accordionBody{
+        display:block;
+      }
+
+      .controlsCard__head.accordionToggle,
+      .sceneCard__head.accordionToggle,
+      .downloadCard__head.accordionToggle{
+        min-height:60px;
+        padding:14px 16px;
+        font-size:1rem;
+      }
+
+      .checker{
+        min-height:240px;
+      }
+
+      .checker img,
+      .checker canvas{
+        max-height:36vh;
+      }
+
+      .modal{
+        padding:max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+        align-items:flex-start;
+      }
+
+      .modalDialog{
+        width:100%;
+        max-height:min(calc(100vh - 20px), calc(100dvh - 20px));
+        margin:0;
+        border-radius:18px;
+        display:flex;
+        flex-direction:column;
+        overflow:hidden;
+      }
+
+      .modalHead{
+        padding:12px 14px;
+      }
+
+      .modalSub{
+        display:none;
+      }
+
+      .modalBody{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+        padding:12px;
+        overflow-y:auto;
+        overflow-x:hidden;
+        -webkit-overflow-scrolling:touch;
+      }
+
+      .sceneStageCard{
+        order:1;
+        position:relative;
+        top:auto;
+        z-index:auto;
+        background:#fff;
+      }
+
+      .sceneControlsCard{
+        order:2;
+        position:relative;
+        z-index:auto;
+        overflow:visible;
+      }
+
+      .sceneStageCard__head,
+      .sceneControlsCard__head,
+      .tabs,
+      .sceneThumbGridWrap{
+        position:relative;
+        z-index:auto;
+      }
+
+      .sceneStageWrap{
+        min-height:260px;
+        max-height:none;
+        padding:10px;
+        overflow:hidden;
+      }
+
+      .sceneStageWrap canvas{
+        width:100%;
+        height:auto;
+        max-width:100%;
+        max-height:none;
+        touch-action:none;
+      }
+
+      .sceneThumbGridWrap{
+        max-height:none;
+        overflow:visible;
+        padding-right:0;
+      }
+
+      .thumbGrid,
+      .presetGrid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+
+      .app{
+        padding:14px;
+      }
+
+      .downloadRow,
+      .btnRow{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .downloadRow .btn,
+      .downloadRow a.btn,
+      .btnRow .btn,
+      .btnRow .fileLabel{
+        width:100%;
+      }
+
+      .modalExportField,
+      .modalExportField select{
+        width:100%;
+        min-width:0;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "The Best Image Editor",
+    "url": "https://www.thebestimageeditor.com/",
+    "description": "AI and precision background removal tool for people, products, logos, sketches, and artwork.",
+    "inLanguage": "en-US",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://www.thebestimageeditor.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Best Image Editor",
+    "url": "https://www.thebestimageeditor.com/",
+    "logo": "https://www.thebestimageeditor.com/icon.png",
+    "description": "Background removal tool with AI and precision modes for images, art, and product mockups."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Background Remover",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Remove image backgrounds with AI or color targeting, refine edges, erase leftover areas, and export transparent or styled-background images.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "AI background removal",
+      "Color targeting",
+      "Eraser cleanup",
+      "Transparent PNG downloads",
+      "Color and gradient background exports"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Background Remover",
+        "url": "https://www.thebestimageeditor.com/background-remover.html",
+        "description": "Remove backgrounds from images with AI or color targeting, refine the result, and export transparent or styled-background images.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/background-remover.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/background-remover.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Background Remover",
+            "item": "https://www.thebestimageeditor.com/background-remover.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does The BEST Background Remover do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The BEST Background Remover helps remove backgrounds from images with AI or color targeting, then lets you download a transparent image or add a color or gradient background."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I clean up the background removal result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Eraser Cleanup Tool lets you manually erase leftover background areas after using AI background removal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save the removed background image for another tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can save the transparent image or the version with a color or gradient background to My Images for use in other studio tools."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="background-remover.html" class="is-active">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const syncStickyOffset = () => {
+        if (!nav) return;
+        document.documentElement.style.setProperty("--sticky-preview-top", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+      };
+      if (!nav || !toggle) return;
+
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        window.requestAnimationFrame(syncStickyOffset);
+      });
+
+      window.addEventListener("resize", syncStickyOffset);
+      window.addEventListener("load", syncStickyOffset);
+      syncStickyOffset();
+    })();
+  </script>
+
+  <div class="app">
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The BEST Background Remover logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+          <div class="heroTitle__copy">
+            <h1>The BEST Background Remover</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>Remove backgrounds using AI or color targeting, refine transparent images, add color or gradient backgrounds, and save results for background staging.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stickyPreview">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2>Preview</h2>
+          <p class="previewIntroText">Upload, remove the background, and style the final result below. Add your edited image to My Images to keep editing with another tool.</p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="fileInput" data-upload-trigger="#chooseBtn"></div>
+      </div>
+      <div class="panel__body">
+        <div class="previewGrid" id="previewGrid">
+          <div class="previewCard previewCard--original" id="originalPreviewCard">
+            <div class="previewCard__label">Before</div>
+            <div class="checker">
+              <img id="originalPreview" alt="Original upload preview" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="previewCard previewCard--result" id="resultPreviewCard">
+            <div class="previewCard__label previewCard__label--withTools">
+              <span>Result</span>
+              <div class="zoomControls" aria-label="Result preview zoom controls">
+                <label for="resultZoomRange">Zoom</label>
+                <input id="resultZoomRange" type="range" min="100" max="400" step="25" value="100" />
+                <span id="resultZoomValue">100%</span>
+                <button id="resetResultZoomBtn" type="button">Reset</button>
+              </div>
+            </div>
+            <div id="resultChecker" class="checker">
+              <canvas id="processedCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="workstationGrid">
+          <div class="controlsCard accordionCard is-open" data-accordion="1">
+            <button class="controlsCard__head accordionToggle" type="button" aria-expanded="true" aria-controls="accordion-panel-1">
+              <span>1. Upload Your Image</span>
+              <span class="accordionIcon" aria-hidden="true"></span>
+            </button>
+            <div class="controlsCard__body accordionBody" id="accordion-panel-1">
+              <div class="uploadZone">
+                <div class="btnRow">
+                  <button id="chooseBtn" class="fileLabel" type="button">Upload Image</button>
+                  <input id="fileInput" type="file" accept="image/*" />
+                </div>
+
+                <div class="btnRow" style="margin-top:10px;">
+                  <button id="exportOriginalPngBtn" class="btn btn--light btn--mini" type="button" disabled>Export Original as PNG</button>
+                  <button id="exportOriginalJpegBtn" class="btn btn--light btn--mini" type="button" disabled>Export Original as JPEG</button>
+                  <button id="exportOriginalWebpBtn" class="btn btn--light btn--mini" type="button" disabled>Export Original as WEBP</button>
+                </div>
+
+                <div id="progressWrap" class="progressWrap" aria-live="polite">
+                  <div class="progressLabel">
+                    <span id="progressText">Ready</span>
+                    <span id="progressPercent">0%</span>
+                  </div>
+                  <div class="progressTrack">
+                    <div id="progressBar" class="progressBar"></div>
+                  </div>
+                </div>
+
+                <div class="fileMeta" id="fileMeta">No image loaded yet.</div>
+                <div class="status" id="statusText"></div>
+                <div class="helperNote">If AI mode is blocked by your platform, upload still works and Color Targeting Removal remains available.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controlsCard accordionCard" data-accordion="2">
+            <button class="controlsCard__head accordionToggle" type="button" aria-expanded="false" aria-controls="accordion-panel-2">
+              <span>2. Background Removal Options</span>
+              <span class="accordionIcon" aria-hidden="true"></span>
+            </button>
+            <div class="controlsCard__body accordionBody" id="accordion-panel-2">
+              <div class="settingsStack">
+                <div class="field">
+                  <label for="engineSelect">Select Removal Engine</label>
+                  <select id="engineSelect" class="btn btn--light" style="text-align:left;">
+                    <option value="ai" selected>AI Magic (People &amp; Objects)</option>
+                    <option value="whiteout">Color Targeting Removal</option>
+                  </select>
+                </div>
+
+                <button id="processBtn" class="btn btn--full" type="button">Remove Background</button>
+
+                <div id="precisionControls" class="subSection" style="display:none;">
+                  <p class="subSection__title">Color Targeting Controls</p>
+
+                  <div class="field">
+                    <label for="removeColorPicker">Color to Remove</label>
+                    <input id="removeColorPicker" type="color" value="#ffffff" />
+                    <small>Choose a target color, then refine how tightly the tool removes that background color.</small>
+                  </div>
+                  <div class="field">
+                    <label for="thresholdRange">Color Tolerance</label>
+                    <input id="thresholdRange" type="range" min="10" max="220" value="80" />
+                    <div class="valueLine">Value: <span id="thresholdValue">80</span></div>
+                  </div>
+
+                  <div class="field">
+                    <label for="darknessRange">Foreground Strength</label>
+                    <input id="darknessRange" type="range" min="0.6" max="2.6" step="0.05" value="1.35" />
+                    <div class="valueLine">Value: <span id="darknessValue">1.35</span></div>
+                  </div>
+
+                  <div class="field">
+                    <label for="softnessRange">Edge Softness</label>
+                    <input id="softnessRange" type="range" min="0" max="60" value="16" />
+                    <div class="valueLine">Value: <span id="softnessValue">16</span></div>
+                    <small>Left = crisp edges • Right = softer blend</small>
+                  </div>
+                </div>
+
+               <div id="aiControls" class="subSection">
+  <p class="subSection__title">AI Controls</p>
+
+  <div class="field">
+    <label for="edgeRefineRange">Edge Refinement</label>
+    <input id="edgeRefineRange" type="range" min="-20" max="20" value="0" />
+    <div class="valueLine">Value: <span id="edgeRefineValue">0</span></div>
+    <small>Negative = softer edges • Positive = sharper edges</small>
+  </div>
+
+  <div class="field">
+    <label id="eraserToggleCard" class="eraserToggleCard">
+      <span class="eraserToggleCard__top">
+        <input id="eraserToggle" type="checkbox" />
+        <span>Clean Up Tools</span>
+      </span>
+      <span class="eraserToggleCard__note">Turn this on after AI background removal, then choose Brush Erase for manual cleanup or Magic Wand for enclosed missed areas.</span>
+    </label>
+  </div>
+
+  <div id="eraserControls" class="subSection" style="display:none;">
+    <p class="subSection__title">Cleanup Tool</p>
+
+    <div class="cleanupModeGrid">
+      <label class="cleanupModeCard is-selected" data-cleanup-mode-card="brush">
+        <span class="cleanupModeCard__top">
+          <input id="brushEraseMode" type="radio" name="cleanupMode" value="brush" checked />
+          <span>Brush Erase</span>
+        </span>
+        <span class="cleanupModeCard__note">Drag over small leftover areas manually.</span>
+      </label>
+
+      <label class="cleanupModeCard" data-cleanup-mode-card="magic">
+        <span class="cleanupModeCard__top">
+          <input id="magicEraseMode" type="radio" name="cleanupMode" value="magic" />
+          <span>Magic Wand</span>
+        </span>
+        <span class="cleanupModeCard__note">Click a missed enclosed area to erase similar connected color.</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="eraserSizeRange">Eraser Size</label>
+      <input id="eraserSizeRange" type="range" min="6" max="120" value="28" />
+      <div class="valueLine">Size: <span id="eraserSizeValue">28</span> px</div>
+    </div>
+
+    <div class="field">
+      <label for="magicEraseStrengthRange">Magic Erase Strength</label>
+      <input id="magicEraseStrengthRange" type="range" min="0" max="100" value="32" />
+      <div class="valueLine">Strength: <span id="magicEraseStrengthValue">32</span></div>
+      <small>Lower strength removes only very similar colors. Higher strength removes a wider range of nearby colors.</small>
+    </div>
+
+    <div class="btnRow">
+      <button id="undoEraseBtn" class="btn btn--light btn--mini" type="button" disabled>Undo Cleanup</button>
+      <button id="resetEraseBtn" class="btn btn--light btn--mini" type="button" disabled>Reset Cleanup</button>
+    </div>
+
+    <div class="miniNote">Tip: use Magic Wand for enclosed missed areas, then Brush Erase for tiny edge cleanup.</div>
+  </div>
+</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controlsCard accordionCard" data-accordion="3">
+            <button class="controlsCard__head accordionToggle" type="button" aria-expanded="false" aria-controls="accordion-panel-3">
+              <span>3. Select Background:<br>Transparent or Color-Filled</span>
+              <span class="accordionIcon" aria-hidden="true"></span>
+            </button>
+            <div class="controlsCard__body accordionBody" id="accordion-panel-3">
+              <div class="settingsStack">
+                <div class="field">
+                  <label for="previewModeSelect">Default State is Transparent</label>
+                  <select id="previewModeSelect" class="btn btn--light" style="text-align:left;">
+                    <option value="transparent">Transparent Preview</option>
+                    <option value="background">Color-Filled Preview</option>
+                  </select>
+                </div>
+
+                <div id="backgroundControls" class="subSection" style="display:none;">
+                  <p class="subSection__title">Background Controls</p>
+
+                  <div class="field">
+                    <label for="bgFillModeSelect">Select Solid Color or Gradient Background</label>
+                    <select id="bgFillModeSelect" class="btn btn--light" style="text-align:left;">
+                      <option value="solid">Solid Color Background</option>
+                      <option value="gradient">Gradient Background</option>
+                    </select>
+                  </div>
+
+                  <div id="solidBackgroundControls" class="field">
+                    <label for="bgColorPicker">Background Color</label>
+                    <input id="bgColorPicker" type="color" value="#ffffff" />
+                    <small>Click the box above to open background color options. Click 'Show Colors' for eye-drop tool for color matching precision.</small>
+                  </div>
+
+                  <div id="gradientControls" class="subSection" style="display:none;">
+                    <p class="subSection__title">Gradient Controls</p>
+                    <div class="field">
+                      <label for="bgGradientStart">Gradient Start</label>
+                      <input id="bgGradientStart" type="color" value="#8ec5fc" />
+                    </div>
+
+                    <div class="field">
+                      <label for="bgGradientEnd">Gradient End</label>
+                      <input id="bgGradientEnd" type="color" value="#e0c3fc" />
+                    </div>
+
+                    <div class="field">
+                      <label for="bgGradientAngle">Gradient Angle</label>
+                      <input id="bgGradientAngle" type="range" min="0" max="360" value="135" />
+                      <div class="valueLine">Angle: <span id="bgGradientAngleValue">135</span>°</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lowerGrid">
+          <div class="downloadCard accordionCard" data-accordion="4">
+            <button class="downloadCard__head accordionToggle" type="button" aria-expanded="false" aria-controls="accordion-panel-4">
+              <span>4. Edited Image Download Options</span>
+              <span class="accordionIcon" aria-hidden="true"></span>
+            </button>
+            <div class="downloadCard__body accordionBody" id="accordion-panel-4">
+              <div class="downloadGroups">
+                <section class="downloadGroup" aria-labelledby="transparent-downloads-title">
+                  <h3 class="downloadGroup__title" id="transparent-downloads-title">Transparent Image</h3>
+                  <p class="downloadGroup__note">Best when you want a cutout with no background.</p>
+                  <div class="downloadRow">
+                    <button id="downloadBtn" class="btn btn--light" type="button" disabled>Download Transparent PNG</button>
+                    <button id="downloadWebpBtn" class="btn btn--light" type="button" disabled>Download Transparent WEBP</button>
+                  </div>
+                </section>
+
+                <section class="downloadGroup" aria-labelledby="background-downloads-title">
+                  <h3 class="downloadGroup__title" id="background-downloads-title">With Color or Gradient Background</h3>
+                  <p class="downloadGroup__note">Use this after choosing a solid color or gradient preview.</p>
+                  <div class="downloadRow">
+                    <button id="downloadFlatBtn" class="btn btn--light" type="button" disabled>Download PNG with Background</button>
+                    <button id="downloadFlatJpegBtn" class="btn btn--light" type="button" disabled>Download JPEG with Background</button>
+                    <button id="downloadFlatWebpBtn" class="btn btn--light" type="button" disabled>Download WEBP with Background</button>
+                  </div>
+                </section>
+
+                <section class="downloadGroup" aria-labelledby="my-images-downloads-title">
+                  <h3 class="downloadGroup__title" id="my-images-downloads-title">Add to My Images</h3>
+                  <p class="downloadGroup__note">Save a reusable version for the other studio tools.</p>
+                  <div class="downloadRow">
+                    <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add Transparent to My Images</button>
+                    <button id="saveFlatToMyImagesBtn" class="btn btn--light" type="button" disabled>Add Background Version to My Images</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="why-background-remover-title">
+      <div class="panel__head">
+        <h2 id="why-background-remover-title" style="margin:0 0 8px;">Why Use The BEST Background Remover?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Fast Background Removal</h3>
+            <p>Remove image backgrounds with AI for people, products, artwork, and everyday editing without opening complicated software.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Cleanup Control</h3>
+            <p>Use edge refinement, Brush Erase, and Magic Wand cleanup to fix small leftovers or enclosed missed areas after background removal.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Flexible Exports</h3>
+            <p>Download a transparent PNG or create a version with a solid color or gradient background, then save results to My Images.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="background-remover-faq-title">
+      <div class="panel__head">
+        <h2 id="background-remover-faq-title" style="margin:0 0 8px;">The BEST Background Remover FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>What does The BEST Background Remover do?</h3>
+            <p>The BEST Background Remover helps remove backgrounds from images with AI or color targeting, then lets you download a transparent image or add a color or gradient background.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I clean up the background removal result?</h3>
+            <p>Yes. The Cleanup Tool includes Brush Erase for manual cleanup and Magic Wand for clicking enclosed missed background areas after using AI background removal.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I save the removed background image for another tool?</h3>
+            <p>Yes. You can save the transparent image or the version with a color or gradient background to My Images for use in other studio tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <div id="sceneModal" class="modal" aria-hidden="true">
+    <div class="modalDialog" role="dialog" aria-modal="true" aria-labelledby="sceneModalTitle">
+      <div class="modalHead">
+        <div class="modalHeadRow">
+          <div>
+            <h3 id="sceneModalTitle" class="modalTitle">Scene Builder</h3>
+            <p class="modalSub">Choose a scene, place either your transparent PNG or your original upload, fine tune it below, and export a polished mockup. Scene slots support .webp background images.</p>
+          </div>
+          <button id="closeSceneBtnTop" class="btn btn--light" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="modalBody">
+        <div class="sceneStageCard">
+          <div class="sceneStageCard__head">Scene Preview</div>
+          <div class="sceneStageCard__body">
+            <div class="sceneStageWrap" id="sceneStageWrap">
+              <canvas id="sceneCanvas" width="1200" height="900" tabindex="0"></canvas>
+            </div>
+            <div class="sceneGestureHint">Click the artwork to select it. Drag to move, drag a corner handle to scale, and use the top handle to rotate. Click outside the artwork or use Deselect for a clean view.</div>
+          </div>
+        </div>
+
+        <div class="sceneControlsCard">
+          <div class="sceneControlsCard__head">Choose a Background Scene</div>
+          <div class="sceneControlsCard__body">
+            <div class="sceneStylingPanel">
+              <div class="sceneInlineTools">
+                <button id="toggleSceneSelectionBtn" class="btn btn--light" type="button">Deselect Image</button>
+                <button id="resetSceneObjectBtn" class="btn btn--light" type="button">Reset Image Position</button>
+              </div>
+
+              <div id="roomSceneControls" class="sceneControlGroup" hidden>
+                <p class="sceneControlTitle">Room Frame &amp; Shadow</p>
+                <label class="inlineToggle">
+                  <input id="roomFrameToggle" type="checkbox" checked />
+                  <span>Use white mat + dark brown frame</span>
+                </label>
+                <div class="field">
+                  <label for="roomShadowAngleRange">Frame Shadow Angle</label>
+                  <input id="roomShadowAngleRange" type="range" min="-180" max="180" value="38" />
+                  <div class="valueLine">Angle: <span id="roomShadowAngleValue">38</span>°</div>
+                </div>
+                <div class="field">
+                  <label for="roomShadowDepthRange">Frame Shadow Depth</label>
+                  <input id="roomShadowDepthRange" type="range" min="6" max="42" value="18" />
+                  <div class="valueLine">Depth: <span id="roomShadowDepthValue">18</span></div>
+                </div>
+                <div class="field">
+                  <label for="roomMatteRange">Matte Width</label>
+                  <input id="roomMatteRange" type="range" min="0" max="20" value="12" />
+                  <div class="valueLine">Matte: <span id="roomMatteValue">12</span> px</div>
+                </div>
+                <div class="field">
+                  <label for="roomFrameColorPicker">Frame Color</label>
+                  <input id="roomFrameColorPicker" type="color" value="#4c3325" />
+                  <small>Choose the frame color for room scenes.</small>
+                </div>
+              </div>
+
+              <div id="tableSceneControls" class="sceneControlGroup" hidden>
+                <p class="sceneControlTitle">Product Shadow</p>
+
+                <div class="field">
+                  <label for="tableShadowOffsetRange">Shadow Shift Left / Right</label>
+                  <input id="tableShadowOffsetRange" type="range" min="-120" max="120" value="0" />
+                  <div class="valueLine">Shift: <span id="tableShadowOffsetValue">0</span></div>
+                </div>
+
+                <div class="field">
+                  <label for="tableShadowVerticalRange">Shadow Move Up / Down</label>
+                  <input id="tableShadowVerticalRange" type="range" min="-260" max="180" value="0" />
+                  <div class="valueLine">Vertical: <span id="tableShadowVerticalValue">0</span></div>
+                  <small>Use this to position the shadow better for each transparent PNG.</small>
+                </div>
+
+                <div class="field">
+                  <label for="tableShadowStretchRange">Shadow Elongation (Vertical)</label>
+                  <input id="tableShadowStretchRange" type="range" min="60" max="220" value="135" />
+                  <div class="valueLine">Elongation: <span id="tableShadowStretchValue">135</span>%</div>
+                  <small>Move right to stretch the shadow farther away from the object.</small>
+                </div>
+
+                <div class="field">
+                  <label for="tableShadowSoftnessRange">Shadow Blur</label>
+                  <input id="tableShadowSoftnessRange" type="range" min="12" max="160" value="40" />
+                  <div class="valueLine">Blur: <span id="tableShadowSoftnessValue">40</span></div>
+                  <small>Move right for a softer, more diffused table/counter shadow.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs">
+              <button class="tabBtn active" type="button" data-category="nature">Nature Scenes</button>
+              <button class="tabBtn" type="button" data-category="rooms">Rooms</button>
+              <button class="tabBtn" type="button" data-category="table">Table &amp; Counter</button>
+            </div>
+
+            <div class="sceneThumbGridWrap">
+              <div id="sceneThumbGrid" class="thumbGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalFoot">
+        <div class="modalFootRow">
+          <div class="miniNote">Export creates a separate mockup image without changing your original transparent PNG download.</div>
+          <div class="btnRow">
+            <div class="downloadMenuWrap">
+              <button id="downloadSceneMenuBtn" class="btn btn--light" type="button" aria-expanded="false" aria-controls="downloadSceneMenu">Download Image</button>
+              <div id="downloadSceneMenu" class="downloadMenuPanel" hidden>
+                <button id="downloadSceneJpegBtn" class="btn btn--light" type="button">Download JPEG</button>
+                <button id="downloadSceneBtn" class="btn btn--light" type="button">Download PNG</button>
+                <button id="downloadSceneWebpBtn" class="btn btn--light" type="button">Download WEBP</button>
+              </div>
+            </div>
+            <button id="closeSceneBtnBottom" class="btn btn--light" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tool-session.js"></script>
+  <script type="module">
+    (() => {
+      const chooseBtn = document.getElementById("chooseBtn");
+      const fileInput = document.getElementById("fileInput");
+      const processBtn = document.getElementById("processBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const downloadFlatBtn = document.getElementById("downloadFlatBtn");
+      const downloadWebpBtn = document.getElementById("downloadWebpBtn");
+      const downloadFlatJpegBtn = document.getElementById("downloadFlatJpegBtn");
+      const downloadFlatWebpBtn = document.getElementById("downloadFlatWebpBtn");
+      const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+      const saveFlatToMyImagesBtn = document.getElementById("saveFlatToMyImagesBtn");
+      const openSceneBtn = document.getElementById("openSceneBtn");
+      const openSceneOriginalBtn = document.getElementById("openSceneOriginalBtn");
+      const closeSceneBtnTop = document.getElementById("closeSceneBtnTop");
+      const closeSceneBtnBottom = document.getElementById("closeSceneBtnBottom");
+      const downloadSceneBtn = document.getElementById("downloadSceneBtn");
+      const downloadSceneJpegBtn = document.getElementById("downloadSceneJpegBtn");
+      const downloadSceneWebpBtn = document.getElementById("downloadSceneWebpBtn");
+      const downloadSceneMenuBtn = document.getElementById("downloadSceneMenuBtn");
+      const downloadSceneMenu = document.getElementById("downloadSceneMenu");
+      const sceneModal = document.getElementById("sceneModal");
+      const sceneModalDialog = sceneModal ? sceneModal.querySelector(".modalDialog") : null;
+      const sceneCanvas = document.getElementById("sceneCanvas");
+      const sceneThumbGrid = document.getElementById("sceneThumbGrid");
+      const sceneMeta = document.getElementById("sceneMeta");
+      const sceneStageWrap = document.getElementById("sceneStageWrap");
+      const toggleSceneSelectionBtn = document.getElementById("toggleSceneSelectionBtn");
+      const resetSceneObjectBtn = document.getElementById("resetSceneObjectBtn");
+      const roomSceneControls = document.getElementById("roomSceneControls");
+      const tableSceneControls = document.getElementById("tableSceneControls");
+      const roomFrameToggle = document.getElementById("roomFrameToggle");
+      const roomShadowAngleRange = document.getElementById("roomShadowAngleRange");
+      const roomShadowAngleValue = document.getElementById("roomShadowAngleValue");
+      const roomShadowDepthRange = document.getElementById("roomShadowDepthRange");
+      const roomShadowDepthValue = document.getElementById("roomShadowDepthValue");
+      const roomMatteRange = document.getElementById("roomMatteRange");
+      const roomMatteValue = document.getElementById("roomMatteValue");
+      const roomFrameColorPicker = document.getElementById("roomFrameColorPicker");
+      const tableShadowOffsetRange = document.getElementById("tableShadowOffsetRange");
+      const tableShadowOffsetValue = document.getElementById("tableShadowOffsetValue");
+      const tableShadowVerticalRange = document.getElementById("tableShadowVerticalRange");
+      const tableShadowVerticalValue = document.getElementById("tableShadowVerticalValue");
+      const tableShadowStretchRange = document.getElementById("tableShadowStretchRange");
+      const tableShadowStretchValue = document.getElementById("tableShadowStretchValue");
+      const tableShadowSoftnessRange = document.getElementById("tableShadowSoftnessRange");
+      const tableShadowSoftnessValue = document.getElementById("tableShadowSoftnessValue");
+
+      const exportOriginalPngBtn = document.getElementById("exportOriginalPngBtn");
+      const exportOriginalJpegBtn = document.getElementById("exportOriginalJpegBtn");
+      const exportOriginalWebpBtn = document.getElementById("exportOriginalWebpBtn");
+
+      const engineSelect = document.getElementById("engineSelect");
+      const previewModeSelect = document.getElementById("previewModeSelect");
+      const bgFillModeSelect = document.getElementById("bgFillModeSelect");
+      const bgColorPicker = document.getElementById("bgColorPicker");
+      const bgGradientStart = document.getElementById("bgGradientStart");
+      const bgGradientEnd = document.getElementById("bgGradientEnd");
+      const bgGradientAngle = document.getElementById("bgGradientAngle");
+      const bgGradientAngleValue = document.getElementById("bgGradientAngleValue");
+      const gradientControls = document.getElementById("gradientControls");
+      const solidBackgroundControls = document.getElementById("solidBackgroundControls");
+      const backgroundControls = document.getElementById("backgroundControls");
+      const precisionControls = document.getElementById("precisionControls");
+      const aiControls = document.getElementById("aiControls");
+      const statusText = document.getElementById("statusText");
+      const fileMeta = document.getElementById("fileMeta");
+      const originalPreview = document.getElementById("originalPreview");
+      const processedCanvas = document.getElementById("processedCanvas");
+      const resultChecker = document.getElementById("resultChecker");
+      const resultZoomRange = document.getElementById("resultZoomRange");
+      const resultZoomValue = document.getElementById("resultZoomValue");
+      const resetResultZoomBtn = document.getElementById("resetResultZoomBtn");
+
+      const progressWrap = document.getElementById("progressWrap");
+      const progressBar = document.getElementById("progressBar");
+      const progressText = document.getElementById("progressText");
+      const progressPercent = document.getElementById("progressPercent");
+
+      const removeColorPicker = document.getElementById("removeColorPicker");
+      const thresholdRange = document.getElementById("thresholdRange");
+      const darknessRange = document.getElementById("darknessRange");
+      const softnessRange = document.getElementById("softnessRange");
+      const thresholdValue = document.getElementById("thresholdValue");
+      const darknessValue = document.getElementById("darknessValue");
+      const softnessValue = document.getElementById("softnessValue");
+
+      const edgeRefineRange = document.getElementById("edgeRefineRange");
+      const edgeRefineValue = document.getElementById("edgeRefineValue");
+
+      const eraserToggle = document.getElementById("eraserToggle");
+const eraserToggleCard = document.getElementById("eraserToggleCard");
+const eraserControls = document.getElementById("eraserControls");
+const eraserSizeRange = document.getElementById("eraserSizeRange");
+const eraserSizeValue = document.getElementById("eraserSizeValue");
+const cleanupModeInputs = Array.from(document.querySelectorAll('input[name="cleanupMode"]'));
+const cleanupModeCards = Array.from(document.querySelectorAll("[data-cleanup-mode-card]"));
+const magicEraseStrengthRange = document.getElementById("magicEraseStrengthRange");
+const magicEraseStrengthValue = document.getElementById("magicEraseStrengthValue");
+const undoEraseBtn = document.getElementById("undoEraseBtn");
+const resetEraseBtn = document.getElementById("resetEraseBtn");
+
+      const tabButtons = Array.from(document.querySelectorAll(".tabBtn"));
+      const originalPreviewCard = document.getElementById("originalPreviewCard");
+      const resultPreviewCard = document.getElementById("resultPreviewCard");
+      const accordionCards = Array.from(document.querySelectorAll(".accordionCard"));
+      const mobileQuery = window.matchMedia("(max-width: 760px)");
+
+      let sourceImage = null;
+      let sourceFile = null;
+      let sourceObjectUrl = "";
+      let fileName = "transparent-result";
+      let aiRemoveBackground = null;
+      let aiLoadAttempted = false;
+      let aiAvailable = false;
+      let lastResultCanvas = null;
+      let fullResResultCanvas = null;
+      let previewResultCanvas = null;
+      let sceneSourceCanvas = null;
+      let basePrecisionCanvas = null;
+      let baseAiCanvas = null;
+      let liveRenderLock = false;
+      let sceneRenderToken = 0;
+      let sceneSourceMode = "transparent";
+      const TOOL_SESSION_ID = "background-remover";
+      const TOOL_SESSION_SOURCE_SLOT = "source";
+      const TOOL_SESSION_RESULT_SLOT = "result";
+      const TOOL_SESSION_STATE_KEY = "the-best-background-remover-state-v1";
+      let eraserEnabled = false;
+      let resultZoom = 1;
+      let cleanupMode = "brush";
+      let isErasing = false;
+      let eraseHistory = [];
+let lastErasePoint = null;
+let eraserNeedsSceneRefresh = false;
+
+      const sceneState = {
+        category: "nature",
+        sceneId: "nature-1",
+        scale: 65,
+        x: 50,
+        y: 68,
+        rotation: 0,
+        selected: true,
+        roomFrame: true,
+        roomShadowAngle: 38,
+        roomShadowDepth: 18,
+        roomMatte: 12,
+        roomFrameColor: "#3b2a20",
+        tableShadowOffset: 0,
+        tableShadowVertical: 0,
+        tableShadowStretch: 135,
+        tableShadowSoftness: 40
+      };
+
+      const sceneDefs = buildSceneDefs();
+      const sceneImageCache = new Map();
+
+      function isMobileLayout() {
+        return mobileQuery.matches;
+      }
+
+      function isMobileLikeBrowser() {
+        return (
+          window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+        ) || /Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent || "");
+      }
+
+      async function buildAiInputFile(file, image) {
+        if (!file || !image || !isMobileLikeBrowser()) return file;
+
+        const width = image.naturalWidth || image.width || 1;
+        const height = image.naturalHeight || image.height || 1;
+        const maxSide = 1400;
+        const maxPixels = 1600000;
+        const scale = Math.min(1, maxSide / width, maxSide / height, Math.sqrt(maxPixels / (width * height)));
+
+        if (scale >= 0.999) return file;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        const preferredType = /png/i.test(file.type || "") ? "image/png" : "image/jpeg";
+        const blob = await canvasToBlob(canvas, preferredType, preferredType === "image/png" ? undefined : 0.9);
+        const extension = preferredType === "image/png" ? "png" : "jpg";
+        return new File([blob], `${fileName || "background-remover"}-ai-mobile.${extension}`, {
+          type: preferredType,
+          lastModified: Date.now()
+        });
+      }
+
+      function setAccordionOpen(stepNumber) {
+        if (!isMobileLayout()) return;
+
+        accordionCards.forEach((card) => {
+          const isOpen = card.dataset.accordion === String(stepNumber);
+          card.classList.toggle("is-open", isOpen);
+          const toggle = card.querySelector(".accordionToggle");
+          if (toggle) toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      function syncAccordionForViewport() {
+        if (isMobileLayout()) {
+          const openCard = document.querySelector(".accordionCard.is-open");
+          if (!openCard) setAccordionOpen(1);
+        } else {
+          accordionCards.forEach((card) => {
+            card.classList.add("is-open");
+            const toggle = card.querySelector(".accordionToggle");
+            if (toggle) toggle.setAttribute("aria-expanded", "true");
+          });
+        }
+        syncSceneCanvasResolution();
+        if (sceneModal.classList.contains("active")) queueSceneRender();
+      }
+
+      function showBeforePreview() {
+        if (originalPreviewCard) originalPreviewCard.classList.add("is-visible");
+      }
+
+      function showResultPreview() {
+        if (resultPreviewCard) resultPreviewCard.classList.add("is-visible");
+      }
+
+      function hideResultPreview() {
+        if (resultPreviewCard) resultPreviewCard.classList.remove("is-visible");
+      }
+
+      function scrollPreviewIntoView(target = "before") {
+        if (!isMobileLayout()) return;
+        const el = target === "result" ? resultPreviewCard : originalPreviewCard;
+        if (el && el.classList.contains("is-visible")) {
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+
+      function safeSetSceneMeta(text) {
+        if (sceneMeta) sceneMeta.textContent = text;
+      }
+
+      function syncSceneCanvasResolution() {
+        const targetWidth = isMobileLayout() ? 800 : 1200;
+        const targetHeight = isMobileLayout() ? 600 : 900;
+        if (sceneCanvas.width !== targetWidth || sceneCanvas.height !== targetHeight) {
+          sceneCanvas.width = targetWidth;
+          sceneCanvas.height = targetHeight;
+        }
+      }
+
+      function toggleSceneDownloadMenu(forceOpen = null) {
+        if (!downloadSceneMenu || !downloadSceneMenuBtn) return;
+        const shouldOpen = forceOpen === null ? downloadSceneMenu.hidden : !!forceOpen;
+        downloadSceneMenu.hidden = !shouldOpen;
+        downloadSceneMenu.classList.toggle("is-open", shouldOpen);
+        downloadSceneMenuBtn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      }
+
+      let sceneRenderQueued = false;
+      function queueSceneRender() {
+        if (sceneRenderQueued) return;
+        sceneRenderQueued = true;
+
+        requestAnimationFrame(async () => {
+          sceneRenderQueued = false;
+          await renderScenePreview();
+        });
+      }
+
+      function buildSceneDefs() {
+        return {
+          nature: buildSceneCategory("nature", [
+            ["Nature Meadow 01", "background1.webp"],
+            ["Nature Meadow 02", "background2.webp"],
+            ["Nature Forest Path 03", "background3.webp"],
+            ["Nature Forest Path 04", "background4.webp"],
+            ["Nature Lake View 05", "background5.webp"],
+            ["Nature Lake View 06", "background6.webp"],
+            ["Nature Garden Walk 07", "background7.webp"],
+            ["Nature Garden Walk 08", "background8.webp"],
+            ["Nature Mountain View 09", "background9.webp"],
+            ["Nature Mountain View 10", "background10.webp"],
+            ["Nature Beach Light 11", "background11.webp"],
+            ["Nature Beach Light 12", "background12.webp"],
+            ["Nature Desert Glow 13", "background13.webp"],
+            ["Nature Desert Glow 14", "background14.webp"],
+            ["Nature Botanical 15", "background15.webp"],
+            ["Nature Botanical 16", "background16.webp"],
+            ["Nature Waterfall 17", "background17.webp"],
+            ["Nature Waterfall 18", "background18.webp"],
+            ["Nature Sunset Field 19", "background19.webp"],
+            ["Nature Sunset Field 20", "background20.webp"]
+          ]),
+          rooms: buildSceneCategory("rooms", [
+            ["Room Modern Wall 01", "room1.webp"],
+            ["Room Modern Wall 02", "room2.webp"],
+            ["Room Gallery Corner 03", "room3.webp"],
+            ["Room Gallery Corner 04", "room4.webp"],
+            ["Room Living Space 05", "room5.webp"],
+            ["Room Living Space 06", "room6.webp"],
+            ["Room Office Shelf 07", "room7.webp"],
+            ["Room Office Shelf 08", "room8.webp"],
+            ["Room Studio Wall 09", "room9.webp"],
+            ["Room Studio Wall 10", "room10.webp"],
+            ["Room Hallway Display 11", "room11.webp"],
+            ["Room Hallway Display 12", "room12.webp"],
+            ["Room Bedroom Decor 13", "room13.webp"],
+            ["Room Bedroom Decor 14", "room14.webp"],
+            ["Room Dining Wall 15", "room15.webp"],
+            ["Room Dining Wall 16", "room16.webp"],
+            ["Room Loft Interior 17", "room17.webp"],
+            ["Room Loft Interior 18", "room18.webp"],
+            ["Room Minimal Display 19", "room19.webp"],
+            ["Room Minimal Display 20", "room20.webp"]
+          ]),
+          table: buildSceneCategory("table", [
+            ["Table Retail Counter 01", "product1.webp"],
+            ["Table Retail Counter 02", "product2.webp"],
+            ["Table Wood Surface 03", "product3.webp"],
+            ["Table Wood Surface 04", "product4.webp"],
+            ["Table Stone Counter 05", "product5.webp"],
+            ["Table Stone Counter 06", "product6.webp"],
+            ["Table Promo Setup 07", "product7.webp"],
+            ["Table Promo Setup 08", "product8.webp"],
+            ["Table Cafe Counter 09", "product9.webp"],
+            ["Table Cafe Counter 10", "product10.webp"],
+            ["Table Trade Show 11", "product11.webp"],
+            ["Table Trade Show 12", "product12.webp"],
+            ["Table Kitchen Counter 13", "product13.webp"],
+            ["Table Kitchen Counter 14", "product14.webp"],
+            ["Table Product Shelf 15", "product15.webp"],
+            ["Table Product Shelf 16", "product16.webp"],
+            ["Table Marble Display 17", "product17.webp"],
+            ["Table Marble Display 18", "product18.webp"],
+            ["Table Clean Studio 19", "product19.webp"],
+            ["Table Clean Studio 20", "product20.webp"]
+          ])
+        };
+      }
+
+      function buildSceneCategory(category, entries) {
+        return entries.map(([title, fileName], index) => ({
+          id: `${category}-${index + 1}`,
+          title,
+          fileName,
+          assets: buildSceneAssetSet(fileName)
+        }));
+      }
+
+      function buildSceneAssetSet(fileName) {
+        const trimmed = String(fileName || "").trim();
+        const match = trimmed.match(/^(.*?)(\.[^.]+)$/);
+        if (!match) {
+          return {
+            base: trimmed,
+            small: `${trimmed}Small`,
+            large: `${trimmed}Large`
+          };
+        }
+
+        const [, base, ext] = match;
+        return {
+          base: trimmed,
+          small: `${base}Small${ext}`,
+          large: `${base}Large${ext}`
+        };
+      }
+
+      function getSceneAssetSrc(scene, size = "small") {
+        if (!scene) return "";
+        return size === "large" ? scene.assets.large : scene.assets.small;
+      }
+
+      function loadSceneImage(scene, size = "small") {
+        const src = getSceneAssetSrc(scene, size);
+        const cacheKey = `${size}:${src}`;
+        if (sceneImageCache.has(cacheKey)) return sceneImageCache.get(cacheKey);
+        const promise = new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve({ ok: true, img, src });
+          img.onerror = () => resolve({ ok: false, img: null, src });
+          img.src = src;
+        });
+        sceneImageCache.set(cacheKey, promise);
+        return promise;
+      }
+
+      function loadSceneImageForExport(scene, size = "large") {
+        const src = getSceneAssetSrc(scene, size);
+        const cacheKey = `export:${size}:${src}`;
+        if (sceneImageCache.has(cacheKey)) return sceneImageCache.get(cacheKey);
+
+        const promise = fetch(src)
+          .then((response) => {
+            if (!response.ok) throw new Error(`Could not load ${src}`);
+            return response.blob();
+          })
+          .then((blob) => createImageBitmap(blob))
+          .then((bitmap) => ({ ok: true, img: bitmap, src }))
+          .catch((error) => {
+            console.warn("Scene export image load failed:", error);
+            return loadSceneImage(scene, size);
+          });
+
+        sceneImageCache.set(cacheKey, promise);
+        return promise;
+      }
+
+      function drawScenePlaceholder(ctx, w, h, scene, isThumb = false) {
+        const gradient = ctx.createLinearGradient(0, 0, w, h);
+        gradient.addColorStop(0, "#f8fbff");
+        gradient.addColorStop(1, "#e7eef9");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "#bfd0f0";
+        ctx.lineWidth = Math.max(2, w * 0.008);
+        ctx.setLineDash([10, 10]);
+        ctx.strokeRect(w * 0.06, h * 0.08, w * 0.88, h * 0.84);
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#2957c8";
+        ctx.beginPath();
+        ctx.arc(w * 0.22, h * 0.28, Math.min(w, h) * 0.06, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(41,87,200,.18)";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h * 0.72);
+        ctx.lineTo(w * 0.34, h * 0.5);
+        ctx.lineTo(w * 0.48, h * 0.66);
+        ctx.lineTo(w * 0.66, h * 0.38);
+        ctx.lineTo(w * 0.86, h * 0.72);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#344054";
+        ctx.textAlign = "center";
+        ctx.font = `${isThumb ? 700 : 800} ${isThumb ? 13 : 28}px Arial`;
+        ctx.fillText(scene.title, w / 2, h * (isThumb ? 0.82 : 0.78), w * 0.8);
+        ctx.fillStyle = "#667085";
+        ctx.font = `${isThumb ? 11 : 18}px Arial`;
+        ctx.fillText(getSceneAssetSrc(scene, isThumb ? "small" : "large"), w / 2, h * (isThumb ? 0.91 : 0.85), w * 0.84);
+      }
+
+      async function paintSceneBackground(ctx, w, h, scene, isThumb = false, size = "small") {
+        const loaded = size === "large" && !isThumb
+          ? await loadSceneImageForExport(scene, size)
+          : await loadSceneImage(scene, size);
+        if (loaded.ok && loaded.img) {
+          ctx.drawImage(loaded.img, 0, 0, w, h);
+          return true;
+        }
+        drawScenePlaceholder(ctx, w, h, scene, isThumb);
+        return false;
+      }
+
+      function generateTrackingCode() {
+        return "TB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      }
+
+      function addWatermarkToCanvas(sourceCanvas, options = {}) {
+        const {
+          text = "TheBestBackgroundRemover.com",
+          code = generateTrackingCode(),
+          opacity = 0.45,
+          fontSize = null,
+          padding = null
+        } = options;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = sourceCanvas.width;
+        canvas.height = sourceCanvas.height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(sourceCanvas, 0, 0);
+
+        const finalFontSize = fontSize || Math.max(16, Math.round(canvas.width * 0.018));
+        const finalPadding = padding || Math.max(16, Math.round(canvas.width * 0.015));
+        const label = `${text} • ${code}`;
+
+        ctx.save();
+        ctx.font = `700 ${finalFontSize}px Arial`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+
+        const x = canvas.width - finalPadding;
+        const y = canvas.height - finalPadding;
+
+        const metrics = ctx.measureText(label);
+        const textHeight = finalFontSize;
+        const bgPadX = Math.round(finalFontSize * 0.45);
+        const bgPadY = Math.round(finalFontSize * 0.32);
+        const bgWidth = Math.ceil(metrics.width + bgPadX * 2);
+        const bgHeight = Math.ceil(textHeight + bgPadY * 2);
+        const bgX = Math.round(x - bgWidth);
+        const bgY = Math.round(y - bgHeight + Math.round(finalFontSize * 0.2));
+
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        if (typeof ctx.roundRect === "function") {
+          ctx.beginPath();
+          ctx.roundRect(bgX, bgY, bgWidth, bgHeight, Math.round(finalFontSize * 0.35));
+          ctx.fill();
+        } else {
+          ctx.fillRect(bgX, bgY, bgWidth, bgHeight);
+        }
+
+        ctx.fillStyle = `rgba(0,0,0,${opacity})`;
+        ctx.fillText(label, x, y);
+        ctx.restore();
+
+        return { canvas, code };
+      }
+
+      function getMimeExtension(mimeType) {
+        if (mimeType === "image/webp") return "webp";
+        if (mimeType === "image/jpeg") return "jpg";
+        return "png";
+      }
+
+      function downloadCanvasAs(canvas, suffix, mimeType, quality = 0.92, includeTrackingCode = false) {
+        const finalCanvas = canvas;
+        const trackingCode = includeTrackingCode ? generateTrackingCode() : "";
+        const requestedExt = getMimeExtension(mimeType);
+        const dataUrl = finalCanvas.toDataURL(mimeType, quality);
+        const actualMime = dataUrl.slice(5, dataUrl.indexOf(";"));
+
+        if (actualMime !== mimeType) {
+          const actualExt = getMimeExtension(actualMime);
+          setStatus(
+            `This browser exported ${actualExt.toUpperCase()} instead of ${requestedExt.toUpperCase()}. No file was downloaded so the format stays accurate.`,
+            "error"
+          );
+          return false;
+        }
+
+        const link = document.createElement("a");
+        link.download = trackingCode
+          ? `${fileName}-${suffix}-${trackingCode}.${requestedExt}`
+          : `${fileName}-${suffix}.${requestedExt}`;
+        link.href = dataUrl;
+        link.click();
+        return true;
+      }
+
+      function getOriginalSceneCanvas() {
+        if (!sourceImage) return null;
+        return createOptimizedSceneCanvas(sourceImage);
+      }
+
+      function getOriginalExportCanvas() {
+        if (!sourceImage) return null;
+        const canvas = document.createElement("canvas");
+        canvas.width = sourceImage.width;
+        canvas.height = sourceImage.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(sourceImage, 0, 0);
+        return canvas;
+      }
+
+      function getFullResolutionResultCanvas() {
+        return fullResResultCanvas ? cloneCanvas(fullResResultCanvas) : null;
+      }
+
+      function getScenePreviewCanvas() {
+        if (sceneSourceMode === "original") return getOriginalSceneCanvas();
+        if (sceneSourceCanvas) return cloneCanvas(sceneSourceCanvas);
+        if (fullResResultCanvas) return createOptimizedSceneCanvas(fullResResultCanvas, 1400);
+        return null;
+      }
+
+      function getSceneExportSourceCanvas() {
+        if (sceneSourceMode === "original") return getOriginalExportCanvas();
+        return getFullResolutionResultCanvas();
+      }
+
+      function updateSceneButtons() {
+        if (openSceneBtn) openSceneBtn.disabled = !lastResultCanvas;
+        if (openSceneOriginalBtn) openSceneOriginalBtn.disabled = !sourceImage;
+
+        if (exportOriginalPngBtn) exportOriginalPngBtn.disabled = !sourceImage;
+        if (exportOriginalJpegBtn) exportOriginalJpegBtn.disabled = !sourceImage;
+        if (exportOriginalWebpBtn) exportOriginalWebpBtn.disabled = !sourceImage;
+      }
+
+      function setStatus(message, tone = "") {
+        statusText.textContent = message || "";
+        statusText.className = "status" + (tone ? ` status--${tone}` : "");
+      }
+
+      function saveToolState() {
+        try {
+          const state = {
+            engine: engineSelect.value,
+            previewMode: previewModeSelect.value,
+            bgFillMode: bgFillModeSelect.value,
+            bgColor: bgColorPicker.value,
+            bgGradientStart: bgGradientStart.value,
+            bgGradientEnd: bgGradientEnd.value,
+            bgGradientAngle: bgGradientAngle.value,
+            removeColor: removeColorPicker.value,
+            threshold: thresholdRange.value,
+            darkness: darknessRange.value,
+            softness: softnessRange.value,
+            edgeRefine: edgeRefineRange.value,
+            cleanupMode,
+            resultZoom: resultZoomRange ? resultZoomRange.value : "100",
+            hasResult: Boolean(fullResResultCanvas)
+          };
+          window.localStorage.setItem(TOOL_SESSION_STATE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.warn("Could not save background remover state.", error);
+        }
+      }
+
+      function loadToolState() {
+        try {
+          const raw = window.localStorage.getItem(TOOL_SESSION_STATE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          console.warn("Could not load background remover state.", error);
+          return null;
+        }
+      }
+
+      function applyToolState(state) {
+        if (!state || typeof state !== "object") return;
+        if (state.engine === "ai" || state.engine === "whiteout") engineSelect.value = state.engine;
+        if (state.previewMode === "transparent" || state.previewMode === "background") previewModeSelect.value = state.previewMode;
+        if (state.bgFillMode === "solid" || state.bgFillMode === "gradient") bgFillModeSelect.value = state.bgFillMode;
+        if (state.bgColor) bgColorPicker.value = state.bgColor;
+        if (state.bgGradientStart) bgGradientStart.value = state.bgGradientStart;
+        if (state.bgGradientEnd) bgGradientEnd.value = state.bgGradientEnd;
+        if (state.bgGradientAngle) bgGradientAngle.value = state.bgGradientAngle;
+        if (state.removeColor) removeColorPicker.value = state.removeColor;
+        if (state.threshold) thresholdRange.value = state.threshold;
+        if (state.darkness) darknessRange.value = state.darkness;
+        if (state.softness) softnessRange.value = state.softness;
+        if (state.edgeRefine) edgeRefineRange.value = state.edgeRefine;
+        cleanupMode = state.cleanupMode === "magic" ? "magic" : "brush";
+        if (resultZoomRange && state.resultZoom) resultZoomRange.value = state.resultZoom;
+      }
+
+      function resetPreviewDisplayState() {
+        previewModeSelect.value = "transparent";
+        syncBackgroundUi();
+      }
+
+      function setProgress(percent, text) {
+        const safePercent = Math.max(0, Math.min(100, Math.round(percent)));
+        progressWrap.classList.add("active");
+        progressBar.style.width = `${safePercent}%`;
+        progressPercent.textContent = `${safePercent}%`;
+        progressText.textContent = text || "Processing...";
+      }
+
+      function hideProgress(reset = true) {
+        if (reset) {
+          progressBar.style.width = "0%";
+          progressPercent.textContent = "0%";
+          progressText.textContent = "Ready";
+        }
+        progressWrap.classList.remove("active");
+      }
+
+      function updateSliderLabels() {
+  thresholdValue.textContent = thresholdRange.value;
+  darknessValue.textContent = Number(darknessRange.value).toFixed(2);
+  softnessValue.textContent = softnessRange.value;
+  edgeRefineValue.textContent = edgeRefineRange.value;
+  if (eraserSizeValue) eraserSizeValue.textContent = eraserSizeRange.value;
+  if (magicEraseStrengthValue && magicEraseStrengthRange) magicEraseStrengthValue.textContent = magicEraseStrengthRange.value;
+  bgGradientAngleValue.textContent = bgGradientAngle.value;
+  if (roomShadowAngleValue) roomShadowAngleValue.textContent = roomShadowAngleRange.value;
+  if (roomShadowDepthValue) roomShadowDepthValue.textContent = roomShadowDepthRange.value;
+  if (roomMatteValue) roomMatteValue.textContent = roomMatteRange.value;
+  if (tableShadowOffsetValue) tableShadowOffsetValue.textContent = tableShadowOffsetRange.value;
+  if (tableShadowVerticalValue) tableShadowVerticalValue.textContent = tableShadowVerticalRange.value;
+  if (tableShadowStretchValue) tableShadowStretchValue.textContent = tableShadowStretchRange.value;
+  if (tableShadowSoftnessValue) tableShadowSoftnessValue.textContent = tableShadowSoftnessRange.value;
+}
+
+      function getResultPreviewBaseSize() {
+        if (!processedCanvas || !resultChecker || !processedCanvas.width || !processedCanvas.height) {
+          return { width: 1, height: 1 };
+        }
+
+        const checkerStyles = window.getComputedStyle(resultChecker);
+        const padX = parseFloat(checkerStyles.paddingLeft) + parseFloat(checkerStyles.paddingRight);
+        const availableWidth = Math.max(160, resultChecker.clientWidth - padX);
+        const maxViewportRatio = isMobileLayout() ? 0.36 : 0.52;
+        const availableHeight = Math.max(180, window.innerHeight * maxViewportRatio);
+        const scale = Math.min(1, availableWidth / processedCanvas.width, availableHeight / processedCanvas.height);
+
+        return {
+          width: Math.max(1, Math.round(processedCanvas.width * scale)),
+          height: Math.max(1, Math.round(processedCanvas.height * scale))
+        };
+      }
+
+      function applyResultZoom() {
+        if (!processedCanvas || !resultChecker) return;
+
+        resultZoom = Math.max(1, Math.min(4, Number(resultZoomRange ? resultZoomRange.value : 100) / 100 || 1));
+        const baseSize = getResultPreviewBaseSize();
+        processedCanvas.style.maxWidth = "none";
+        processedCanvas.style.maxHeight = "none";
+        processedCanvas.style.width = `${Math.round(baseSize.width * resultZoom)}px`;
+        processedCanvas.style.height = `${Math.round(baseSize.height * resultZoom)}px`;
+        resultChecker.classList.toggle("is-zoomed", resultZoom > 1);
+
+        if (resultZoomValue) resultZoomValue.textContent = `${Math.round(resultZoom * 100)}%`;
+      }
+
+      function resetResultZoom() {
+        if (resultZoomRange) resultZoomRange.value = "100";
+        applyResultZoom();
+      }
+
+     function resetOutput() {
+  const ctx = processedCanvas.getContext("2d");
+  processedCanvas.width = 1;
+  processedCanvas.height = 1;
+  resetResultZoom();
+  ctx.clearRect(0, 0, 1, 1);
+  downloadBtn.disabled = true;
+  downloadWebpBtn.disabled = true;
+  downloadFlatBtn.disabled = true;
+  downloadFlatJpegBtn.disabled = true;
+  downloadFlatWebpBtn.disabled = true;
+  if (saveToMyImagesBtn) saveToMyImagesBtn.disabled = true;
+  if (saveFlatToMyImagesBtn) saveFlatToMyImagesBtn.disabled = true;
+  lastResultCanvas = null;
+  fullResResultCanvas = null;
+  previewResultCanvas = null;
+  sceneSourceCanvas = null;
+  basePrecisionCanvas = null;
+  baseAiCanvas = null;
+  hideResultPreview();
+  updateSceneButtons();
+  safeSetSceneMeta(
+    sourceImage
+      ? "Your original upload is ready for scenes. Process it to unlock the transparent PNG scene option too."
+      : "Upload an image to add the original artwork to a scene, or process it first to add the transparent PNG version."
+  );
+
+  eraseHistory = [];
+  lastErasePoint = null;
+  eraserEnabled = false;
+  isErasing = false;
+  if (eraserToggle) eraserToggle.checked = false;
+  syncEraserUi();
+  saveToolState();
+}
+
+      function clearInputValue() { fileInput.value = ""; }
+
+      function cloneCanvas(canvas) {
+        const newCanvas = document.createElement("canvas");
+        newCanvas.width = canvas.width;
+        newCanvas.height = canvas.height;
+        const ctx = newCanvas.getContext("2d");
+        ctx.drawImage(canvas, 0, 0);
+        return newCanvas;
+      }
+
+function syncEraserUi() {
+  const useAi = engineSelect.value === "ai";
+  const hasResult = !!fullResResultCanvas;
+
+  if (eraserControls) {
+    eraserControls.style.display = useAi && eraserEnabled ? "grid" : "none";
+  }
+
+  if (eraserToggleCard) {
+    eraserToggleCard.classList.toggle("is-active", useAi && eraserEnabled);
+  }
+
+  processedCanvas.classList.toggle("eraser-active", useAi && eraserEnabled && hasResult);
+  processedCanvas.classList.toggle("magic-erase-active", useAi && eraserEnabled && cleanupMode === "magic" && hasResult);
+
+  const checker = processedCanvas.closest(".checker");
+  if (checker) {
+    checker.classList.toggle("is-eraser-active", useAi && eraserEnabled && hasResult);
+  }
+
+  cleanupModeCards.forEach((card) => {
+    card.classList.toggle("is-selected", card.dataset.cleanupModeCard === cleanupMode);
+  });
+
+  if (undoEraseBtn) undoEraseBtn.disabled = eraseHistory.length === 0;
+  if (resetEraseBtn) resetEraseBtn.disabled = !baseAiCanvas || !fullResResultCanvas;
+}
+
+function resetEraserHistory() {
+  eraseHistory = [];
+  lastErasePoint = null;
+  syncEraserUi();
+}
+
+function saveEraseSnapshot() {
+  if (!fullResResultCanvas) return;
+  eraseHistory.push({
+    fullRes: cloneCanvas(fullResResultCanvas),
+    preview: previewResultCanvas ? cloneCanvas(previewResultCanvas) : null,
+    display: processedCanvas && processedCanvas.width > 1 ? cloneCanvas(processedCanvas) : null,
+    previewMode: previewModeSelect.value
+  });
+  if (eraseHistory.length > 20) eraseHistory.shift();
+  syncEraserUi();
+}
+
+function eraseOnCanvas(canvas, fromPoint, toPoint, radius) {
+  if (!canvas || !fromPoint || !toPoint) return;
+
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(0,0,0,1)";
+  ctx.lineWidth = radius * 2;
+  ctx.beginPath();
+  ctx.moveTo(fromPoint.x, fromPoint.y);
+  ctx.lineTo(toPoint.x, toPoint.y);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(toPoint.x, toPoint.y, radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function getCanvasPointerPosition(evt, canvas) {
+  const rect = canvas.getBoundingClientRect();
+  
+  // 1. Get the raw coordinates relative to the viewport
+  // We use clientX/Y to avoid issues with document-level scrolling
+  const clientX = evt.clientX || (evt.touches && evt.touches[0].clientX);
+  const clientY = evt.clientY || (evt.touches && evt.touches[0].clientY);
+
+  // 2. Calculate the exact offset from the top-left of the canvas
+  const offsetX = clientX - rect.left;
+  const offsetY = clientY - rect.top;
+
+  // 3. Scale the coordinates based on the internal resolution vs display size
+  // This is where Safari usually fails if not calculated precisely
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+
+  return {
+    x: offsetX * scaleX,
+    y: offsetY * scaleY
+  };
+}
+
+function mapDisplayPointToSourceCanvas(point, displayCanvas, sourceCanvas) {
+  if (!point || !displayCanvas || !sourceCanvas) return point;
+
+  const scaleX = sourceCanvas.width / Math.max(1, displayCanvas.width);
+  const scaleY = sourceCanvas.height / Math.max(1, displayCanvas.height);
+
+  return {
+    x: point.x * scaleX,
+    y: point.y * scaleY
+  };
+}
+
+function refreshEraserDerivedState() {
+  if (!fullResResultCanvas) return;
+  sceneSourceCanvas = createOptimizedSceneCanvas(fullResResultCanvas, 1400);
+  lastResultCanvas = fullResResultCanvas;
+  eraserNeedsSceneRefresh = false;
+  updateSceneButtons();
+  syncEraserUi();
+  if (sceneModal && sceneModal.classList.contains("active")) queueSceneRender();
+}
+
+function applyEraserStroke(fromPoint, toPoint) {
+  if (!fullResResultCanvas) return;
+
+  const radius = Number(eraserSizeRange.value) / 2;
+  const fullResFrom = mapDisplayPointToSourceCanvas(fromPoint, processedCanvas, fullResResultCanvas);
+  const fullResTo = mapDisplayPointToSourceCanvas(toPoint, processedCanvas, fullResResultCanvas);
+  const fullResRadius = radius * (
+    (fullResResultCanvas.width / Math.max(1, processedCanvas.width)) +
+    (fullResResultCanvas.height / Math.max(1, processedCanvas.height))
+  ) / 2;
+
+  eraseOnCanvas(fullResResultCanvas, fullResFrom, fullResTo, fullResRadius);
+
+  if (previewResultCanvas) {
+    const scaleX = previewResultCanvas.width / fullResResultCanvas.width;
+    const scaleY = previewResultCanvas.height / fullResResultCanvas.height;
+    eraseOnCanvas(
+      previewResultCanvas,
+      { x: fullResFrom.x * scaleX, y: fullResFrom.y * scaleY },
+      { x: fullResTo.x * scaleX, y: fullResTo.y * scaleY },
+      fullResRadius * ((scaleX + scaleY) / 2)
+    );
+  }
+
+  lastResultCanvas = fullResResultCanvas;
+  eraserNeedsSceneRefresh = true;
+  const displayCanvas = previewResultCanvas || createOptimizedSceneCanvas(fullResResultCanvas, 1600);
+  let canvasToShow = displayCanvas;
+  if (previewModeSelect.value === "background") {
+    canvasToShow = drawWithBackground(displayCanvas);
+  }
+  drawToProcessedCanvas(canvasToShow);
+  syncEraserUi();
+}
+
+function restoreCleanupSnapshot(snapshot) {
+  const fullResSnapshot = snapshot && snapshot.fullRes ? snapshot.fullRes : snapshot;
+  const previewSnapshot = snapshot && Object.prototype.hasOwnProperty.call(snapshot, "preview")
+    ? snapshot.preview
+    : null;
+  const displaySnapshot = snapshot && Object.prototype.hasOwnProperty.call(snapshot, "display")
+    ? snapshot.display
+    : null;
+  const previewModeSnapshot = snapshot && Object.prototype.hasOwnProperty.call(snapshot, "previewMode")
+    ? snapshot.previewMode
+    : null;
+  if (!fullResSnapshot) return;
+
+  fullResResultCanvas = cloneCanvas(fullResSnapshot);
+  lastResultCanvas = fullResResultCanvas;
+  previewResultCanvas = previewSnapshot
+    ? cloneCanvas(previewSnapshot)
+    : createOptimizedSceneCanvas(fullResResultCanvas, 1600);
+  sceneSourceCanvas = createOptimizedSceneCanvas(fullResResultCanvas, 1400);
+  eraserNeedsSceneRefresh = true;
+  if (displaySnapshot && previewModeSnapshot === previewModeSelect.value) {
+    drawToProcessedCanvas(displaySnapshot);
+    downloadBtn.disabled = false;
+    downloadWebpBtn.disabled = false;
+    downloadFlatBtn.disabled = false;
+    downloadFlatJpegBtn.disabled = false;
+    downloadFlatWebpBtn.disabled = false;
+    if (saveToMyImagesBtn) saveToMyImagesBtn.disabled = false;
+    if (saveFlatToMyImagesBtn) saveFlatToMyImagesBtn.disabled = false;
+    if (openSceneBtn) openSceneBtn.disabled = false;
+    safeSetSceneMeta("Transparent PNG ready for scene placement.");
+  } else {
+    renderPreview();
+  }
+  refreshEraserDerivedState();
+  saveToolState();
+}
+
+function resetAiToBaseWithCurrentRefinement() {
+  if (!baseAiCanvas) return;
+  const workingCanvas = cloneCanvas(baseAiCanvas);
+  const refined = refineEdges(workingCanvas, Number(edgeRefineRange.value));
+  restoreCleanupSnapshot(refined);
+  resetEraserHistory();
+  setStatus("Cleanup reset to the refined AI result.", "ok");
+  saveEditedSessionNow();
+}
+
+function undoLastErase() {
+  if (!eraseHistory.length) return;
+  const previous = eraseHistory.pop();
+  restoreCleanupSnapshot(previous);
+  syncEraserUi();
+  setStatus("Last cleanup undone.", "ok");
+  saveEditedSessionNow();
+}
+      function safeCanvasDimension(value) {
+        const numeric = Number(value);
+        return Number.isFinite(numeric) && numeric > 0 ? numeric : 1;
+      }
+
+      function createOptimizedSceneCanvas(source, maxDimension = 2200) {
+        if (!source) return null;
+        const srcW = safeCanvasDimension(source.width || source.naturalWidth);
+        const srcH = safeCanvasDimension(source.height || source.naturalHeight);
+        const scale = Math.min(1, maxDimension / Math.max(srcW, srcH));
+        const out = document.createElement("canvas");
+        out.width = Math.max(1, Math.round(srcW * scale));
+        out.height = Math.max(1, Math.round(srcH * scale));
+        const ctx = out.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(source, 0, 0, out.width, out.height);
+        return out;
+      }
+
+      function resizeCanvasToFit(source, maxDimension, allowUpscale = false) {
+        if (!source) return null;
+        const srcW = safeCanvasDimension(source.width || source.naturalWidth);
+        const srcH = safeCanvasDimension(source.height || source.naturalHeight);
+        const currentMax = Math.max(srcW, srcH);
+        if (!allowUpscale && currentMax <= maxDimension) {
+          return cloneCanvas(source);
+        }
+        const scale = currentMax > 0 ? maxDimension / currentMax : 1;
+        const out = document.createElement("canvas");
+        out.width = Math.max(1, Math.round(srcW * scale));
+        out.height = Math.max(1, Math.round(srcH * scale));
+        const ctx = out.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(source, 0, 0, out.width, out.height);
+        return out;
+      }
+
+      function getMainExportSettings() {
+        return {
+          modeLabel: "Standard",
+          isPro: false,
+          jpegQuality: 0.92,
+          webpQuality: 0.92,
+          flatMaxDimension: 2400,
+          sceneMaxDimension: 2400,
+          shadowBlurMultiplier: 1,
+          shadowAlphaMultiplier: 1,
+          watermark: true
+        };
+      }
+
+      function getSceneExportSettings() {
+        return {
+          modeLabel: "Large",
+          isPro: false,
+          jpegQuality: 0.92,
+          webpQuality: 0.92,
+          flatMaxDimension: 2400,
+          sceneMaxDimension: 2400,
+          shadowBlurMultiplier: 1,
+          shadowAlphaMultiplier: 1,
+          watermark: true
+        };
+      }
+
+
+      function hexToRgb(hex) {
+        const normalized = hex.replace("#", "").trim();
+        const full = normalized.length === 3 ? normalized.split("").map(ch => ch + ch).join("") : normalized;
+        const int = parseInt(full, 16);
+        return {
+          r: (int >> 16) & 255,
+          g: (int >> 8) & 255,
+          b: int & 255
+        };
+      }
+
+      function colorDistance(r1, g1, b1, r2, g2, b2) {
+        const dr = r1 - r2;
+        const dg = g1 - g2;
+        const db = b1 - b2;
+        return Math.sqrt(dr * dr + dg * dg + db * db);
+      }
+
+      function processWhiteout(img, options) {
+        const { threshold, darkness, softness, removeColor } = options;
+        const target = hexToRgb(removeColor || "#ffffff");
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          const ink = 255 - lum;
+          const distance = colorDistance(r, g, b, target.r, target.g, target.b);
+          let alpha = 255;
+
+          if (distance <= threshold) {
+            const normalized = distance / Math.max(1, threshold);
+            alpha = Math.round(Math.pow(normalized, Math.max(0.35, 1 + softness / 30)) * 255);
+          } else {
+            const over = Math.min(1, (distance - threshold) / Math.max(1, 441 - threshold));
+            const subjectBoost = Math.min(1, (ink / 255) * darkness);
+            alpha = Math.round((0.35 * over + 0.65 * subjectBoost) * 255);
+          }
+
+          alpha = Math.min(255, Math.max(0, Math.round(alpha * darkness)));
+          data[i + 3] = alpha;
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+      }
+
+      async function ensureAiLoaded() {
+        if (aiAvailable && aiRemoveBackground) return true;
+        if (aiLoadAttempted && !aiAvailable) return false;
+
+        aiLoadAttempted = true;
+        setStatus("Loading AI engine...", "warn");
+        setProgress(8, "Loading AI engine...");
+
+        try {
+          const mod = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal/+esm");
+          aiRemoveBackground = mod.removeBackground || mod.default || mod;
+          aiAvailable = typeof aiRemoveBackground === "function";
+          if (aiAvailable) {
+            setStatus("AI engine loaded. Ready.", "ok");
+            setProgress(20, "AI engine ready");
+            return true;
+          }
+        } catch (err) {
+          console.error("AI module load failed:", err);
+        }
+
+        aiAvailable = false;
+        hideProgress();
+        setStatus("AI mode could not load here. Upload still works and Color Targeting Removal is available.", "warn");
+        return false;
+      }
+
+      function getGradientPoints(width, height, angleDegrees) {
+        const angle = (Number(angleDegrees) % 360) * Math.PI / 180;
+        const cx = width / 2;
+        const cy = height / 2;
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+        const distance = Math.abs(width * dx) / 2 + Math.abs(height * dy) / 2;
+        return {
+          x1: cx - dx * distance,
+          y1: cy - dy * distance,
+          x2: cx + dx * distance,
+          y2: cy + dy * distance
+        };
+      }
+
+      function paintBackgroundFill(ctx, width, height) {
+        if (bgFillModeSelect.value === "gradient") {
+          const { x1, y1, x2, y2 } = getGradientPoints(width, height, bgGradientAngle.value);
+          const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+          gradient.addColorStop(0, bgGradientStart.value);
+          gradient.addColorStop(1, bgGradientEnd.value);
+          ctx.fillStyle = gradient;
+        } else {
+          ctx.fillStyle = bgColorPicker.value;
+        }
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function drawWithBackground(canvas) {
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = canvas.width;
+        outCanvas.height = canvas.height;
+        const ctx = outCanvas.getContext("2d");
+        paintBackgroundFill(ctx, outCanvas.width, outCanvas.height);
+        ctx.drawImage(canvas, 0, 0);
+        return outCanvas;
+      }
+
+      function getTransparentExportCanvas() {
+        if (!fullResResultCanvas) return null;
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = fullResResultCanvas.width;
+        exportCanvas.height = fullResResultCanvas.height;
+        const ctx = exportCanvas.getContext("2d");
+        ctx.clearRect(0, 0, exportCanvas.width, exportCanvas.height);
+        ctx.drawImage(fullResResultCanvas, 0, 0);
+        return exportCanvas;
+      }
+
+      function drawToProcessedCanvas(sourceCanvas) {
+        if (!sourceCanvas) return;
+        processedCanvas.width = sourceCanvas.width;
+        processedCanvas.height = sourceCanvas.height;
+        const out = processedCanvas.getContext("2d");
+        out.clearRect(0, 0, processedCanvas.width, processedCanvas.height);
+        out.drawImage(sourceCanvas, 0, 0);
+        applyResultZoom();
+      }
+
+      function renderPreview() {
+        if (!fullResResultCanvas) {
+          resetOutput();
+          return;
+        }
+        const displayCanvas = previewResultCanvas || createOptimizedSceneCanvas(fullResResultCanvas, 1600);
+        let canvasToShow = displayCanvas;
+        if (previewModeSelect.value === "background") {
+          canvasToShow = drawWithBackground(displayCanvas);
+        }
+        drawToProcessedCanvas(canvasToShow);
+        downloadBtn.disabled = false;
+        downloadWebpBtn.disabled = false;
+        downloadFlatBtn.disabled = false;
+        downloadFlatJpegBtn.disabled = false;
+        downloadFlatWebpBtn.disabled = false;
+        if (saveToMyImagesBtn) saveToMyImagesBtn.disabled = false;
+        if (saveFlatToMyImagesBtn) saveFlatToMyImagesBtn.disabled = false;
+        if (openSceneBtn) openSceneBtn.disabled = false;
+        safeSetSceneMeta("Transparent PNG ready for scene placement.");
+      }
+
+    function drawCanvasToOutput(canvas) {
+  fullResResultCanvas = cloneCanvas(canvas);
+  lastResultCanvas = fullResResultCanvas;
+  previewResultCanvas = createOptimizedSceneCanvas(fullResResultCanvas, 1600);
+  sceneSourceCanvas = createOptimizedSceneCanvas(fullResResultCanvas, 1400);
+  showResultPreview();
+  renderPreview();
+
+  if (isMobileLayout()) {
+    scrollPreviewIntoView("result");
+    setAccordionOpen(3);
+  }
+
+  syncEraserUi();
+  saveEditedSessionNow();
+}
+
+function refreshAfterCanvasCleanup() {
+  if (!fullResResultCanvas) return;
+
+  previewResultCanvas = createOptimizedSceneCanvas(fullResResultCanvas, 1600);
+  lastResultCanvas = fullResResultCanvas;
+  eraserNeedsSceneRefresh = true;
+
+  let canvasToShow = previewResultCanvas;
+  if (previewModeSelect.value === "background") {
+    canvasToShow = drawWithBackground(previewResultCanvas);
+  }
+
+  drawToProcessedCanvas(canvasToShow);
+  syncEraserUi();
+}
+
+function getMagicEraseThreshold() {
+  const strength = Number(magicEraseStrengthRange ? magicEraseStrengthRange.value : 32);
+  return 8 + Math.max(0, Math.min(100, strength)) * 2.2;
+}
+
+function colorDistanceWithin(data, index, target, thresholdSquared) {
+  const dr = data[index] - target.r;
+  const dg = data[index + 1] - target.g;
+  const db = data[index + 2] - target.b;
+  return (dr * dr + dg * dg + db * db) <= thresholdSquared;
+}
+
+function magicEraseConnectedArea(canvas, point) {
+  if (!canvas || !point) return 0;
+
+  const width = canvas.width;
+  const height = canvas.height;
+  const startX = Math.max(0, Math.min(width - 1, Math.round(point.x)));
+  const startY = Math.max(0, Math.min(height - 1, Math.round(point.y)));
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+  const startIndex = (startY * width + startX) * 4;
+  const startAlpha = data[startIndex + 3];
+
+  if (startAlpha < 8) return 0;
+
+  const target = {
+    r: data[startIndex],
+    g: data[startIndex + 1],
+    b: data[startIndex + 2]
+  };
+  const threshold = getMagicEraseThreshold();
+  const thresholdSquared = threshold * threshold;
+  const visited = new Uint8Array(width * height);
+  const stack = [startY * width + startX];
+  let erased = 0;
+
+  while (stack.length) {
+    const pixel = stack.pop();
+    if (visited[pixel]) continue;
+    visited[pixel] = 1;
+
+    const index = pixel * 4;
+    if (data[index + 3] < 8) continue;
+    if (!colorDistanceWithin(data, index, target, thresholdSquared)) continue;
+
+    data[index + 3] = 0;
+    erased += 1;
+
+    const x = pixel % width;
+    if (x > 0) stack.push(pixel - 1);
+    if (x < width - 1) stack.push(pixel + 1);
+    if (pixel >= width) stack.push(pixel - width);
+    if (pixel < width * (height - 1)) stack.push(pixel + width);
+  }
+
+  if (erased > 0) {
+    ctx.putImageData(imageData, 0, 0);
+  }
+
+  return erased;
+}
+
+function applyMagicErase(point) {
+  if (!fullResResultCanvas || !point) return;
+
+  const fullResPoint = mapDisplayPointToSourceCanvas(point, processedCanvas, fullResResultCanvas);
+  saveEraseSnapshot();
+  const erasedPixels = magicEraseConnectedArea(fullResResultCanvas, fullResPoint);
+
+  if (!erasedPixels) {
+    eraseHistory.pop();
+    syncEraserUi();
+    setStatus("Magic Wand did not find a solid area to remove. Try clicking closer to the missed background or increase the strength.", "warn");
+    return;
+  }
+
+  refreshAfterCanvasCleanup();
+  refreshEraserDerivedState();
+  setStatus("Magic Wand cleanup applied.", "ok");
+  saveEditedSessionNow();
+}
+
+      async function blobToImage(blob) {
+        const url = URL.createObjectURL(blob);
+        try {
+          const img = new Image();
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+          });
+          return img;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      function refineEdges(canvas, amount) {
+        if (amount === 0) return canvas;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        const { width, height } = canvas;
+        const imgData = ctx.getImageData(0, 0, width, height);
+        const data = imgData.data;
+        const originalAlpha = new Uint8ClampedArray(width * height);
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          originalAlpha[p] = data[i + 3];
+        }
+
+        function getAlpha(x, y) {
+          if (x < 0 || y < 0 || x >= width || y >= height) return 0;
+          return originalAlpha[y * width + x];
+        }
+
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const p = y * width + x;
+            const i = p * 4;
+            const alpha = originalAlpha[p];
+            if (alpha === 0) continue;
+
+            let minNeighbor = 255;
+            let maxNeighbor = 0;
+            for (let ny = -1; ny <= 1; ny++) {
+              for (let nx = -1; nx <= 1; nx++) {
+                if (nx === 0 && ny === 0) continue;
+                const neighborAlpha = getAlpha(x + nx, y + ny);
+                if (neighborAlpha < minNeighbor) minNeighbor = neighborAlpha;
+                if (neighborAlpha > maxNeighbor) maxNeighbor = neighborAlpha;
+              }
+            }
+
+            const edgeStrength = maxNeighbor - minNeighbor;
+            if (edgeStrength > 20 || alpha < 245) {
+              let newAlpha = alpha;
+              if (amount < 0) {
+                const softenFactor = Math.min(1, Math.abs(amount) / 20);
+                const neighborhoodAverage = (
+                  getAlpha(x - 1, y - 1) + getAlpha(x, y - 1) + getAlpha(x + 1, y - 1) +
+                  getAlpha(x - 1, y) + alpha + getAlpha(x + 1, y) +
+                  getAlpha(x - 1, y + 1) + getAlpha(x, y + 1) + getAlpha(x + 1, y + 1)
+                ) / 9;
+                newAlpha = alpha * (1 - softenFactor) + neighborhoodAverage * softenFactor;
+              } else if (amount > 0) {
+                const sharpenFactor = amount / 20;
+                const centered = (alpha - 128) / 128;
+                newAlpha = alpha + centered * 80 * sharpenFactor;
+              }
+              data[i + 3] = Math.max(0, Math.min(255, Math.round(newAlpha)));
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+      }
+
+      function renderLivePrecision() {
+        if (!sourceImage || engineSelect.value !== "whiteout" || liveRenderLock) return;
+        liveRenderLock = true;
+        try {
+          const result = processWhiteout(sourceImage, {
+            threshold: Number(thresholdRange.value),
+            darkness: Number(darknessRange.value),
+            softness: Number(softnessRange.value),
+            removeColor: removeColorPicker.value
+          });
+          basePrecisionCanvas = cloneCanvas(result);
+          drawCanvasToOutput(result);
+          setStatus("Color targeting preview updated.", "ok");
+        } finally {
+          liveRenderLock = false;
+        }
+      }
+
+      function renderLiveAiRefinement() {
+  if (!baseAiCanvas || engineSelect.value !== "ai" || liveRenderLock) return;
+  liveRenderLock = true;
+  try {
+    const workingCanvas = cloneCanvas(baseAiCanvas);
+    const refined = refineEdges(workingCanvas, Number(edgeRefineRange.value));
+    drawCanvasToOutput(refined);
+    resetEraserHistory();
+    setStatus("AI edge refinement updated.", "ok");
+  } finally {
+    liveRenderLock = false;
+  }
+}
+
+      function refreshBackgroundPreviewIfNeeded() {
+        if (previewModeSelect.value === "background" && lastResultCanvas) renderPreview();
+      }
+
+      function syncBackgroundUi() {
+        const useBackground = previewModeSelect.value === "background";
+        const useGradient = bgFillModeSelect.value === "gradient";
+
+        backgroundControls.style.display = useBackground ? "grid" : "none";
+        gradientControls.style.display = useBackground && useGradient ? "grid" : "none";
+        solidBackgroundControls.style.display = useBackground && !useGradient ? "grid" : "none";
+      }
+
+      function getActiveSceneDef() {
+        return sceneDefs[sceneState.category].find(scene => scene.id === sceneState.sceneId) || sceneDefs[sceneState.category][0];
+      }
+
+      async function setSceneCategory(category) {
+        sceneState.category = category;
+        sceneState.sceneId = sceneDefs[category][0].id;
+        syncSceneUi();
+        await renderSceneThumbs();
+        await renderScenePreview();
+      }
+
+      function syncSceneUi() {
+        const isRoom = sceneState.category === "rooms";
+        const isTable = sceneState.category === "table";
+        roomSceneControls.hidden = !isRoom;
+        tableSceneControls.hidden = !isTable;
+        roomFrameToggle.checked = sceneState.roomFrame;
+        roomShadowAngleRange.value = sceneState.roomShadowAngle;
+        roomShadowDepthRange.value = sceneState.roomShadowDepth;
+        roomMatteRange.value = sceneState.roomMatte;
+        roomFrameColorPicker.value = sceneState.roomFrameColor;
+        tableShadowOffsetRange.value = sceneState.tableShadowOffset;
+        tableShadowVerticalRange.value = sceneState.tableShadowVertical;
+        tableShadowStretchRange.value = sceneState.tableShadowStretch;
+        tableShadowSoftnessRange.value = sceneState.tableShadowSoftness;
+        toggleSceneSelectionBtn.textContent = sceneState.selected ? "Deselect Image" : "Select Image";
+        updateSliderLabels();
+      }
+
+      function resetSceneTransform() {
+        sceneState.scale = 65;
+        sceneState.x = 50;
+        sceneState.y = 68;
+        sceneState.rotation = 0;
+      }
+
+      async function renderSceneThumbs() {
+        sceneThumbGrid.innerHTML = "";
+        const items = sceneDefs[sceneState.category];
+
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `thumbBtn${item.id === sceneState.sceneId ? " active" : ""}`;
+          btn.dataset.sceneId = item.id;
+
+          const previewCanvas = document.createElement("canvas");
+          previewCanvas.width = 320;
+          previewCanvas.height = 240;
+          const pctx = previewCanvas.getContext("2d");
+          drawScenePlaceholder(pctx, previewCanvas.width, previewCanvas.height, item, true);
+          paintSceneBackground(pctx, previewCanvas.width, previewCanvas.height, item, true, "small");
+
+          const label = document.createElement("div");
+          label.className = "thumbTitle";
+          label.textContent = item.title;
+
+          btn.appendChild(previewCanvas);
+          btn.appendChild(label);
+          btn.addEventListener("click", async () => {
+            sceneState.sceneId = item.id;
+            await renderSceneThumbs();
+            queueSceneRender();
+          });
+          sceneThumbGrid.appendChild(btn);
+        });
+
+        tabButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.category === sceneState.category));
+      }
+
+      function getPlacementMetrics(width, height, objectCanvas = sceneSourceCanvas) {
+        if (!objectCanvas) return null;
+        const maxWidth = width * (sceneState.scale / 100) * 0.8;
+        const maxHeight = height * (sceneState.scale / 100) * 0.8;
+        const safeWidth = safeCanvasDimension(objectCanvas.width);
+        const safeHeight = safeCanvasDimension(objectCanvas.height);
+        const ratio = Math.min(maxWidth / safeWidth, maxHeight / safeHeight);
+        const drawW = safeWidth * ratio;
+        const drawH = safeHeight * ratio;
+        const centerX = width * (sceneState.x / 100);
+        const centerY = height * (sceneState.y / 100);
+        return { objectCanvas, drawW, drawH, centerX, centerY };
+      }
+
+      function createShadowSilhouette(sourceCanvas) {
+        const shadowCanvas = document.createElement("canvas");
+        shadowCanvas.width = sourceCanvas.width;
+        shadowCanvas.height = sourceCanvas.height;
+        const sctx = shadowCanvas.getContext("2d");
+        sctx.clearRect(0, 0, shadowCanvas.width, shadowCanvas.height);
+        sctx.drawImage(sourceCanvas, 0, 0);
+        sctx.globalCompositeOperation = "source-in";
+        sctx.fillStyle = "rgba(15,23,42,0.9)";
+        sctx.fillRect(0, 0, shadowCanvas.width, shadowCanvas.height);
+        sctx.globalCompositeOperation = "source-over";
+        return shadowCanvas;
+      }
+
+      function drawObjectShadow(ctx, objectCanvas, options = {}) {
+        const {
+          centerX,
+          centerY,
+          drawW,
+          drawH,
+          rotation = 0,
+          offsetX = 0,
+          offsetY = 0,
+          blur = 18,
+          alpha = 0.18,
+          scaleX = 1,
+          scaleY = 1,
+          squashY = 1,
+          flipY = 1
+        } = options;
+
+        const shadowCanvas = createShadowSilhouette(objectCanvas);
+        const normalizedBlur = Math.max(0, blur * 0.72);
+        const safeAlpha = Math.max(0, Math.min(alpha, 1));
+        const padX = Math.max(24, Math.ceil(normalizedBlur * 2.5 + Math.abs(offsetX) + drawW * 0.08));
+        const padY = Math.max(24, Math.ceil(normalizedBlur * 2.5 + Math.abs(offsetY) + drawH * 0.08));
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = Math.max(1, Math.ceil(drawW + padX * 2));
+        tempCanvas.height = Math.max(1, Math.ceil(drawH + padY * 2));
+        const tctx = tempCanvas.getContext("2d");
+
+        tctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+        tctx.shadowColor = `rgba(15,23,42,${safeAlpha})`;
+        tctx.shadowBlur = normalizedBlur;
+        tctx.shadowOffsetX = 0;
+        tctx.shadowOffsetY = 0;
+        tctx.drawImage(shadowCanvas, padX, padY, drawW, drawH);
+        tctx.globalCompositeOperation = "destination-out";
+        tctx.drawImage(shadowCanvas, padX, padY, drawW, drawH);
+        tctx.globalCompositeOperation = "source-over";
+
+        ctx.save();
+        ctx.translate(centerX + offsetX, centerY + offsetY);
+        ctx.rotate(rotation);
+        ctx.scale(scaleX, scaleY * squashY * flipY);
+        ctx.drawImage(
+          tempCanvas,
+          -tempCanvas.width / 2,
+          -tempCanvas.height / 2,
+          tempCanvas.width,
+          tempCanvas.height
+        );
+        ctx.restore();
+      }
+
+      async function composeSceneCanvas(targetCanvas = null, options = {}) {
+        const {
+          backgroundSize = targetCanvas === sceneCanvas ? "small" : "large",
+          sourceCanvas = sceneSourceCanvas,
+          maxDimension = null,
+          shadowBlurMultiplier = 1,
+          shadowAlphaMultiplier = 1
+        } = options;
+
+        const baseCanvas = targetCanvas || document.createElement("canvas");
+        if (!targetCanvas) {
+          const activeScene = getActiveSceneDef();
+          const loaded = backgroundSize === "large"
+            ? await loadSceneImageForExport(activeScene, backgroundSize)
+            : await loadSceneImage(activeScene, backgroundSize);
+          const bgWidth = loaded.ok && loaded.img ? loaded.img.naturalWidth || loaded.img.width || sceneCanvas.width : sceneCanvas.width;
+          const bgHeight = loaded.ok && loaded.img ? loaded.img.naturalHeight || loaded.img.height || sceneCanvas.height : sceneCanvas.height;
+          let finalWidth = safeCanvasDimension(bgWidth);
+          let finalHeight = safeCanvasDimension(bgHeight);
+          if (maxDimension) {
+            const scale = Math.min(1, maxDimension / Math.max(finalWidth, finalHeight));
+            finalWidth = Math.max(1, Math.round(finalWidth * scale));
+            finalHeight = Math.max(1, Math.round(finalHeight * scale));
+          }
+          baseCanvas.width = finalWidth;
+          baseCanvas.height = finalHeight;
+        } else {
+          baseCanvas.width = sceneCanvas.width;
+          baseCanvas.height = sceneCanvas.height;
+        }
+
+        const ctx = baseCanvas.getContext("2d");
+        const { width, height } = baseCanvas;
+        ctx.clearRect(0, 0, width, height);
+
+        const active = getActiveSceneDef();
+        await paintSceneBackground(ctx, width, height, active, false, backgroundSize);
+        const placementSourceCanvas = sourceCanvas || sceneSourceCanvas;
+        const placement = getPlacementMetrics(width, height, placementSourceCanvas);
+        if (!placement) return baseCanvas;
+
+        const { objectCanvas, drawW, drawH, centerX, centerY } = placement;
+        const isTable = sceneState.category === "table";
+        const isRoom = sceneState.category === "rooms";
+        const rotationRad = sceneState.rotation * Math.PI / 180;
+
+        if (isTable) {
+          const blurAmount = sceneState.tableShadowSoftness * shadowBlurMultiplier;
+          const shadowAlpha = Math.max(0.08, (0.18 - sceneState.tableShadowSoftness / 900) * shadowAlphaMultiplier);
+          const stretchY = (sceneState.tableShadowStretch || 135) / 100;
+          const tableShadowBaseOffset = drawH * 0.28;
+
+          drawObjectShadow(ctx, objectCanvas, {
+            centerX: centerX + sceneState.tableShadowOffset,
+            centerY: centerY + tableShadowBaseOffset + sceneState.tableShadowVertical,
+            drawW: drawW * 0.98,
+            drawH: drawH * 0.98,
+            rotation: rotationRad * 0.12,
+            offsetX: 0,
+            offsetY: 0,
+            blur: blurAmount,
+            alpha: shadowAlpha,
+            scaleX: 1,
+            scaleY: stretchY,
+            squashY: 0.18,
+            flipY: -1
+          });
+        }
+
+        if (isRoom) {
+          const angleRad = sceneState.roomShadowAngle * Math.PI / 180;
+          const roomOffset = Math.max(4, sceneState.roomShadowDepth * 0.55);
+          drawObjectShadow(ctx, objectCanvas, {
+            centerX,
+            centerY,
+            drawW: drawW * 0.98,
+            drawH: drawH * 0.98,
+            rotation: rotationRad,
+            offsetX: Math.cos(angleRad) * roomOffset,
+            offsetY: Math.sin(angleRad) * roomOffset,
+            blur: Math.max(14, sceneState.roomShadowDepth * 1.15 * shadowBlurMultiplier),
+            alpha: 0.14 * shadowAlphaMultiplier,
+            scaleX: 1,
+            scaleY: 1,
+            squashY: 1
+          });
+        }
+
+        if (isRoom && sceneState.roomFrame) {
+          const mattePad = Number(sceneState.roomMatte || 0);
+          const framePad = 5;
+          const matteShadow = Math.max(2, framePad * 0.6);
+          const outerW = drawW + mattePad * 2 + framePad * 2;
+          const outerH = drawH + mattePad * 2 + framePad * 2;
+          const angleRad = sceneState.roomShadowAngle * Math.PI / 180;
+          ctx.save();
+          ctx.translate(centerX, centerY);
+          ctx.rotate(rotationRad);
+          ctx.shadowColor = "rgba(15,23,42,.18)";
+          ctx.shadowBlur = Math.max(10, sceneState.roomShadowDepth * 1.05 * shadowBlurMultiplier);
+          ctx.shadowOffsetX = Math.cos(angleRad) * sceneState.roomShadowDepth * 0.7;
+          ctx.shadowOffsetY = Math.sin(angleRad) * sceneState.roomShadowDepth * 0.7;
+
+          ctx.fillStyle = sceneState.roomFrameColor || "#3b2a20";
+          ctx.fillRect(-outerW / 2, -outerH / 2, outerW, outerH);
+          ctx.shadowColor = "transparent";
+
+          if (mattePad > 0) {
+            ctx.fillStyle = "#edece1";
+            ctx.fillRect(
+              -drawW / 2 - mattePad,
+              -drawH / 2 - mattePad,
+              drawW + mattePad * 2,
+              drawH + mattePad * 2
+            );
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(
+              -drawW / 2 - mattePad,
+              -drawH / 2 - mattePad,
+              drawW + mattePad * 2,
+              drawH + mattePad * 2
+            );
+            ctx.clip();
+
+            ctx.shadowColor = "rgba(0,0,0,0.18)";
+            ctx.shadowBlur = matteShadow;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.strokeStyle = "rgba(0,0,0,0.08)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(
+              -drawW / 2 - mattePad,
+              -drawH / 2 - mattePad,
+              drawW + mattePad * 2,
+              drawH + mattePad * 2
+            );
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(rotationRad);
+        if (!isTable && !isRoom) {
+          ctx.shadowColor = "rgba(15,23,42,.18)";
+          ctx.shadowBlur = 12 * shadowBlurMultiplier;
+          ctx.shadowOffsetY = 8;
+        }
+        ctx.drawImage(objectCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+
+        if (targetCanvas === sceneCanvas && sceneState.selected) {
+          const handleSize = 12;
+          const rotateHandleY = -drawH / 2 - 28;
+          ctx.save();
+          ctx.translate(centerX, centerY);
+          ctx.rotate(rotationRad);
+          ctx.strokeStyle = "rgba(41,87,200,.92)";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([12, 8]);
+          ctx.strokeRect(-drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.setLineDash([]);
+          const handles = [
+            [-drawW / 2, -drawH / 2],
+            [ drawW / 2, -drawH / 2],
+            [ drawW / 2,  drawH / 2],
+            [-drawW / 2,  drawH / 2]
+          ];
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#2957c8";
+          handles.forEach(([hx, hy]) => {
+            ctx.beginPath();
+            ctx.rect(hx - handleSize / 2, hy - handleSize / 2, handleSize, handleSize);
+            ctx.fill();
+            ctx.stroke();
+          });
+          ctx.beginPath();
+          ctx.moveTo(0, -drawH / 2);
+          ctx.lineTo(0, rotateHandleY + 10);
+          ctx.stroke();
+          ctx.fillStyle = "#2957c8";
+          ctx.beginPath();
+          ctx.arc(0, rotateHandleY, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        return baseCanvas;
+      }
+
+      async function renderScenePreview() {
+        const renderToken = ++sceneRenderToken;
+        try {
+          await composeSceneCanvas(sceneCanvas);
+          if (renderToken !== sceneRenderToken) return;
+        } catch (error) {
+          console.error("Scene preview render failed:", error);
+          setStatus("Scene preview could not render. Try a smaller image or reopen the modal.", "error");
+        }
+      }
+
+      async function openSceneModal(mode = "transparent") {
+        sceneSourceMode = mode;
+        sceneSourceCanvas = getScenePreviewCanvas();
+        if (mode === "original") {
+          if (!sceneSourceCanvas) {
+            setStatus("Upload an image first.", "error");
+            return;
+          }
+          safeSetSceneMeta("Showing the original uploaded image in the scene builder.");
+        } else {
+          if (!sceneSourceCanvas) {
+            setStatus("Process an image first to use the transparent PNG scene option.", "error");
+            return;
+          }
+          safeSetSceneMeta("Showing the transparent PNG in the scene builder.");
+        }
+        syncSceneCanvasResolution();
+        toggleSceneDownloadMenu(false);
+        syncSceneUi();
+        sceneModal.classList.add("active");
+        sceneModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        await renderSceneThumbs();
+        await renderScenePreview();
+      }
+
+      function closeSceneModal() {
+        toggleSceneDownloadMenu(false);
+        sceneModal.classList.remove("active");
+        sceneModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function downloadCanvas(canvas, suffix) {
+        return downloadCanvasAs(canvas, suffix, "image/png");
+      }
+
+      function canvasToBlob(canvas, mimeType = "image/png", quality = 0.92) {
+        return new Promise((resolve, reject) => {
+          try {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Could not create an image blob."));
+            }, mimeType, quality);
+          } catch (error) {
+            reject(error);
+          }
+        });
+      }
+
+      let saveEditedSessionPromise = Promise.resolve();
+
+      function saveEditedSessionNow() {
+        saveEditedSessionPromise = saveEditedSessionPromise.then(async () => {
+          if (!window.toolSession || !fullResResultCanvas) {
+            saveToolState();
+            return;
+          }
+
+          try {
+            const blob = await canvasToBlob(fullResResultCanvas, "image/png");
+            const file = new File([blob], `${fileName || "background-removed"}-edited.png`, {
+              type: "image/png",
+              lastModified: Date.now()
+            });
+            await window.toolSession.saveImage(TOOL_SESSION_ID, file, TOOL_SESSION_RESULT_SLOT);
+            saveToolState();
+          } catch (error) {
+            console.warn("Could not save the edited background remover result.", error);
+          }
+        });
+
+        return saveEditedSessionPromise;
+      }
+
+      function persistCurrentToolSession() {
+        saveToolState();
+        if (!window.toolSession) return;
+
+        if (sourceFile) {
+          window.toolSession.saveImage(TOOL_SESSION_ID, sourceFile, TOOL_SESSION_SOURCE_SLOT).catch((error) => {
+            console.warn("Could not save the current background remover source image.", error);
+          });
+        }
+
+        if (fullResResultCanvas) {
+          saveEditedSessionNow();
+        }
+      }
+
+      function setupDrag() {
+        let dragMode = null;
+        let activePointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let originX = 0;
+        let originY = 0;
+        let originScale = 0;
+        let originRotation = 0;
+        let startDistance = 0;
+        let startAngle = 0;
+        let suppressBackdropClose = false;
+
+        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+        const getCanvasPoint = (clientX, clientY) => {
+          const rect = sceneCanvas.getBoundingClientRect();
+          return {
+            x: (clientX - rect.left) * (sceneCanvas.width / Math.max(1, rect.width)),
+            y: (clientY - rect.top) * (sceneCanvas.height / Math.max(1, rect.height))
+          };
+        };
+
+        const getLocalPoint = (clientX, clientY) => {
+          const p = getCanvasPoint(clientX, clientY);
+          const placement = getPlacementMetrics(sceneCanvas.width, sceneCanvas.height);
+          if (!placement) return null;
+          const dx = p.x - placement.centerX;
+          const dy = p.y - placement.centerY;
+          const angle = -sceneState.rotation * Math.PI / 180;
+          return {
+            placement,
+            localX: dx * Math.cos(angle) - dy * Math.sin(angle),
+            localY: dx * Math.sin(angle) + dy * Math.cos(angle),
+            centerX: placement.centerX,
+            centerY: placement.centerY
+          };
+        };
+
+        const detectHit = (clientX, clientY) => {
+          const local = getLocalPoint(clientX, clientY);
+          if (!local) return { type: "none" };
+          const { placement, localX, localY } = local;
+          const halfW = placement.drawW / 2;
+          const halfH = placement.drawH / 2;
+          const handlePad = 16;
+          const corners = [
+            { x: -halfW, y: -halfH },
+            { x: halfW, y: -halfH },
+            { x: halfW, y: halfH },
+            { x: -halfW, y: halfH }
+          ];
+
+          for (const c of corners) {
+            if (Math.abs(localX - c.x) <= handlePad && Math.abs(localY - c.y) <= handlePad) {
+              return { type: "scale", local };
+            }
+          }
+
+          const rotateY = -halfH - 28;
+          if (Math.hypot(localX, localY - rotateY) <= 16) return { type: "rotate", local };
+          if (Math.abs(localX) <= halfW && Math.abs(localY) <= halfH) return { type: "move", local };
+          return { type: "none", local };
+        };
+
+        const pointerDown = (e) => {
+          if (!sceneSourceCanvas) return;
+          const hit = detectHit(e.clientX, e.clientY);
+
+          if (hit.type === "none") {
+            sceneState.selected = false;
+            syncSceneUi();
+            queueSceneRender();
+            return;
+          }
+
+          e.preventDefault();
+          e.stopPropagation();
+          suppressBackdropClose = true;
+          activePointerId = e.pointerId;
+          sceneCanvas.setPointerCapture(e.pointerId);
+
+          sceneState.selected = true;
+          syncSceneUi();
+
+          dragMode = hit.type;
+          sceneCanvas.classList.add("is-dragging");
+          document.body.style.userSelect = "none";
+
+          startX = e.clientX;
+          startY = e.clientY;
+          originX = sceneState.x;
+          originY = sceneState.y;
+          originScale = sceneState.scale;
+          originRotation = sceneState.rotation;
+
+          const point = getCanvasPoint(e.clientX, e.clientY);
+          const placement = getPlacementMetrics(sceneCanvas.width, sceneCanvas.height);
+          if (placement) {
+            startDistance = Math.hypot(point.x - placement.centerX, point.y - placement.centerY);
+            startAngle = Math.atan2(point.y - placement.centerY, point.x - placement.centerX) * 180 / Math.PI;
+          }
+
+          queueSceneRender();
+        };
+
+        const pointerMove = (e) => {
+          if (!dragMode || e.pointerId !== activePointerId) return;
+          e.preventDefault();
+          e.stopPropagation();
+
+          const rect = sceneCanvas.getBoundingClientRect();
+          if (dragMode === "move") {
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            sceneState.x = clamp(originX + (dx / Math.max(1, rect.width)) * 100, 0, 100);
+            sceneState.y = clamp(originY + (dy / Math.max(1, rect.height)) * 100, 0, 100);
+          } else if (dragMode === "scale") {
+            const point = getCanvasPoint(e.clientX, e.clientY);
+            const placement = getPlacementMetrics(sceneCanvas.width, sceneCanvas.height);
+            if (placement) {
+              const currentDistance = Math.hypot(point.x - placement.centerX, point.y - placement.centerY);
+              const ratio = startDistance ? currentDistance / startDistance : 1;
+              sceneState.scale = clamp(originScale * ratio, 20, 140);
+            }
+          } else if (dragMode === "rotate") {
+            const point = getCanvasPoint(e.clientX, e.clientY);
+            const placement = getPlacementMetrics(sceneCanvas.width, sceneCanvas.height);
+            if (placement) {
+              const currentAngle = Math.atan2(point.y - placement.centerY, point.x - placement.centerX) * 180 / Math.PI;
+              sceneState.rotation = clamp(originRotation + (currentAngle - startAngle), -180, 180);
+            }
+          }
+
+          queueSceneRender();
+        };
+
+        const pointerUp = (e) => {
+          if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+          dragMode = null;
+          activePointerId = null;
+          sceneCanvas.classList.remove("is-dragging");
+          document.body.style.userSelect = "";
+          setTimeout(() => { suppressBackdropClose = false; }, 120);
+        };
+
+        sceneCanvas.addEventListener("pointerdown", pointerDown, { passive: false });
+        sceneCanvas.addEventListener("pointermove", pointerMove, { passive: false });
+        sceneCanvas.addEventListener("pointerup", pointerUp);
+        sceneCanvas.addEventListener("pointercancel", pointerUp);
+        sceneCanvas.addEventListener("pointerleave", (e) => {
+          if (dragMode && e.pointerId === activePointerId) pointerUp(e);
+        });
+
+        sceneCanvas.addEventListener("dblclick", () => {
+          if (!sceneSourceCanvas) return;
+          sceneState.selected = true;
+          resetSceneTransform();
+          syncSceneUi();
+          queueSceneRender();
+        });
+
+        sceneCanvas.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        if (sceneModalDialog) {
+          ["click", "pointerdown", "pointerup", "touchstart", "touchend"].forEach((eventName) => {
+            sceneModalDialog.addEventListener(eventName, (e) => {
+              e.stopPropagation();
+            });
+          });
+        }
+
+        sceneModal.addEventListener("click", (e) => {
+          if (suppressBackdropClose) return;
+          if (e.target === sceneModal) closeSceneModal();
+        });
+      }
+
+      chooseBtn.addEventListener("click", () => {
+        if (chooseBtn.classList.contains("is-disabled")) return;
+        fileInput.click();
+      });
+
+      accordionCards.forEach((card) => {
+        const toggle = card.querySelector(".accordionToggle");
+        if (!toggle) return;
+        toggle.addEventListener("click", () => {
+          if (!isMobileLayout()) return;
+          setAccordionOpen(card.dataset.accordion);
+        });
+      });
+
+      mobileQuery.addEventListener("change", syncAccordionForViewport);
+      window.addEventListener("resize", syncAccordionForViewport);
+
+      engineSelect.addEventListener("change", async () => {
+  const useAi = engineSelect.value === "ai";
+
+  precisionControls.style.display = useAi ? "none" : "grid";
+  aiControls.style.display = useAi ? "grid" : "none";
+
+  if (!useAi) {
+    eraserEnabled = false;
+    isErasing = false;
+    eraseHistory = [];
+    lastErasePoint = null;
+    if (eraserToggle) eraserToggle.checked = false;
+  }
+
+  syncEraserUi();
+
+  if (useAi) {
+    await ensureAiLoaded();
+    hideProgress();
+
+    if (baseAiCanvas) {
+      renderLiveAiRefinement();
+    } else {
+      setStatus("AI mode selected. Click Remove Background.", "warn");
+    }
+
+  } else {
+    hideProgress();
+
+    if (sourceImage && lastResultCanvas) {
+      renderLivePrecision();
+    } else {
+      setStatus(sourceImage ? "Image loaded. Click Remove Background." : "", "");
+    }
+  }
+});
+
+      removeColorPicker.addEventListener("input", renderLivePrecision);
+      thresholdRange.addEventListener("input", () => { updateSliderLabels(); renderLivePrecision(); });
+      darknessRange.addEventListener("input", () => { updateSliderLabels(); renderLivePrecision(); });
+      softnessRange.addEventListener("input", () => { updateSliderLabels(); renderLivePrecision(); });
+      edgeRefineRange.addEventListener("input", () => { updateSliderLabels(); renderLiveAiRefinement(); });
+    bgGradientAngle.addEventListener("input", () => { updateSliderLabels(); refreshBackgroundPreviewIfNeeded(); });
+bgColorPicker.addEventListener("input", refreshBackgroundPreviewIfNeeded);
+bgGradientStart.addEventListener("input", refreshBackgroundPreviewIfNeeded);
+bgGradientEnd.addEventListener("input", refreshBackgroundPreviewIfNeeded);
+
+bgFillModeSelect.addEventListener("change", () => {
+  syncBackgroundUi();
+  refreshBackgroundPreviewIfNeeded();
+});
+
+previewModeSelect.addEventListener("change", () => {
+  syncBackgroundUi();
+  if (lastResultCanvas) renderPreview();
+});
+
+      tabButtons.forEach(btn => btn.addEventListener("click", async () => {
+        await setSceneCategory(btn.dataset.category);
+      }));
+
+      toggleSceneSelectionBtn.addEventListener("click", async () => {
+        sceneState.selected = !sceneState.selected;
+        syncSceneUi();
+        await renderScenePreview();
+      });
+
+      resetSceneObjectBtn.addEventListener("click", async () => {
+        sceneState.selected = true;
+        resetSceneTransform();
+        syncSceneUi();
+        await renderScenePreview();
+      });
+
+      roomFrameToggle.addEventListener("change", async () => {
+        sceneState.roomFrame = roomFrameToggle.checked;
+        await renderScenePreview();
+      });
+
+      roomShadowAngleRange.addEventListener("input", async () => {
+        sceneState.roomShadowAngle = Number(roomShadowAngleRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      roomShadowDepthRange.addEventListener("input", async () => {
+        sceneState.roomShadowDepth = Number(roomShadowDepthRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      roomMatteRange.addEventListener("input", async () => {
+        sceneState.roomMatte = Number(roomMatteRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      roomFrameColorPicker.addEventListener("input", async () => {
+        sceneState.roomFrameColor = roomFrameColorPicker.value;
+        await renderScenePreview();
+      });
+
+      tableShadowOffsetRange.addEventListener("input", async () => {
+        sceneState.tableShadowOffset = Number(tableShadowOffsetRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      tableShadowVerticalRange.addEventListener("input", async () => {
+        sceneState.tableShadowVertical = Number(tableShadowVerticalRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      tableShadowStretchRange.addEventListener("input", async () => {
+        sceneState.tableShadowStretch = Number(tableShadowStretchRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      tableShadowSoftnessRange.addEventListener("input", async () => {
+        sceneState.tableShadowSoftness = Number(tableShadowSoftnessRange.value);
+        updateSliderLabels();
+        await renderScenePreview();
+      });
+
+      eraserToggle.addEventListener("change", () => {
+  eraserEnabled = eraserToggle.checked;
+  syncEraserUi();
+
+  if (eraserEnabled) {
+    setStatus(cleanupMode === "magic" ? "Magic Wand enabled. Click a missed enclosed area to remove it." : "Brush Erase enabled. Drag on the Result preview to manually remove leftovers.", "ok");
+  } else {
+    setStatus("Cleanup tools turned off.", "");
+  }
+});
+
+eraserSizeRange.addEventListener("input", updateSliderLabels);
+if (magicEraseStrengthRange) magicEraseStrengthRange.addEventListener("input", updateSliderLabels);
+
+cleanupModeInputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    cleanupMode = input.value === "magic" ? "magic" : "brush";
+    isErasing = false;
+    lastErasePoint = null;
+    processedCanvas.classList.remove("eraser-drawing");
+    syncEraserUi();
+    if (!eraserEnabled) return;
+    setStatus(cleanupMode === "magic" ? "Magic Wand enabled. Click a missed enclosed area to remove it." : "Brush Erase enabled. Drag on the Result preview to manually remove leftovers.", "ok");
+  });
+});
+
+undoEraseBtn.addEventListener("click", () => {
+  undoLastErase();
+});
+
+resetEraseBtn.addEventListener("click", () => {
+  resetAiToBaseWithCurrentRefinement();
+});
+
+processedCanvas.addEventListener("pointerdown", (evt) => {
+  if (!eraserEnabled || engineSelect.value !== "ai" || !fullResResultCanvas) return;
+
+  evt.preventDefault();
+  const point = getCanvasPointerPosition(evt, processedCanvas);
+  if (cleanupMode === "magic") {
+    applyMagicErase(point);
+    return;
+  }
+
+  saveEraseSnapshot();
+  isErasing = true;
+  lastErasePoint = point;
+  applyEraserStroke(lastErasePoint, lastErasePoint);
+  processedCanvas.classList.add("eraser-drawing");
+
+  if (processedCanvas.setPointerCapture) {
+    processedCanvas.setPointerCapture(evt.pointerId);
+  }
+});
+
+processedCanvas.addEventListener("pointermove", (evt) => {
+  if (!isErasing || !eraserEnabled || engineSelect.value !== "ai" || !fullResResultCanvas) return;
+
+  evt.preventDefault();
+  const point = getCanvasPointerPosition(evt, processedCanvas);
+  applyEraserStroke(lastErasePoint, point);
+  lastErasePoint = point;
+});
+
+function stopErasing(evt) {
+  if (!isErasing) return;
+  isErasing = false;
+  lastErasePoint = null;
+  processedCanvas.classList.remove("eraser-drawing");
+
+  if (evt && processedCanvas.releasePointerCapture) {
+    try {
+      processedCanvas.releasePointerCapture(evt.pointerId);
+    } catch (err) {}
+  }
+
+  if (eraserNeedsSceneRefresh) {
+    refreshEraserDerivedState();
+  }
+
+  setStatus("Brush cleanup applied.", "ok");
+}
+
+processedCanvas.addEventListener("pointerup", stopErasing);
+processedCanvas.addEventListener("pointercancel", stopErasing);
+processedCanvas.addEventListener("pointerleave", (evt) => {
+  if (isErasing && !(evt.buttons & 1)) stopErasing(evt);
+});
+
+if (resultZoomRange) {
+  resultZoomRange.addEventListener("input", applyResultZoom);
+}
+
+if (resetResultZoomBtn) {
+  resetResultZoomBtn.addEventListener("click", resetResultZoom);
+}
+
+      if (openSceneBtn) openSceneBtn.addEventListener("click", () => openSceneModal("transparent"));
+      if (openSceneOriginalBtn) openSceneOriginalBtn.addEventListener("click", () => openSceneModal("original"));
+      if (closeSceneBtnTop) closeSceneBtnTop.addEventListener("click", closeSceneModal);
+      if (closeSceneBtnBottom) closeSceneBtnBottom.addEventListener("click", closeSceneModal);
+      if (downloadSceneMenuBtn) downloadSceneMenuBtn.addEventListener("click", () => toggleSceneDownloadMenu());
+
+      if (sceneModal) sceneModal.addEventListener("click", (e) => {
+        if (downloadSceneMenu && !downloadSceneMenu.hidden && !downloadSceneMenu.contains(e.target) && e.target !== downloadSceneMenuBtn) {
+          toggleSceneDownloadMenu(false);
+        }
+      });
+
+      window.addEventListener("pagehide", persistCurrentToolSession);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") persistCurrentToolSession();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sceneModal && sceneModal.classList.contains("active")) closeSceneModal();
+      });
+
+      async function loadSelectedFile(file, options = {}) {
+        const { restored = false } = options;
+        if (!file) return;
+        if (!restored && window.toolSession) {
+          window.toolSession.clearImage(TOOL_SESSION_ID, TOOL_SESSION_RESULT_SLOT).catch((error) => {
+            console.warn("Could not clear the previous background remover result session.", error);
+          });
+        }
+        if (!restored) {
+          resetPreviewDisplayState();
+        }
+        if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
+        sourceObjectUrl = URL.createObjectURL(file);
+        sourceFile = file;
+        fileName = file.name.replace(/\.[^.]+$/, "") || "transparent-result";
+        resetOutput();
+        hideProgress();
+        setStatus(restored ? "Restoring your last image..." : "Loading image...", "warn");
+
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = async () => {
+            sourceImage = img;
+            originalPreview.src = sourceObjectUrl;
+            originalPreview.style.display = "block";
+            fileMeta.textContent = `${file.name} (${img.width} × ${img.height})`;
+            updateSceneButtons();
+            safeSetSceneMeta("Original image ready for scene placement. Process it too if you want to place the transparent PNG version.");
+            setStatus(restored ? "Previous image restored. Click Remove Background." : "Image loaded. Click Remove Background.", "ok");
+            clearInputValue();
+            if (window.toolSession) {
+              window.toolSession.saveImage(TOOL_SESSION_ID, file, TOOL_SESSION_SOURCE_SLOT).catch((error) => {
+                console.warn("Could not save the background remover session image.", error);
+              });
+            }
+            saveToolState();
+
+            showBeforePreview();
+
+            if (isMobileLayout()) {
+              setAccordionOpen(2);
+              scrollPreviewIntoView("before");
+            }
+            resolve();
+          };
+
+          img.onerror = () => {
+            if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
+            sourceObjectUrl = "";
+            sourceImage = null;
+            sourceFile = null;
+            updateSceneButtons();
+            clearInputValue();
+            setStatus("Could not load that image.", "error");
+            resolve();
+          };
+
+          img.src = sourceObjectUrl;
+        });
+      }
+
+      async function restoreToolImage() {
+        if (!window.toolSession) return;
+        try {
+          applyToolState(loadToolState());
+          const file = await window.toolSession.getImage(TOOL_SESSION_ID, TOOL_SESSION_SOURCE_SLOT);
+          if (!file) return;
+          await loadSelectedFile(file, { restored: true });
+          const editedFile = await window.toolSession.getImage(TOOL_SESSION_ID, TOOL_SESSION_RESULT_SLOT);
+          if (!editedFile) return;
+
+          const { img } = await loadImage(editedFile);
+          const restoredCanvas = document.createElement("canvas");
+          restoredCanvas.width = img.naturalWidth || img.width || 1;
+          restoredCanvas.height = img.naturalHeight || img.height || 1;
+          restoredCanvas.getContext("2d").drawImage(img, 0, 0);
+          drawCanvasToOutput(restoredCanvas);
+          setStatus("Previous edited image restored.", "ok");
+        } catch (error) {
+          console.warn("Could not restore the background remover image session.", error);
+        }
+      }
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        loadSelectedFile(file);
+      });
+
+      processBtn.addEventListener("click", async () => {
+        if (!sourceImage) {
+          setStatus("Upload an image first.", "error");
+          return;
+        }
+
+        processBtn.disabled = true;
+        chooseBtn.classList.add("is-disabled");
+        chooseBtn.setAttribute("aria-disabled", "true");
+        resetOutput();
+
+        try {
+          if (engineSelect.value === "ai") {
+            if (!sourceFile) {
+              setStatus("Upload an image first.", "error");
+              return;
+            }
+
+            setProgress(6, "Preparing AI processing...");
+            const ok = await ensureAiLoaded();
+            if (!ok) {
+              setStatus("AI mode is unavailable in this environment. Switch to Color Targeting Removal or host this on a platform that allows the AI module.", "warn");
+              return;
+            }
+
+            setStatus("Removing background with AI...", "warn");
+            setProgress(28, "Removing background with AI...");
+            const progressSteps = { fetch: 35, decode: 45, preprocess: 55, inference: 72, postprocess: 88, encode: 96 };
+
+            const aiInputFile = await buildAiInputFile(sourceFile, sourceImage);
+            if (aiInputFile !== sourceFile) {
+              setProgress(18, "Optimizing image for mobile AI...");
+              setStatus("Optimizing image for faster mobile AI removal...", "warn");
+            }
+
+            const blob = await aiRemoveBackground(aiInputFile, {
+              progress: (key, current, total) => {
+                if (total) {
+                  const ratio = total > 0 ? current / total : 0;
+                  const base = progressSteps[key] || 60;
+                  const next = Math.min(98, Math.round(base + ratio * 8));
+                  setProgress(next, `AI processing: ${key}`);
+                  setStatus(`AI processing: ${key} (${current}/${total})`, "warn");
+                } else {
+                  const next = progressSteps[key] || 60;
+                  setProgress(next, `AI processing: ${key}`);
+                  setStatus(`AI processing: ${key}`, "warn");
+                }
+              }
+            });
+
+            const aiImg = await blobToImage(blob);
+            const canvas = document.createElement("canvas");
+            canvas.width = aiImg.width;
+            canvas.height = aiImg.height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(aiImg, 0, 0);
+
+            baseAiCanvas = cloneCanvas(canvas);
+            const refined = refineEdges(cloneCanvas(baseAiCanvas), Number(edgeRefineRange.value));
+            drawCanvasToOutput(refined);
+            setProgress(100, "AI background removed");
+            setStatus("AI background removed.", "ok");
+            setTimeout(() => hideProgress(), 800);
+          } else {
+            setProgress(35, "Applying color targeting removal...");
+            setStatus("Applying color targeting removal...", "warn");
+            const result = processWhiteout(sourceImage, {
+              threshold: Number(thresholdRange.value),
+              darkness: Number(darknessRange.value),
+              softness: Number(softnessRange.value),
+              removeColor: removeColorPicker.value
+            });
+            basePrecisionCanvas = cloneCanvas(result);
+            drawCanvasToOutput(result);
+            setProgress(100, "Color targeting background removed");
+            setStatus("Color targeting background removed.", "ok");
+            setTimeout(() => hideProgress(), 500);
+          }
+        } catch (err) {
+          console.error(err);
+          hideProgress();
+          setStatus(err?.message ? `Background removal failed: ${err.message}` : "Background removal failed in this environment.", "error");
+        } finally {
+          processBtn.disabled = false;
+          chooseBtn.classList.remove("is-disabled");
+          chooseBtn.removeAttribute("aria-disabled");
+        }
+      });
+
+      exportOriginalPngBtn.addEventListener("click", () => {
+        const canvas = getOriginalExportCanvas();
+        if (!canvas) {
+          setStatus("Upload an image first.", "error");
+          return;
+        }
+        const ok = downloadCanvasAs(canvas, "original", "image/png");
+        if (ok) setStatus("Original PNG downloaded.", "ok");
+      });
+
+      exportOriginalJpegBtn.addEventListener("click", () => {
+        const canvas = getOriginalExportCanvas();
+        if (!canvas) {
+          setStatus("Upload an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const ok = downloadCanvasAs(canvas, "original", "image/jpeg", settings.jpegQuality);
+        if (ok) setStatus(`Original JPEG downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      exportOriginalWebpBtn.addEventListener("click", () => {
+        const canvas = getOriginalExportCanvas();
+        if (!canvas) {
+          setStatus("Upload an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const ok = downloadCanvasAs(canvas, "original", "image/webp", settings.webpQuality);
+        if (ok) setStatus(`Original WEBP downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadBtn.addEventListener("click", () => {
+        const exportCanvas = getFullResolutionResultCanvas();
+        if (!exportCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const ok = downloadCanvas(exportCanvas, "transparent");
+        if (ok) setStatus(`Transparent PNG downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadWebpBtn.addEventListener("click", () => {
+        const exportCanvas = getFullResolutionResultCanvas();
+        if (!exportCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const ok = downloadCanvasAs(exportCanvas, "transparent", "image/webp", settings.webpQuality);
+        if (ok) setStatus(`Transparent WEBP downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      if (saveToMyImagesBtn) {
+        saveToMyImagesBtn.addEventListener("click", async () => {
+          const exportCanvas = getTransparentExportCanvas();
+          if (!exportCanvas || !window.myImagesBucket) {
+            setStatus("Process an image first.", "error");
+            return;
+          }
+          try {
+            const blob = await canvasToBlob(exportCanvas, "image/png");
+            await window.myImagesBucket.addImage({
+              blob,
+              name: `${fileName || "background-removed"}-transparent.png`,
+              type: "image/png"
+            });
+            setStatus("Transparent PNG added to My Images.", "ok");
+          } catch (error) {
+            console.error(error);
+            setStatus("Could not add the transparent PNG to My Images.", "error");
+          }
+        });
+      }
+
+      downloadFlatBtn.addEventListener("click", () => {
+        const exportCanvas = getFullResolutionResultCanvas();
+        if (!exportCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const finalCanvas = drawWithBackground(resizeCanvasToFit(exportCanvas, settings.flatMaxDimension, false));
+        const ok = downloadCanvas(finalCanvas, "with-background");
+        if (ok) setStatus(`PNG with background downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadFlatJpegBtn.addEventListener("click", () => {
+        const exportCanvas = getFullResolutionResultCanvas();
+        if (!exportCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const finalCanvas = drawWithBackground(resizeCanvasToFit(exportCanvas, settings.flatMaxDimension, false));
+        const ok = downloadCanvasAs(finalCanvas, "with-background", "image/jpeg", settings.jpegQuality, true);
+        if (ok) setStatus(`JPEG with background downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadFlatWebpBtn.addEventListener("click", () => {
+        const exportCanvas = getFullResolutionResultCanvas();
+        if (!exportCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const settings = getMainExportSettings();
+        const finalCanvas = drawWithBackground(resizeCanvasToFit(exportCanvas, settings.flatMaxDimension, false));
+        const ok = downloadCanvasAs(finalCanvas, "with-background", "image/webp", settings.webpQuality, true);
+        if (ok) setStatus(`WEBP with background downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      if (saveFlatToMyImagesBtn) {
+        saveFlatToMyImagesBtn.addEventListener("click", async () => {
+          const exportCanvas = getFullResolutionResultCanvas();
+          if (!exportCanvas || !window.myImagesBucket) {
+            setStatus("Process an image first.", "error");
+            return;
+          }
+          try {
+            const settings = getMainExportSettings();
+            const finalCanvas = drawWithBackground(resizeCanvasToFit(exportCanvas, settings.flatMaxDimension, false));
+            const blob = await canvasToBlob(finalCanvas, "image/png");
+            await window.myImagesBucket.addImage({
+              blob,
+              name: `${fileName || "background-removed"}-with-background.png`,
+              type: "image/png"
+            });
+            setStatus("PNG with background added to My Images.", "ok");
+          } catch (error) {
+            console.error(error);
+            setStatus("Could not add the PNG with background to My Images.", "error");
+          }
+        });
+      }
+
+      downloadSceneBtn.addEventListener("click", async () => {
+        if (!sceneSourceCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const exportSourceCanvas = getSceneExportSourceCanvas();
+        if (!exportSourceCanvas) {
+          setStatus("Could not build the full-size export image.", "error");
+          return;
+        }
+        const settings = getSceneExportSettings();
+        const exportCanvas = await composeSceneCanvas(null, {
+          backgroundSize: "large",
+          sourceCanvas: exportSourceCanvas,
+          maxDimension: settings.sceneMaxDimension,
+          shadowBlurMultiplier: settings.shadowBlurMultiplier,
+          shadowAlphaMultiplier: settings.shadowAlphaMultiplier
+        });
+        const ok = downloadCanvas(exportCanvas, "scene-mockup");
+        toggleSceneDownloadMenu(false);
+        if (ok) setStatus(`Scene PNG downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadSceneJpegBtn.addEventListener("click", async () => {
+        if (!sceneSourceCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const exportSourceCanvas = getSceneExportSourceCanvas();
+        if (!exportSourceCanvas) {
+          setStatus("Could not build the full-size export image.", "error");
+          return;
+        }
+        const settings = getSceneExportSettings();
+        const exportCanvas = await composeSceneCanvas(null, {
+          backgroundSize: "large",
+          sourceCanvas: exportSourceCanvas,
+          maxDimension: settings.sceneMaxDimension,
+          shadowBlurMultiplier: settings.shadowBlurMultiplier,
+          shadowAlphaMultiplier: settings.shadowAlphaMultiplier
+        });
+        const ok = downloadCanvasAs(exportCanvas, "scene-mockup", "image/jpeg", settings.jpegQuality, true);
+        toggleSceneDownloadMenu(false);
+        if (ok) setStatus(`Scene JPEG downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      downloadSceneWebpBtn.addEventListener("click", async () => {
+        if (!sceneSourceCanvas) {
+          setStatus("Process an image first.", "error");
+          return;
+        }
+        const exportSourceCanvas = getSceneExportSourceCanvas();
+        if (!exportSourceCanvas) {
+          setStatus("Could not build the full-size export image.", "error");
+          return;
+        }
+        const settings = getSceneExportSettings();
+        const exportCanvas = await composeSceneCanvas(null, {
+          backgroundSize: "large",
+          sourceCanvas: exportSourceCanvas,
+          maxDimension: settings.sceneMaxDimension,
+          shadowBlurMultiplier: settings.shadowBlurMultiplier,
+          shadowAlphaMultiplier: settings.shadowAlphaMultiplier
+        });
+        const ok = downloadCanvasAs(exportCanvas, "scene-mockup", "image/webp", settings.webpQuality, true);
+        toggleSceneDownloadMenu(false);
+        if (ok) setStatus(`Scene WEBP downloaded (${settings.modeLabel} export).`, "ok");
+      });
+
+      if (engineSelect.value === "ai") {
+        precisionControls.style.display = "none";
+        aiControls.style.display = "grid";
+      } else {
+        precisionControls.style.display = "grid";
+        aiControls.style.display = "none";
+      }
+
+      updateSliderLabels();
+      syncBackgroundUi();
+      syncSceneUi();
+      updateSceneButtons();
+      setupDrag();
+      syncAccordionForViewport();
+      hideResultPreview();
+      syncEraserUi();
+      resetResultZoom();
+      restoreToolImage();
+    })();
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

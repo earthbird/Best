@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Watermark Tool | Add Watermarks Online</title>
+  <meta name="description" content="Add watermarks with The Best Image Editor. Protect, label, or prepare images for sharing across websites, previews, and client galleries." />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/image-water-mark.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Cropper | Crop Images Online" />
+  <meta name="twitter:description" content="Crop images with rectangle or circle crop tools, preview the output, and download the final image." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Watermark Tool | Add Watermarks Online" />
+  <meta property="og:description" content="Add branded watermarks to protect, label, or prepare images for sharing across websites, previews, and client galleries." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/image-water-mark.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+      --sticky-preview-top:84px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+    .siteNav.is-open .siteNav__toggleBars::before{ top:5px; transform:rotate(45deg); }
+    .siteNav.is-open .siteNav__toggleBars span{ opacity:0; }
+    .siteNav.is-open .siteNav__toggleBars::after{ top:5px; transform:rotate(-45deg); }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{ display:flex; }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 761px){
+      .siteNav__inner{
+        padding:12px 22px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+      }
+
+      .siteNav__toggle{ display:none; }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel--stickyPreview{
+      overflow:visible;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:24px;
+      background:#fff;
+    }
+
+    .heroTitle{ text-align:left; }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{ min-width:0; }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p,
+    .toolIntro{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .btn{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font:inherit;
+      font-weight:800;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, transform .15s ease, opacity .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    input[type="file"]{
+      position:absolute;
+      inline-size:1px;
+      block-size:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .nativeFileButton{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .nativeFileButton input[type="file"]{
+      position:absolute;
+      inset:0;
+      inline-size:100%;
+      block-size:100%;
+      opacity:0;
+      pointer-events:auto;
+      cursor:pointer;
+      z-index:2;
+      font-size:100px;
+    }
+
+    .watermarkTool{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius);
+      background:var(--soft-2);
+      padding:18px;
+      overflow:visible;
+    }
+
+    .watermarkWorkspace{
+      display:grid;
+      grid-template-columns:minmax(0, 1.1fr) minmax(280px, .9fr);
+      grid-template-areas:
+        "previewImage controls"
+        "previewImage settings";
+      gap:16px;
+      align-items:start;
+    }
+
+    .previewImageWrap{ grid-area:previewImage; }
+    .watermarkControlsCard{ grid-area:controls; }
+    .watermarkSettingsCard{ grid-area:settings; }
+
+    .workspaceCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+      display:grid;
+      gap:14px;
+    }
+
+    .workspaceCard h2{
+      margin:0 0 8px;
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .workspaceCard p,
+    .miniNote,
+    .fileMeta,
+    .previewMeta{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.9rem;
+    }
+
+    .previewImageWrap{
+      min-height:520px;
+      padding:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      align-self:start;
+      position:sticky;
+      top:calc(var(--sticky-preview-top) + 12px);
+      z-index:140;
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:
+        linear-gradient(45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(-45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(-45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(#e6e6e6, #e6e6e6);
+    }
+
+    .previewImageWrap:not(.is-empty){
+      min-height:0;
+      align-items:flex-start;
+    }
+
+    .previewImageWrap.is-empty{
+      align-items:center;
+      justify-content:center;
+    }
+
+    .previewImageWrap canvas{
+      max-width:100%;
+      max-height:min(64vh, calc(100vh - var(--sticky-preview-top) - 32px));
+      display:block;
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .previewImageWrap canvas[hidden]{
+      display:none;
+    }
+
+    .previewPlaceholder{
+      color:var(--muted);
+      font-size:1rem;
+      font-weight:800;
+      text-align:center;
+      line-height:1.45;
+      width:min(100%, 680px);
+      min-height:360px;
+      padding:22px;
+      border-radius:12px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(15, 15, 15, .08);
+    }
+
+    .previewPlaceholder[hidden]{
+      display:none;
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+
+    .controlsGrid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .controlsGrid .field--wide{
+      grid-column:1 / -1;
+    }
+
+    .field{
+      display:grid;
+      gap:7px;
+    }
+
+    .field label{
+      font-size:.92rem;
+      font-weight:900;
+    }
+
+    .field input:not([type="range"]):not([type="checkbox"]),
+    .field select,
+    .field textarea{
+      width:100%;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      color:var(--text);
+      font:inherit;
+      font-weight:650;
+      padding:11px 12px;
+      min-height:46px;
+    }
+
+    .field textarea{
+      resize:vertical;
+      min-height:46px;
+    }
+
+    .field input[type="range"]{
+      width:100%;
+      accent-color:var(--brand);
+    }
+
+    .field input[type="color"]{
+      padding:4px;
+      cursor:pointer;
+    }
+
+    .valueLine{
+      color:var(--muted);
+      font-size:.84rem;
+      font-weight:700;
+    }
+
+    .inlineToggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-height:46px;
+      padding:10px 12px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft);
+      font-weight:900;
+      line-height:1.25;
+      cursor:pointer;
+    }
+
+    .inlineToggle input{
+      width:18px;
+      height:18px;
+      accent-color:var(--brand);
+    }
+
+    .watermarkModePanel{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      padding:14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .watermarkModePanel__title{
+      margin:0;
+      font-size:.98rem;
+      font-weight:950;
+      line-height:1.25;
+    }
+
+    .status{
+      min-height:1.4em;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.45;
+    }
+
+    .status--success{ color:#1f7a39; }
+    .status--error{ color:#a12626; }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+    }
+
+    .infoCard h3{
+      margin:0 0 8px;
+      font-size:1rem;
+      font-weight:900;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:.94rem;
+    }
+
+    @media (max-width: 760px){
+      .app{ padding:14px; }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{ width:60px; }
+      .heroBrand__placeholder{ font-size:.76rem; }
+
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p,
+      .toolIntro{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .watermarkWorkspace{
+        grid-template-columns:1fr;
+        grid-template-areas:
+          "previewImage"
+          "controls"
+          "settings";
+      }
+
+      .helperGrid{
+        grid-template-columns:1fr;
+      }
+
+      .controlsGrid{
+        grid-template-columns:1fr;
+      }
+
+      .previewImageWrap{
+        min-height:320px;
+        top:calc(var(--sticky-preview-top) + 10px);
+        z-index:220;
+      }
+
+      .previewImageWrap:not(.is-empty){
+        min-height:0;
+      }
+
+      .previewPlaceholder{
+        min-height:220px;
+      }
+    }
+
+    @media (hover:none), (pointer:coarse){
+      .nativeFileButton{
+        inline-size:100%;
+        max-inline-size:260px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Image Watermark",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Add text watermarks or uploaded logo watermarks to images, then adjust placement, size, opacity, padding, rotation, and tiling.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Text watermarking",
+      "Uploaded logo watermarking",
+      "Position and size controls",
+      "Opacity, padding, rotation, and tiling",
+      "Download or save to My Images"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Image Watermark",
+        "url": "https://www.thebestimageeditor.com/image-water-mark.html",
+        "description": "Add text or logo watermarks to images with browser-based controls for position, size, opacity, rotation, padding, and tiling.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/image-water-mark.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/image-water-mark.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Watermark",
+            "item": "https://www.thebestimageeditor.com/image-water-mark.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does The BEST Image Watermark tool do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The BEST Image Watermark tool lets you add a text watermark or upload your own logo or shape watermark, then adjust the position, size, opacity, padding, rotation, and tiling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the watermark tool for client proofs or previews?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can add a visible text label, brand name, website, or copyright notice before sharing drafts, proofs, or preview images."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save a watermarked image to My Images?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can download the watermarked image or add it to My Images so it can be used in another tool."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html" class="is-active">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Watermark</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>Add branded watermarks to protect, label, or prepare images for sharing across websites, previews, and client galleries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stickyPreview">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2 style="margin:0 0 8px;">Add a Watermark</h2>
+          <p class="toolIntro">Upload an image, add watermark text or your own logo, preview it live, then download it or save it to My Images. Add your edited image to My Images to keep editing with another tool.</p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="[for='imageInput']"></div>
+      </div>
+
+      <div class="panel__body">
+          <div class="watermarkTool">
+            <div class="watermarkWorkspace">
+            <div class="previewImageWrap is-empty" id="previewImageWrap">
+              <div id="previewPlaceholder" class="previewPlaceholder">Upload an image to begin.</div>
+              <canvas id="watermarkCanvas" hidden></canvas>
+            </div>
+
+            <div id="watermarkMeta" class="previewMeta" hidden aria-hidden="true">No image loaded yet.</div>
+
+            <div class="workspaceCard watermarkControlsCard">
+              <div>
+                <h2>Watermark Controls</h2>
+                <p>Select an image, then add text, a logo, or a shape as your watermark.</p>
+              </div>
+
+              <div class="btnRow">
+                <label id="chooseImageBtn" for="imageInput" class="btn nativeFileButton">
+                  <span>Upload Image</span>
+                  <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" />
+                </label>
+                <button id="resetBtn" class="btn btn--light" type="button" disabled>Reset Settings</button>
+                <button id="clearImageBtn" class="btn btn--light" type="button" disabled>Clear Image</button>
+              </div>
+
+              <p class="miniNote">This creates a new watermarked copy. Your original upload is not changed.</p>
+              <div id="fileMeta" class="fileMeta">No image loaded yet.</div>
+              <div id="status" class="status" aria-live="polite"></div>
+
+              <div class="watermarkModePanel">
+                <p class="watermarkModePanel__title">Watermark Type</p>
+                <label class="inlineToggle">
+                  <input id="useImageWatermarkToggle" type="checkbox" />
+                  Use uploaded logo or shape
+                </label>
+                <label for="watermarkImageInput" class="btn btn--light">Upload Logo or Shape</label>
+                <input id="watermarkImageInput" type="file" accept="image/*" />
+                <div id="watermarkImageMeta" class="fileMeta">No logo or shape uploaded yet.</div>
+              </div>
+
+              <div class="btnRow">
+                <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add to My Images</button>
+                <button id="downloadBtn" class="btn" type="button" disabled>Download Image</button>
+              </div>
+            </div>
+
+            <div class="workspaceCard watermarkSettingsCard">
+              <div>
+                <h2>Text Watermark Settings</h2>
+                <p>Adjust the text watermark while keeping the preview and main upload controls balanced above.</p>
+              </div>
+
+              <div class="controlsGrid" aria-label="Watermark settings">
+                <div class="field">
+                  <label for="watermarkText">Watermark Text</label>
+                  <textarea id="watermarkText" placeholder="The Best Image Editor">The Best Image Editor</textarea>
+                </div>
+
+                <div class="field">
+                  <label for="tileToggle">Repeat</label>
+                  <label class="inlineToggle">
+                    <input id="tileToggle" type="checkbox" />
+                    Tile across image
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label for="positionSelect">Position</label>
+                  <select id="positionSelect">
+                    <option value="bottom-right" selected>Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-left">Top Left</option>
+                    <option value="center">Center</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="colorInput">Text Color</label>
+                  <input id="colorInput" type="color" value="#ffffff" />
+                </div>
+
+                <div class="field">
+                  <label for="sizeRange">Size</label>
+                  <input id="sizeRange" type="range" min="2" max="240" value="50" />
+                  <div class="valueLine"><span id="sizeValue">50</span> px</div>
+                </div>
+
+                <div class="field">
+                  <label for="opacityRange">Opacity</label>
+                  <input id="opacityRange" type="range" min="5" max="100" value="72" />
+                  <div class="valueLine"><span id="opacityValue">72</span>%</div>
+                </div>
+
+                <div class="field">
+                  <label for="paddingRange">Padding</label>
+                  <input id="paddingRange" type="range" min="10" max="200" value="48" />
+                  <div class="valueLine"><span id="paddingValue">48</span> px</div>
+                </div>
+
+                <div class="field">
+                  <label for="rotationRange">Rotation</label>
+                  <input id="rotationRange" type="range" min="-45" max="45" value="0" />
+                  <div class="valueLine"><span id="rotationValue">0</span>°</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Why Use The BEST Image Watermark?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Protect Previews</h3>
+            <p>Add a visible label before sharing drafts, proofs, product images, or client preview files.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Brand Your Images</h3>
+            <p>Place your website, shop name, signature, or copyright notice directly onto an image.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Keep Working</h3>
+            <p>Download the watermarked image or save it to My Images so it can move into another editor tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="image-watermark-faq-title">
+      <div class="panel__head">
+        <h2 id="image-watermark-faq-title" style="margin:0 0 8px;">The BEST Image Watermark FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>What does The BEST Image Watermark tool do?</h3>
+            <p>The BEST Image Watermark tool lets you add a text watermark or upload your own logo or shape watermark, then adjust the position, size, opacity, padding, rotation, and tiling.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I use the watermark tool for client proofs or previews?</h3>
+            <p>Yes. You can add a visible text label, brand name, website, or copyright notice before sharing drafts, proofs, or preview images.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I save a watermarked image to My Images?</h3>
+            <p>Yes. You can download the watermarked image or add it to My Images so it can be used in another tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      if (!nav || !toggle || !menu) return;
+
+      const syncStickyOffset = () => {
+        document.documentElement.style.setProperty("--sticky-preview-top", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+      };
+
+      const syncNav = (open) => {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        window.requestAnimationFrame(syncStickyOffset);
+      };
+
+      toggle.addEventListener("click", () => {
+        syncNav(!nav.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 761) syncNav(false);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 761) syncNav(false);
+        syncStickyOffset();
+      });
+
+      window.addEventListener("load", syncStickyOffset);
+      syncStickyOffset();
+    })();
+  </script>
+  <script src="tool-session.js"></script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const clearImageBtn = document.getElementById("clearImageBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+    const fileMeta = document.getElementById("fileMeta");
+    const statusEl = document.getElementById("status");
+    const previewImageWrap = document.getElementById("previewImageWrap");
+    const previewPlaceholder = document.getElementById("previewPlaceholder");
+    const watermarkCanvas = document.getElementById("watermarkCanvas");
+    const watermarkCtx = watermarkCanvas.getContext("2d");
+    const watermarkMeta = document.getElementById("watermarkMeta");
+    const watermarkImageInput = document.getElementById("watermarkImageInput");
+    const watermarkImageMeta = document.getElementById("watermarkImageMeta");
+
+    const controls = {
+      useImageWatermark: document.getElementById("useImageWatermarkToggle"),
+      text: document.getElementById("watermarkText"),
+      position: document.getElementById("positionSelect"),
+      color: document.getElementById("colorInput"),
+      size: document.getElementById("sizeRange"),
+      opacity: document.getElementById("opacityRange"),
+      padding: document.getElementById("paddingRange"),
+      rotation: document.getElementById("rotationRange"),
+      tile: document.getElementById("tileToggle")
+    };
+
+    const valueEls = {
+      size: document.getElementById("sizeValue"),
+      opacity: document.getElementById("opacityValue"),
+      padding: document.getElementById("paddingValue"),
+      rotation: document.getElementById("rotationValue")
+    };
+
+    let selectedFile = null;
+    let sourceImage = null;
+    let sourceObjectUrl = "";
+    let watermarkImage = null;
+    let watermarkImageObjectUrl = "";
+    let watermarkImageFileName = "";
+    let watermarkedResult = null;
+    let renderQueued = false;
+    const TOOL_SESSION_ID = "image-watermark";
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getBaseName(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+    }
+
+    function setStatus(message = "", type = "") {
+      statusEl.textContent = message;
+      statusEl.className = "status";
+      if (type === "success") statusEl.classList.add("status--success");
+      if (type === "error") statusEl.classList.add("status--error");
+    }
+
+    function getOutputMimeType(file) {
+      if (file.type === "image/jpeg") return "image/jpeg";
+      if (file.type === "image/webp") return "image/webp";
+      return "image/png";
+    }
+
+    function getSettings() {
+      return {
+        useImageWatermark: controls.useImageWatermark.checked,
+        text: controls.text.value.trim(),
+        position: controls.position.value,
+        color: controls.color.value,
+        size: Number(controls.size.value),
+        opacity: Number(controls.opacity.value) / 100,
+        padding: Number(controls.padding.value),
+        rotation: Number(controls.rotation.value),
+        tile: controls.tile.checked
+      };
+    }
+
+    function syncControlLabels() {
+      valueEls.size.textContent = controls.size.value;
+      valueEls.opacity.textContent = controls.opacity.value;
+      valueEls.padding.textContent = controls.padding.value;
+      valueEls.rotation.textContent = controls.rotation.value;
+    }
+
+    function resetSettings() {
+      controls.text.value = "The Best Image Editor";
+      controls.position.value = "bottom-right";
+      controls.color.value = "#ffffff";
+      controls.size.value = "50";
+      controls.opacity.value = "72";
+      controls.padding.value = "48";
+      controls.rotation.value = "0";
+      controls.tile.checked = false;
+      controls.useImageWatermark.checked = false;
+      syncControlLabels();
+      queueRender();
+    }
+
+    function updateButtons() {
+      const hasImage = Boolean(selectedFile && sourceImage);
+      resetBtn.disabled = !hasImage;
+      clearImageBtn.disabled = !hasImage;
+      downloadBtn.disabled = !watermarkedResult;
+      saveToMyImagesBtn.disabled = !watermarkedResult;
+    }
+
+    function clearResult() {
+      watermarkedResult = null;
+      watermarkCtx.clearRect(0, 0, watermarkCanvas.width, watermarkCanvas.height);
+      watermarkCanvas.hidden = true;
+      previewImageWrap.classList.add("is-empty");
+      previewPlaceholder.hidden = false;
+      watermarkMeta.textContent = "No image loaded yet.";
+      updateButtons();
+    }
+
+    async function clearCurrentImage() {
+      if (sourceObjectUrl && sourceObjectUrl.startsWith("blob:")) URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = "";
+      sourceImage = null;
+      selectedFile = null;
+      imageInput.value = "";
+      if (window.toolSession) await window.toolSession.clearImage(TOOL_SESSION_ID);
+      clearResult();
+      fileMeta.textContent = "No image loaded yet.";
+      setStatus("");
+      updateButtons();
+    }
+
+    function isImageFile(file) {
+      return Boolean(file && (
+        (file.type && file.type.startsWith("image/")) ||
+        /\.(avif|bmp|gif|heic|heif|jpe?g|png|webp)$/i.test(file.name || "")
+      ));
+    }
+
+    function isLikelyHeicFile(file) {
+      return Boolean(file && (
+        /image\/hei[cf]/i.test(file.type || "") ||
+        /\.(heic|heif)$/i.test(file.name || "")
+      ));
+    }
+
+    function isMobileLikeBrowser() {
+      return (
+        window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+      ) || /Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent || "");
+    }
+
+    function loadImageFromDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => resolve({ img: fallbackImg, url: reader.result });
+          fallbackImg.onerror = () => reject(new Error(`Could not load ${file.name}`));
+          fallbackImg.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error(`Could not load ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(file, sourceUrl = "") {
+      return new Promise((resolve, reject) => {
+        if (sourceUrl) {
+          const directImg = new Image();
+          directImg.onload = () => resolve({ img: directImg, url: sourceUrl });
+          directImg.onerror = () => reject(new Error(`Could not load ${file.name}`));
+          directImg.src = sourceUrl;
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          loadImageFromDataUrl(file).then(resolve).catch(reject);
+        };
+        img.src = url;
+      });
+    }
+
+    function getWorkingCanvasSize(img) {
+      const width = img.naturalWidth || img.width || 1;
+      const height = img.naturalHeight || img.height || 1;
+      if (!isMobileLikeBrowser()) return { width, height };
+
+      const maxSide = 1400;
+      const maxPixels = 1600000;
+      const scale = Math.min(1, maxSide / width, maxSide / height, Math.sqrt(maxPixels / (width * height)));
+      return {
+        width: Math.max(1, Math.round(width * scale)),
+        height: Math.max(1, Math.round(height * scale))
+      };
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Watermark export failed."));
+        }, mimeType, quality);
+      });
+    }
+
+    function getAnchorPoint(settings, itemWidth, itemHeight) {
+      const width = watermarkCanvas.width;
+      const height = watermarkCanvas.height;
+      const pad = settings.padding;
+
+      const positions = {
+        "top-left": { x: pad, y: pad, align: "left", textY: pad + itemHeight },
+        "top-right": { x: width - pad, y: pad, align: "right", textY: pad + itemHeight },
+        "bottom-left": { x: pad, y: height - pad - itemHeight, align: "left", textY: height - pad },
+        "bottom-right": { x: width - pad, y: height - pad - itemHeight, align: "right", textY: height - pad },
+        "center": { x: width / 2, y: (height - itemHeight) / 2, align: "center", textY: height / 2 + itemHeight / 2 }
+      };
+
+      return positions[settings.position] || positions["bottom-right"];
+    }
+
+    function drawWatermarkImage(settings) {
+      if (!watermarkImage) {
+        drawWatermarkText({ ...settings, text: settings.text || "Watermark" });
+        return;
+      }
+
+      const baseSize = Math.max(2, settings.size);
+      const scale = (baseSize / 100) * Math.max(watermarkCanvas.width, watermarkCanvas.height) / Math.max(watermarkImage.naturalWidth || watermarkImage.width, watermarkImage.naturalHeight || watermarkImage.height);
+      const drawWidth = Math.max(12, Math.round((watermarkImage.naturalWidth || watermarkImage.width) * scale));
+      const drawHeight = Math.max(12, Math.round((watermarkImage.naturalHeight || watermarkImage.height) * scale));
+
+      watermarkCtx.save();
+      watermarkCtx.globalAlpha = settings.opacity;
+
+      if (settings.tile) {
+        const stepX = Math.max(drawWidth * 1.8, drawWidth + settings.padding * 2);
+        const stepY = Math.max(drawHeight * 1.8, drawHeight + settings.padding * 2);
+        for (let y = -stepY; y < watermarkCanvas.height + stepY; y += stepY) {
+          for (let x = -stepX; x < watermarkCanvas.width + stepX; x += stepX) {
+            watermarkCtx.save();
+            watermarkCtx.translate(x + stepX / 2, y + stepY / 2);
+            watermarkCtx.rotate((settings.rotation || -24) * Math.PI / 180);
+            watermarkCtx.drawImage(watermarkImage, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+            watermarkCtx.restore();
+          }
+        }
+        watermarkCtx.restore();
+        return;
+      }
+
+      const anchor = getAnchorPoint(settings, drawWidth, drawHeight);
+      const x = anchor.align === "right" ? anchor.x - drawWidth : anchor.align === "center" ? anchor.x - drawWidth / 2 : anchor.x;
+      watermarkCtx.translate(x + drawWidth / 2, anchor.y + drawHeight / 2);
+      watermarkCtx.rotate(settings.rotation * Math.PI / 180);
+      watermarkCtx.drawImage(watermarkImage, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+      watermarkCtx.restore();
+    }
+
+    function drawWatermarkText(settings) {
+      const text = settings.text || "Watermark";
+      const fontSize = Math.max(2, settings.size);
+      const lineHeight = fontSize * 1.18;
+      watermarkCtx.save();
+      watermarkCtx.globalAlpha = settings.opacity;
+      watermarkCtx.fillStyle = settings.color;
+      watermarkCtx.strokeStyle = "rgba(0,0,0,.38)";
+      watermarkCtx.lineWidth = Math.max(1, fontSize * 0.08);
+      watermarkCtx.lineJoin = "round";
+      watermarkCtx.font = `900 ${fontSize}px "Roboto Flex", Arial, Helvetica, sans-serif`;
+      watermarkCtx.textBaseline = "alphabetic";
+
+      if (settings.tile) {
+        watermarkCtx.textAlign = "center";
+        const stepX = Math.max(fontSize * 7, watermarkCtx.measureText(text).width + fontSize * 3);
+        const stepY = Math.max(fontSize * 4, lineHeight * 3.2);
+        for (let y = -stepY; y < watermarkCanvas.height + stepY; y += stepY) {
+          for (let x = -stepX; x < watermarkCanvas.width + stepX; x += stepX) {
+            watermarkCtx.save();
+            watermarkCtx.translate(x + stepX / 2, y + stepY / 2);
+            watermarkCtx.rotate((settings.rotation || -24) * Math.PI / 180);
+            watermarkCtx.strokeText(text, 0, 0);
+            watermarkCtx.fillText(text, 0, 0);
+            watermarkCtx.restore();
+          }
+        }
+        watermarkCtx.restore();
+        return;
+      }
+
+      const metrics = watermarkCtx.measureText(text);
+      const anchor = getAnchorPoint(settings, metrics.width, lineHeight);
+      watermarkCtx.textAlign = anchor.align;
+      watermarkCtx.translate(anchor.x, anchor.textY);
+      watermarkCtx.rotate(settings.rotation * Math.PI / 180);
+      watermarkCtx.strokeText(text, 0, 0);
+      watermarkCtx.fillText(text, 0, 0);
+      watermarkCtx.restore();
+    }
+
+    async function renderWatermark({ silent = false } = {}) {
+      if (!selectedFile || !sourceImage) {
+        setStatus("Please upload an image first.", "error");
+        return;
+      }
+
+      const settings = getSettings();
+      const workingSize = getWorkingCanvasSize(sourceImage);
+      watermarkCanvas.width = workingSize.width;
+      watermarkCanvas.height = workingSize.height;
+      watermarkCtx.clearRect(0, 0, watermarkCanvas.width, watermarkCanvas.height);
+      watermarkCtx.drawImage(sourceImage, 0, 0, workingSize.width, workingSize.height);
+      if (settings.useImageWatermark && watermarkImage) {
+        drawWatermarkImage(settings);
+      } else {
+        drawWatermarkText(settings);
+      }
+
+      const mimeType = getOutputMimeType(selectedFile);
+      const blob = await canvasToBlob(watermarkCanvas, mimeType, mimeType === "image/png" ? undefined : 0.92);
+      const extension = mimeType === "image/jpeg" ? "jpg" : mimeType.split("/")[1] || "png";
+
+      watermarkedResult = {
+        blob,
+        outputName: `${getBaseName(selectedFile.name)}-watermarked.${extension}`,
+        dimensions: `${watermarkCanvas.width} × ${watermarkCanvas.height}`
+      };
+
+      watermarkCanvas.hidden = false;
+      previewImageWrap.classList.remove("is-empty");
+      previewPlaceholder.hidden = true;
+      watermarkMeta.innerHTML = `${selectedFile.name} • Watermarked: ${formatBytes(blob.size)} • ${watermarkedResult.dimensions}`;
+      updateButtons();
+      if (!silent) setStatus("Watermark applied successfully.", "success");
+    }
+
+    function queueRender() {
+      syncControlLabels();
+      if (!sourceImage) return;
+      if (renderQueued) return;
+      renderQueued = true;
+      window.requestAnimationFrame(async () => {
+        renderQueued = false;
+        try {
+          await renderWatermark({ silent:true });
+        } catch (error) {
+          console.error(error);
+          setStatus("Something went wrong while previewing the watermark.", "error");
+        }
+      });
+    }
+
+    async function useSelectedFile(file, options = {}) {
+      const shouldSave = options.save !== false;
+      clearResult();
+
+      if (sourceObjectUrl && sourceObjectUrl.startsWith("blob:")) URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = "";
+      sourceImage = null;
+      selectedFile = null;
+
+      if (!isImageFile(file)) {
+        fileMeta.textContent = "No image loaded yet.";
+        setStatus("");
+        updateButtons();
+        return;
+      }
+
+      if (isLikelyHeicFile(file)) {
+        fileMeta.textContent = "No image loaded yet.";
+        setStatus("iPhone HEIC photos are not supported here yet. Please choose or export a JPG, PNG, or WEBP image.", "error");
+        updateButtons();
+        return;
+      }
+
+      try {
+        const { img, url } = await loadImage(file, options.sourceUrl || "");
+        selectedFile = file;
+        sourceImage = img;
+        sourceObjectUrl = url;
+        fileMeta.textContent = `${file.name} • ${formatBytes(file.size)} • ${img.naturalWidth} × ${img.naturalHeight}`;
+        if (shouldSave && window.toolSession) {
+          window.toolSession.saveImage(TOOL_SESSION_ID, file).catch((error) => {
+            console.warn("Could not save the current watermark image for return visits.", error);
+          });
+        }
+        setStatus("Image loaded. Adjust the watermark controls.", "success");
+        updateButtons();
+      } catch (error) {
+        console.error(error);
+        fileMeta.textContent = "No image loaded yet.";
+        clearResult();
+        setStatus("Could not load that image.", "error");
+        return;
+      }
+
+      try {
+        await renderWatermark({ silent:true });
+      } catch (error) {
+        console.error(error);
+        watermarkCanvas.hidden = true;
+        previewImageWrap.classList.add("is-empty");
+        previewPlaceholder.hidden = false;
+        updateButtons();
+        setStatus("The image loaded, but iPhone Safari could not process the preview. Try a smaller JPG or PNG image.", "error");
+      }
+    }
+
+    imageInput.addEventListener("change", async () => {
+      const file = imageInput.files && imageInput.files[0];
+      await useSelectedFile(file);
+    });
+
+    imageInput.addEventListener("myimages:files", async (event) => {
+      const file = event.detail && event.detail.file;
+      if (file) await useSelectedFile(file, { sourceUrl: event.detail && event.detail.dataUrl });
+    });
+
+    watermarkImageInput.addEventListener("change", async () => {
+      const file = watermarkImageInput.files && watermarkImageInput.files[0];
+      if (watermarkImageObjectUrl) URL.revokeObjectURL(watermarkImageObjectUrl);
+      watermarkImageObjectUrl = "";
+      watermarkImage = null;
+      watermarkImageFileName = "";
+
+      if (!file || !file.type.startsWith("image/")) {
+        controls.useImageWatermark.checked = false;
+        watermarkImageMeta.textContent = "No logo or shape uploaded yet.";
+        queueRender();
+        return;
+      }
+
+      try {
+        const { img, url } = await loadImage(file);
+        watermarkImage = img;
+        watermarkImageObjectUrl = url;
+        watermarkImageFileName = file.name;
+        controls.useImageWatermark.checked = true;
+        watermarkImageMeta.textContent = `${file.name} • ${formatBytes(file.size)} • ${img.naturalWidth} × ${img.naturalHeight}`;
+        setStatus("Logo or shape watermark loaded.", "success");
+        queueRender();
+      } catch (error) {
+        console.error(error);
+        controls.useImageWatermark.checked = false;
+        watermarkImageMeta.textContent = "Could not load that logo or shape.";
+        setStatus("Could not load that watermark image.", "error");
+        queueRender();
+      } finally {
+        watermarkImageInput.value = "";
+      }
+    });
+
+    async function restoreToolImage() {
+      if (!window.toolSession) return;
+
+      try {
+        const file = await window.toolSession.getImage(TOOL_SESSION_ID);
+        if (!file) return;
+        await useSelectedFile(file, { save:false });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    Object.values(controls).forEach((input) => {
+      input.addEventListener("input", queueRender);
+      input.addEventListener("change", queueRender);
+    });
+
+    resetBtn.addEventListener("click", resetSettings);
+    clearImageBtn.addEventListener("click", clearCurrentImage);
+
+    downloadBtn.addEventListener("click", () => {
+      if (!watermarkedResult) {
+        setStatus("Apply a watermark first.", "error");
+        return;
+      }
+
+      const url = URL.createObjectURL(watermarkedResult.blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = watermarkedResult.outputName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Your watermarked image download has started.", "success");
+    });
+
+    saveToMyImagesBtn.addEventListener("click", async () => {
+      if (!watermarkedResult || !window.myImagesBucket) {
+        setStatus("Apply a watermark first.", "error");
+        return;
+      }
+
+      try {
+        await window.myImagesBucket.addImage({
+          blob: watermarkedResult.blob,
+          name: watermarkedResult.outputName,
+          type: watermarkedResult.blob.type
+        });
+        window.myImagesBucket.refresh();
+        window.setTimeout(() => window.myImagesBucket.refresh(), 250);
+        setStatus("Added to My Images.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not add that image to My Images.", "error");
+      }
+    });
+
+    syncControlLabels();
+    updateButtons();
+    restoreToolImage();
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

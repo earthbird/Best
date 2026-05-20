@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Compressor | Compress Up to 10 Images at Once</title>
+  <meta
+    name="description"
+    content="Compress up to 10 images at once with The Best Image Compressor. Choose light, balanced, or strong compression and download everything in one zip."
+  />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/image-compressor.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Compressor | Compress Images Online" />
+  <meta property="og:description" content="Compress up to 10 images at once, preview the results, and download optimized files in one zip." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/image-compressor.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Compressor | Compress Images Online" />
+  <meta name="twitter:description" content="Choose light, balanced, or strong image compression and download optimized files in one zip." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+      --success:#1f7a39;
+      --danger:#a12626;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+
+    .siteNav.is-open .siteNav__toggleBars::before{
+      top:5px;
+      transform:rotate(45deg);
+    }
+
+    .siteNav.is-open .siteNav__toggleBars span{
+      opacity:0;
+    }
+
+    .siteNav.is-open .siteNav__toggleBars::after{
+      top:5px;
+      transform:rotate(-45deg);
+    }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{
+      display:flex;
+    }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 761px){
+      .siteNav__inner{
+        padding:12px 22px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+      }
+
+      .siteNav__toggle{
+        display:none;
+      }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:24px;
+      background:#fff;
+    }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle p{
+      margin-top:6px;
+    }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .toolIntro{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1rem;
+    }
+
+    .uploadBox{
+      border:1.5px dashed var(--line);
+      border-radius:20px;
+      background:#fcfcfa;
+      padding:26px 20px;
+      text-align:center;
+    }
+
+    .uploadBox h2{
+      margin:0 0 8px;
+      font-size:1.2rem;
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .uploadBox p{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.95rem;
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    input[type="file"]{
+      display:none;
+    }
+
+    .miniNote{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .status{
+      margin-top:14px;
+      min-height:24px;
+      font-size:.94rem;
+      font-weight:700;
+    }
+
+    .status--success{ color:var(--success); }
+    .status--error{ color:var(--danger); }
+
+    .fileList{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:12px;
+    }
+
+    .fileChip{
+      border:1.5px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-width:0;
+    }
+
+    .fileChip__name{
+      font-size:.92rem;
+      font-weight:700;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .fileChip__meta{
+      font-size:.78rem;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .compressionOptions{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .compressionCard{
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      background:#fff;
+      padding:16px;
+      text-align:left;
+      transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+    }
+
+    .compressionCard input{
+      display:none;
+    }
+
+    .compressionCard label{
+      display:block;
+      cursor:pointer;
+    }
+
+    .compressionCard:hover{
+      background:#e3ebff;
+    }
+
+    .compressionCard__title{
+      font-size:1rem;
+      font-weight:800;
+      margin:0 0 6px;
+    }
+
+    .compressionCard__desc{
+      margin:0;
+      color:var(--muted);
+      font-size:.9rem;
+      line-height:1.5;
+    }
+
+    .compressionCard.is-selected{
+      border-color:var(--line);
+      background:#e3ebff;
+      box-shadow:0 0 0 2px rgba(17,17,17,.08);
+      transform:translateY(-1px);
+    }
+
+    .resultsPanel{
+      display:none;
+    }
+
+    .resultsPanel.is-visible{
+      display:block;
+    }
+
+    .resultsTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .resultsTop h2{
+      margin:0;
+      font-size:1.2rem;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .panel__head h2{
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .resultsTop p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.5;
+    }
+
+    .previewGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .previewCard{
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .previewImageWrap{
+      aspect-ratio:4 / 3;
+      background:#f1f1ed;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .previewImageWrap img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .previewCard__body{
+      padding:14px;
+    }
+
+    .previewCard__title{
+      margin:0 0 6px;
+      font-size:.96rem;
+      font-weight:800;
+      word-break:break-word;
+    }
+
+    .previewCard__meta{
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.45;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      padding:20px;
+    }
+
+    .infoCard h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.92rem;
+    }
+
+    @media (max-width: 980px){
+      .previewGrid,
+      .helperGrid,
+      .compressionOptions{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .app{
+        padding:14px;
+      }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{
+        width:60px;
+      }
+
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p,
+      .toolIntro{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .btnRow{
+        flex-direction:column;
+      }
+
+      .btnRow .btn,
+      .btnRow label.btn{
+        width:100%;
+      }
+
+      .fileList,
+      .previewGrid,
+      .helperGrid,
+      .compressionOptions{
+        grid-template-columns:1fr;
+      }
+
+      .resultsTop{
+        align-items:flex-start;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Image Compressor",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Compress up to 10 images at once with light, balanced, or strong compression and download everything in one zip.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Batch image compression",
+      "Light, balanced, and strong compression modes",
+      "Preview compressed files",
+      "Zip download"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why did a compressed image stay the same size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the new file would be larger than the original, the compressor keeps the original instead of giving you a worse result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can PNG images be compressed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PNG images can sometimes be compressed, but savings are often smaller than JPEG or WEBP, especially when the PNG is already optimized."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which compression level should I choose?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use light for best quality, balanced for everyday web images, and strong when smaller file size matters more than perfect detail."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Image Compressor",
+        "url": "https://www.thebestimageeditor.com/image-compressor.html",
+        "description": "Compress up to 10 images at once with light, balanced, or strong compression and download everything in one zip.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/image-compressor.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/image-compressor.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Compressor",
+            "item": "https://www.thebestimageeditor.com/image-compressor.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <!-- Navigation updated 2026-04-11: includes Enhancer and Watermark -->
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html" class="is-active">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Compressor</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>
+              Compress up to 10 images at once with light, balanced, or strong compression.
+              Upload your images, choose your compression level, preview the results,
+              and download everything in one zip.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2 style="margin:0 0 8px;">Bulk Image Compression Made Simple</h2>
+          <p class="toolIntro">
+            Upload your images, choose a compression level, and reduce file size in just a few clicks. Add your edited images to My Images to keep editing with another tool.
+          </p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="[for='imageInput']"></div>
+      </div>
+
+      <div class="panel__body">
+        <div class="uploadBox">
+          <h2>Upload Up to 10 Images</h2>
+          <p>Select JPEG, PNG, WEBP, or other common image files from your device.</p>
+
+          <label for="imageInput" class="btn">Upload Images</label>
+          <input
+            id="imageInput"
+            type="file"
+            accept="image/*"
+            multiple
+          />
+
+          <div class="miniNote">
+            Maximum 10 images. JPEG and WEBP usually compress more than PNG files.
+          </div>
+
+          <div class="miniNote">
+            Best practice: use JPEG or WEBP for photos, and keep PNG for logos, graphics, or transparent images. If compression cannot make a file smaller, the original file will be kept.
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+
+          <div id="fileList" class="fileList" aria-live="polite"></div>
+
+          <div class="compressionOptions" id="compressionOptions">
+            <div class="compressionCard" data-level="light">
+              <label>
+                <input type="radio" name="compressionLevel" value="light" autocomplete="off">
+                <div class="compressionCard__title">Light Compression</div>
+                <p class="compressionCard__desc">Best visual quality with smaller file savings.</p>
+              </label>
+            </div>
+
+            <div class="compressionCard is-selected" data-level="balanced">
+              <label>
+                <input type="radio" name="compressionLevel" value="balanced" checked autocomplete="off">
+                <div class="compressionCard__title">Balanced Compression</div>
+                <p class="compressionCard__desc">A strong mix of file reduction and image quality.</p>
+              </label>
+            </div>
+
+            <div class="compressionCard" data-level="strong">
+              <label>
+                <input type="radio" name="compressionLevel" value="strong" autocomplete="off">
+                <div class="compressionCard__title">Strong Compression</div>
+                <p class="compressionCard__desc">Smaller files with more noticeable quality loss.</p>
+              </label>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button id="compressBtn" class="btn" type="button" disabled>Compress Images</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsPanel" class="panel resultsPanel">
+      <div class="panel__head">
+        <div class="resultsTop">
+          <div>
+            <h2>Compressed Images</h2>
+            <p>Your optimized files are ready to preview and download.</p>
+          </div>
+
+          <div class="btnRow" style="margin-top:0;">
+            <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add All to My Images</button>
+            <button id="downloadZipBtn" class="btn" type="button" disabled>Download Zip</button>
+          </div>
+        </div>
+
+        <div id="previewGrid" class="previewGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Why Use The BEST Image Compressor?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Smaller File Sizes</h3>
+            <p>Reduce image weight for faster websites, easier uploads, and smoother sharing.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Simple Compression Levels</h3>
+            <p>Choose light, balanced, or strong compression without adjusting confusing technical settings.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Clean Batch Download</h3>
+            <p>Download all compressed files together in one organized zip for a faster workflow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Image Compressor FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Why did a compressed image stay the same size?</h3>
+            <p>If the new file would be larger than the original, the compressor keeps the original instead of giving you a worse result.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can PNG images be compressed?</h3>
+            <p>PNG images can sometimes be compressed, but savings are often smaller than JPEG or WEBP, especially when the PNG is already optimized.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Which compression level should I choose?</h3>
+            <p>Use light for best quality, balanced for everyday web images, and strong when smaller file size matters more than perfect detail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      if (!nav || !toggle || !menu) return;
+
+      const syncNav = (open) => {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      toggle.addEventListener("click", () => {
+        syncNav(!nav.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 761) syncNav(false);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 761) syncNav(false);
+      });
+    })();
+  </script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const fileList = document.getElementById("fileList");
+    const statusEl = document.getElementById("status");
+    const compressBtn = document.getElementById("compressBtn");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const previewGrid = document.getElementById("previewGrid");
+    const downloadZipBtn = document.getElementById("downloadZipBtn");
+    const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+    const compressionCards = Array.from(document.querySelectorAll(".compressionCard"));
+    const compressionInputs = Array.from(document.querySelectorAll('input[name="compressionLevel"]'));
+
+    let selectedFiles = [];
+    let compressedFiles = [];
+    let currentCompressionLevel = "balanced";
+
+    function setStatus(message = "", type = "") {
+      statusEl.textContent = message;
+      statusEl.className = "status";
+      if (type === "success") statusEl.classList.add("status--success");
+      if (type === "error") statusEl.classList.add("status--error");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getBaseName(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+    }
+
+    function getExtension(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(lastDot + 1).toLowerCase() : "jpg";
+    }
+
+    function getTimestampForZip() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const h = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      return `${y}${m}${d}-${h}${min}${s}`;
+    }
+
+    function getCompressionSettings(level) {
+      const settings = {
+        light: { quality: 0.9, scale: 1 },
+        balanced: { quality: 0.75, scale: 1 },
+        strong: { quality: 0.55, scale: 0.9 }
+      };
+      return settings[level] || settings.light;
+    }
+
+    function updateButtons() {
+      const hasFiles = selectedFiles.length > 0;
+      compressBtn.disabled = !hasFiles;
+      saveToMyImagesBtn.disabled = compressedFiles.length === 0;
+    }
+
+    function updateCompressionSelection() {
+      compressionCards.forEach(card => {
+        card.classList.toggle("is-selected", card.dataset.level === currentCompressionLevel);
+      });
+      compressionInputs.forEach(input => {
+        input.checked = input.value === currentCompressionLevel;
+      });
+    }
+
+    function renderFileList() {
+      fileList.innerHTML = "";
+
+      if (!selectedFiles.length) return;
+
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "fileChip";
+
+        item.innerHTML = `
+          <div style="min-width:0;">
+            <div class="fileChip__name">${index + 1}. ${file.name}</div>
+            <div class="fileChip__meta">${formatBytes(file.size)}</div>
+          </div>
+        `;
+
+        fileList.appendChild(item);
+      });
+    }
+
+    imageInput.addEventListener("change", () => {
+      const incoming = Array.from(imageInput.files || []).filter(file => file.type.startsWith("image/"));
+
+      if (!incoming.length) {
+        selectedFiles = [];
+        compressedFiles = [];
+        previewGrid.innerHTML = "";
+        resultsPanel.classList.remove("is-visible");
+        downloadZipBtn.disabled = true;
+        renderFileList();
+        updateButtons();
+        setStatus("");
+        return;
+      }
+
+      if (incoming.length > 10) {
+        selectedFiles = incoming.slice(0, 10);
+        setStatus("Only the first 10 images were added.", "error");
+      } else {
+        selectedFiles = incoming;
+        setStatus(`${selectedFiles.length} image${selectedFiles.length === 1 ? "" : "s"} ready to compress.`, "success");
+      }
+
+      compressedFiles.forEach(file => {
+        if (file.previewUrl) URL.revokeObjectURL(file.previewUrl);
+      });
+
+      compressedFiles = [];
+      previewGrid.innerHTML = "";
+      resultsPanel.classList.remove("is-visible");
+      downloadZipBtn.disabled = true;
+
+      renderFileList();
+      updateButtons();
+    });
+
+    compressionInputs.forEach(input => {
+      input.addEventListener("change", () => {
+        currentCompressionLevel = input.value;
+        updateCompressionSelection();
+      });
+    });
+
+    compressionCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const input = card.querySelector('input[name="compressionLevel"]');
+        if (!input) return;
+        input.checked = true;
+        currentCompressionLevel = input.value;
+        updateCompressionSelection();
+      });
+    });
+
+    updateCompressionSelection();
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`Could not load ${file.name}`));
+        };
+
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Compression failed."));
+        }, mimeType, quality);
+      });
+    }
+
+    async function compressSingleFile(file, level) {
+      const { img, url } = await loadImage(file);
+      const settings = getCompressionSettings(level);
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const outputWidth = Math.max(1, Math.round(img.naturalWidth * settings.scale));
+      const outputHeight = Math.max(1, Math.round(img.naturalHeight * settings.scale));
+
+      canvas.width = outputWidth;
+      canvas.height = outputHeight;
+
+      const isPng = file.type === "image/png";
+      const outputMimeType = isPng ? "image/png" : "image/jpeg";
+      const outputExtension = isPng ? "png" : "jpg";
+
+      if (outputMimeType === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outputWidth, outputHeight);
+      }
+
+      ctx.drawImage(img, 0, 0, outputWidth, outputHeight);
+
+      const blob = await canvasToBlob(
+        canvas,
+        outputMimeType,
+        outputMimeType === "image/jpeg" ? settings.quality : undefined
+      );
+
+      const originalSize = file.size;
+      const compressedSize = blob.size;
+      const useOriginal = compressedSize >= originalSize;
+      const finalBlob = useOriginal ? file : blob;
+      const finalSize = finalBlob.size;
+      const bytesSaved = Math.max(0, originalSize - finalSize);
+      const percentSaved = originalSize > 0
+        ? Math.max(0, ((bytesSaved / originalSize) * 100))
+        : 0;
+      const previewUrl = URL.createObjectURL(finalBlob);
+      URL.revokeObjectURL(url);
+
+      return {
+        originalName: file.name,
+        outputName: useOriginal ? file.name : `${getBaseName(file.name)}-compressed.${outputExtension}`,
+        blob: finalBlob,
+        previewUrl,
+        originalSize,
+        compressedSize: finalSize,
+        bytesSaved,
+        percentSaved,
+        dimensions: `${outputWidth} × ${outputHeight}`,
+        useOriginal
+      };
+    }
+
+    async function compressAll() {
+      if (!selectedFiles.length) {
+        setStatus("Please upload at least one image first.", "error");
+        return;
+      }
+
+      const originalText = compressBtn.textContent;
+      compressBtn.textContent = "Compressing...";
+      compressBtn.disabled = true;
+      downloadZipBtn.disabled = true;
+      saveToMyImagesBtn.disabled = true;
+
+      setStatus(`Compressing ${selectedFiles.length} image${selectedFiles.length === 1 ? "" : "s"}...`);
+      previewGrid.innerHTML = "";
+      resultsPanel.classList.remove("is-visible");
+
+      compressedFiles.forEach(file => {
+        if (file.previewUrl) URL.revokeObjectURL(file.previewUrl);
+      });
+      compressedFiles = [];
+
+      try {
+        for (const file of selectedFiles) {
+          const compressed = await compressSingleFile(file, currentCompressionLevel);
+          compressedFiles.push(compressed);
+        }
+
+        renderResults();
+        resultsPanel.classList.add("is-visible");
+        downloadZipBtn.disabled = false;
+        const keptOriginalCount = compressedFiles.filter(file => file.useOriginal).length;
+        if (keptOriginalCount > 0) {
+          setStatus(
+            `Done. ${compressedFiles.length} image${compressedFiles.length === 1 ? "" : "s"} processed. ${keptOriginalCount} original file${keptOriginalCount === 1 ? " was" : "s were"} kept because no smaller version was possible.`,
+            "success"
+          );
+        } else {
+          setStatus(`Done. ${compressedFiles.length} image${compressedFiles.length === 1 ? "" : "s"} compressed.`, "success");
+        }
+      } catch (error) {
+        console.error(error);
+        setStatus("Something went wrong during compression. Please try again.", "error");
+      } finally {
+        compressBtn.textContent = originalText;
+        updateButtons();
+      }
+    }
+
+    function renderResults() {
+      previewGrid.innerHTML = "";
+
+      compressedFiles.forEach(file => {
+        const card = document.createElement("article");
+        card.className = "previewCard";
+        const savedLine = file.useOriginal
+          ? `Saved: ${formatBytes(file.bytesSaved)} (${file.percentSaved.toFixed(1)}%)<br>No smaller version was possible, so the original file was kept.`
+          : `Saved: ${formatBytes(file.bytesSaved)} (${file.percentSaved.toFixed(1)}%)`;
+
+        card.innerHTML = `
+          <div class="previewImageWrap">
+            <img src="${file.previewUrl}" alt="${file.outputName}">
+          </div>
+          <div class="previewCard__body">
+            <h3 class="previewCard__title">${file.outputName}</h3>
+            <p class="previewCard__meta">
+              Original: ${formatBytes(file.originalSize)}<br>
+              Compressed: ${formatBytes(file.compressedSize)}<br>
+              ${savedLine}<br>
+              Size: ${file.dimensions}
+            </p>
+          </div>
+        `;
+
+        previewGrid.appendChild(card);
+      });
+    }
+
+    async function downloadZip() {
+      if (!compressedFiles.length) {
+        setStatus("Please compress your images first.", "error");
+        return;
+      }
+
+      try {
+        downloadZipBtn.disabled = true;
+        setStatus("Preparing zip download...");
+
+        const zip = new JSZip();
+
+        compressedFiles.forEach(file => {
+          zip.file(file.outputName, file.blob);
+        });
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const zipName = `the-best-image-compressor-${currentCompressionLevel}-${getTimestampForZip()}.zip`;
+
+        const link = document.createElement("a");
+        const zipUrl = URL.createObjectURL(zipBlob);
+        link.href = zipUrl;
+        link.download = zipName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(zipUrl);
+
+        setStatus("Your zip download has started.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not create the zip file. Please try again.", "error");
+      } finally {
+        downloadZipBtn.disabled = false;
+      }
+    }
+
+    compressBtn.addEventListener("click", compressAll);
+    downloadZipBtn.addEventListener("click", downloadZip);
+
+    saveToMyImagesBtn.addEventListener("click", async () => {
+      if (!compressedFiles.length || !window.myImagesBucket) {
+        setStatus("Compress your images first.", "error");
+        return;
+      }
+
+      try {
+        for (const file of compressedFiles) {
+          await window.myImagesBucket.addImage({
+            blob: file.blob,
+            name: file.outputName,
+            type: file.blob.type
+          });
+        }
+        setStatus(`${compressedFiles.length} image${compressedFiles.length === 1 ? "" : "s"} added to My Images.`, "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not add those images to My Images.", "error");
+      }
+    });
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

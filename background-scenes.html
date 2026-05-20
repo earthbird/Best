@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Background Scenes | Product and Art Staging</title>
+  <meta name="description" content="Place transparent images into art staging rooms and product placement scenes. Move, resize, preview, and download a finished staged mockup." />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/background-scenes.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Background Scenes | Product and Art Staging" />
+  <meta property="og:description" content="Place transparent images into art staging rooms and product placement scenes. Move, resize, preview, and download a finished staged mockup." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/background-scenes.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --success:#1f7a39;
+      --danger:#a12626;
+      --warn:#8a5a00;
+      --radius:20px;
+      --radius-sm:20px;
+      --sticky-preview-top:84px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+    .siteNav.is-open .siteNav__toggleBars::before{ top:5px; transform:rotate(45deg); }
+    .siteNav.is-open .siteNav__toggleBars span{ opacity:0; }
+    .siteNav.is-open .siteNav__toggleBars::after{ top:5px; transform:rotate(-45deg); }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{ display:flex; }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel--stickyPreview{
+      overflow:visible;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:18px;
+    }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.01em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .toolHeaderSplit{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) minmax(280px, 340px);
+      gap:18px;
+      align-items:start;
+    }
+
+    .toolHeaderSplit h2{
+      margin:0 0 8px;
+      font-size:clamp(1.35rem, 2.2vw, 2rem);
+      line-height:1.05;
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .sceneLayout{
+      display:grid;
+      grid-template-columns:minmax(0, 1.18fr) minmax(320px, .82fr);
+      grid-template-areas:
+        "stage controls"
+        "preview controls"
+        "browser controls";
+      gap:18px;
+      align-items:start;
+    }
+
+    .sceneStage{ grid-area:stage; }
+    .sceneCanvasWrap{ grid-area:preview; }
+    .sceneBrowser{ grid-area:browser; }
+    .sceneControls{ grid-area:controls; }
+
+    .sceneStage,
+    .sceneControls,
+    .sceneBrowser,
+    .downloadPanel{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+
+    .sceneStage__head,
+    .sceneControls__head,
+    .sceneBrowser__head,
+    .downloadPanel__head{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      background:var(--soft-2);
+      font-weight:950;
+      font-size:1.08rem;
+    }
+
+    .sceneStage__body,
+    .sceneControls__body,
+    .sceneBrowser__body,
+    .downloadPanel__body{
+      padding:14px;
+      display:grid;
+      gap:14px;
+    }
+
+    .buttonRow,
+    .downloadRow,
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .btn,
+    .fileLabel{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font:inherit;
+      font-weight:800;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover,
+    .fileLabel:hover{ background:var(--brand-dark); }
+    .btn:active,
+    .fileLabel:active{ transform:translateY(1px); }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    input[type="file"]{
+      position:absolute;
+      inline-size:1px;
+      block-size:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .status{
+      min-height:1.4em;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.45;
+    }
+
+    .status--error{ color:var(--danger); }
+    .status--ok{ color:var(--success); }
+    .status--warn{ color:var(--warn); }
+
+    .sceneCanvasWrap{
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:16px;
+      background:
+        linear-gradient(45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(-45deg, #f3f3f3 25%, transparent 25%) -12px 0/24px 24px,
+        linear-gradient(45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(-45deg, transparent 75%, #f3f3f3 75%) -12px 0/24px 24px,
+        linear-gradient(#e6e6e6, #e6e6e6);
+      padding:12px;
+      touch-action:none;
+      user-select:none;
+    }
+
+    .sceneCanvasWrap:not(.is-empty){
+      min-height:0;
+    }
+
+    canvas{
+      max-width:100%;
+      max-height:72vh;
+      display:block;
+      border-radius:12px;
+      background:#fff;
+      cursor:grab;
+    }
+
+    canvas.is-dragging{
+      cursor:grabbing;
+    }
+
+    .field{
+      display:grid;
+      gap:7px;
+    }
+
+    .field label{
+      font-weight:900;
+      font-size:.9rem;
+    }
+
+    input[type="range"]{
+      width:100%;
+    }
+
+    .valueLine{
+      color:var(--muted);
+      font-size:.84rem;
+      font-weight:750;
+    }
+
+    .roomFramePanel{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--soft-2);
+      padding:12px;
+      display:grid;
+      gap:12px;
+    }
+
+    .customBackgroundPanel{
+      border:1.5px dashed var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:12px;
+      display:grid;
+      gap:10px;
+    }
+
+    .customBackgroundPanel__title{
+      margin:0;
+      font-size:.92rem;
+      font-weight:950;
+      line-height:1.25;
+    }
+
+    .customBackgroundPanel__note{
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.45;
+    }
+
+    .roomFramePanel[hidden]{
+      display:none;
+    }
+
+    .inlineToggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      line-height:1.3;
+    }
+
+    .inlineToggle input{
+      width:18px;
+      height:18px;
+      accent-color:var(--brand);
+    }
+
+    input[type="color"]{
+      width:100%;
+      min-height:44px;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:4px;
+      cursor:pointer;
+    }
+
+    .tabs button.active{
+      background:var(--brand);
+      color:#fff;
+    }
+
+    .thumbGrid{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      overflow-x:auto;
+      overflow-y:visible;
+      padding:2px 4px 16px 2px;
+      scroll-snap-type:x proximity;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    .thumbBtn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+      color:var(--text);
+      cursor:pointer;
+      padding:8px;
+      text-align:left;
+      transition:background-color .15s ease, outline-color .15s ease;
+      flex:0 0 clamp(150px, 22vw, 220px);
+      scroll-snap-align:start;
+      display:block;
+      height:auto;
+      overflow:hidden;
+    }
+
+    .thumbBtn.active{
+      outline:3px solid rgba(17,17,17,.18);
+      background:#f2f6ff;
+    }
+
+    .thumbBtn img{
+      width:100%;
+      aspect-ratio:4 / 3;
+      height:clamp(112px, 16vw, 165px);
+      object-fit:cover;
+      display:block;
+      border-radius:10px;
+      margin-bottom:0;
+      background:var(--soft-2);
+    }
+
+    .thumbFallback{
+      width:100%;
+      aspect-ratio:4 / 3;
+      height:clamp(112px, 16vw, 165px);
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      margin-bottom:0;
+      background:var(--soft-2);
+      color:var(--muted);
+      font-size:.8rem;
+      font-weight:900;
+      text-align:center;
+      padding:10px;
+    }
+
+    .downloadPanel{
+      margin-top:18px;
+    }
+
+    .miniNote{
+      margin:0;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:#fff;
+      padding:16px;
+    }
+
+    .infoCard h3{
+      margin:0 0 8px;
+      font-size:1rem;
+      line-height:1.25;
+      font-weight:900;
+      color:var(--text);
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      font-size:.94rem;
+      line-height:1.55;
+    }
+
+    @media (min-width: 880px){
+      .siteNav__inner{
+        padding:12px 22px;
+        grid-template-columns:auto 1fr;
+        align-items:center;
+      }
+
+      .siteNav__toggle{ display:none; }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        max-width:none;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    @media (max-width: 980px){
+      .toolHeaderSplit,
+      .sceneLayout{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .app{ padding:14px; }
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+      .heroBrand{ width:60px; }
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.012em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+      .heroTitle p{
+        font-size:.92rem;
+        max-width:100%;
+      }
+      .helperGrid{
+        grid-template-columns:1fr;
+      }
+      .thumbBtn{
+        flex-basis:150px;
+        height:auto;
+      }
+      .thumbBtn img,
+      .thumbFallback{
+        height:112px;
+      }
+      .buttonRow,
+      .downloadRow{
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .buttonRow .btn,
+      .buttonRow .fileLabel,
+      .downloadRow .btn{
+        width:100%;
+      }
+
+      .sceneLayout{
+        grid-template-areas:
+          "stage"
+          "preview"
+          "browser"
+          "controls";
+      }
+
+      .sceneCanvasWrap{
+        min-height:240px;
+        padding:10px;
+        position:sticky;
+        top:calc(var(--sticky-preview-top) + 10px);
+        z-index:220;
+      }
+
+      .sceneCanvasWrap:not(.is-empty){
+        min-height:0;
+        align-items:flex-start;
+      }
+
+      .sceneCanvasWrap canvas{
+        max-height:none;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Background Scenes",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Place products, artwork, or transparent images into background scenes, art staging rooms, product placement scenes, or uploaded custom backgrounds.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Background scene mockups",
+      "Art staging rooms",
+      "Product placement scenes",
+      "Custom background uploads",
+      "Move, resize, rotate, and export scenes"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Background Scenes",
+        "url": "https://www.thebestimageeditor.com/background-scenes.html",
+        "description": "Place a transparent image into staged background scenes, product placement scenes, art rooms, or custom uploaded backgrounds.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/background-scenes.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/background-scenes.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Background Scenes",
+            "item": "https://www.thebestimageeditor.com/background-scenes.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is The BEST Background Scenes tool for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The BEST Background Scenes tool lets you place an uploaded image into product placement scenes or art staging rooms, then export a finished mockup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I move and resize my image in a scene?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can move, resize, rotate, and adjust the placed image before downloading the final scene."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I upload my own background scene?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can upload your own background image and place your uploaded artwork or product on top of it before exporting the final scene."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          <span>Menu</span>
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <!-- Navigation updated 2026-04-11: includes Enhancer and Watermark -->
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html" class="is-active">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel panel--stickyPreview">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+          <div class="heroTitle__copy">
+            <h1>The BEST Background Scenes</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>Place transparent images into art staging rooms, product placement scenes, fun backgrounds, or your own uploaded scene, then export a finished mockup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stickyPreview">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2>Background Scene Builder</h2>
+          <p>Upload a transparent PNG or drag one from My Images. Then drag the image on the preview to place it. Add your finished scene to My Images to keep editing with another tool.</p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="#chooseBtn"></div>
+      </div>
+
+      <div class="panel__body">
+        <div class="sceneLayout">
+          <section class="sceneStage">
+            <div class="sceneStage__head">Scene Preview</div>
+            <div class="sceneStage__body">
+              <div class="buttonRow">
+                <button id="chooseBtn" class="fileLabel" type="button">Upload Image</button>
+                <input id="imageInput" type="file" accept="image/*" />
+                <button id="resetBtn" class="btn btn--light" type="button">Reset Placement</button>
+              </div>
+              <div id="statusText" class="status">Upload a transparent PNG or use My Images. Then drag the image on the preview to move it.</div>
+            </div>
+          </section>
+
+          <div id="sceneCanvasWrap" class="sceneCanvasWrap is-empty">
+            <canvas id="sceneCanvas" width="1200" height="900" aria-label="Background scene preview"></canvas>
+          </div>
+
+          <section class="sceneBrowser" aria-labelledby="scene-browser-title">
+            <div class="sceneBrowser__head" id="scene-browser-title">Choose Background Scene</div>
+            <div class="sceneBrowser__body">
+              <div class="tabs" aria-label="Scene categories">
+                <button class="btn btn--light active" type="button" data-category="rooms">Art Staging Rooms</button>
+                <button class="btn btn--light" type="button" data-category="products">Product Placement</button>
+                <button class="btn btn--light" type="button" data-category="fun">Fun Backgrounds</button>
+              </div>
+              <div id="thumbGrid" class="thumbGrid" aria-label="Choose a background scene"></div>
+            </div>
+          </section>
+
+          <aside class="sceneControls">
+            <div class="sceneControls__head">Scene Controls</div>
+            <div class="sceneControls__body">
+              <div class="customBackgroundPanel">
+                <p class="customBackgroundPanel__title">Upload Your Own Background</p>
+                <p class="customBackgroundPanel__note">Use your own room, table, wall, or styled photo as the scene background.</p>
+                <button id="chooseBackgroundBtn" class="btn" type="button">Upload Custom Background</button>
+                <input id="backgroundInput" type="file" accept="image/*" />
+                <p id="backgroundMeta" class="customBackgroundPanel__note">Built-in scene selected.</p>
+              </div>
+
+              <div class="field">
+                <label for="scaleRange">Image Size</label>
+                <input id="scaleRange" type="range" min="15" max="150" value="65" />
+                <div class="valueLine"><span id="scaleValue">65</span>%</div>
+              </div>
+
+              <div class="field">
+                <label for="xRange">Move Left / Right</label>
+                <input id="xRange" type="range" min="0" max="100" value="50" />
+                <div class="valueLine"><span id="xValue">50</span>%</div>
+              </div>
+
+              <div class="field">
+                <label for="yRange">Move Up / Down</label>
+                <input id="yRange" type="range" min="0" max="100" value="68" />
+                <div class="valueLine"><span id="yValue">68</span>%</div>
+              </div>
+
+              <div class="field">
+                <label for="rotationRange">Rotate</label>
+                <input id="rotationRange" type="range" min="-180" max="180" value="0" />
+                <div class="valueLine"><span id="rotationValue">0</span> degrees</div>
+              </div>
+
+              <div class="field">
+                <label for="shadowRange">Shadow Softness</label>
+                <input id="shadowRange" type="range" min="0" max="120" value="34" />
+                <div class="valueLine"><span id="shadowValue">34</span></div>
+              </div>
+
+              <div id="roomFramePanel" class="roomFramePanel">
+                <label class="inlineToggle">
+                  <input id="frameToggle" type="checkbox" checked />
+                  <span>Add matte and frame for room staging</span>
+                </label>
+
+                <div class="field">
+                  <label for="matteRange">Matte Width</label>
+                  <input id="matteRange" type="range" min="0" max="28" value="12" />
+                  <div class="valueLine"><span id="matteValue">12</span>%</div>
+                </div>
+
+                <div class="field">
+                  <label for="frameRange">Frame Width</label>
+                  <input id="frameRange" type="range" min="2" max="18" value="6" />
+                  <div class="valueLine"><span id="frameValue">6</span>%</div>
+                </div>
+
+                <div class="field">
+                  <label for="lightAngleRange">Light Angle</label>
+                  <input id="lightAngleRange" type="range" min="0" max="360" value="135" />
+                  <div class="valueLine"><span id="lightAngleValue">135</span> degrees</div>
+                </div>
+
+                <div class="field">
+                  <label for="frameColorPicker">Frame Color</label>
+                  <input id="frameColorPicker" type="color" value="#2b211a" />
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="downloadPanel">
+          <div class="downloadPanel__head">Download Scene</div>
+          <div class="downloadPanel__body">
+            <p class="miniNote">Downloads are created only when you click a button. For Safari testing, use <strong>http://localhost:8788/background-scenes.html</strong> or the hosted website, not the raw folder view. Some browsers may not allow WEBP canvas downloads.</p>
+            <div class="downloadRow">
+              <button id="downloadJpeg" class="btn btn--light" type="button" disabled>Download JPEG</button>
+              <button id="downloadPng" class="btn btn--light" type="button" disabled>Download PNG</button>
+              <button id="downloadWebp" class="btn btn--light" type="button" disabled>Download WEBP</button>
+              <button id="saveSceneToMyImagesBtn" class="btn btn--light" type="button" disabled>Add Scene to My Images</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="why-background-scenes-title">
+      <div class="panel__head">
+        <h2 id="why-background-scenes-title" style="margin:0 0 8px;">Why Use The BEST Background Scenes?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Product Placement</h3>
+            <p>Place transparent product images into polished scene backgrounds for mockups, listings, promotions, and previews.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Art Staging Rooms</h3>
+            <p>Preview artwork in room scenes with optional matte and frame controls so the final image feels more realistic.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Easy Scene Exports</h3>
+            <p>Move, resize, rotate, and download the finished staged image, or save the scene to My Images for another workflow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="background-scenes-faq-title">
+      <div class="panel__head">
+        <h2 id="background-scenes-faq-title" style="margin:0 0 8px;">The BEST Background Scenes FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>What is The BEST Background Scenes tool for?</h3>
+            <p>The BEST Background Scenes tool lets you place an uploaded image into product placement scenes or art staging rooms, then export a finished mockup.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I move and resize my image in a scene?</h3>
+            <p>Yes. You can move, resize, rotate, and adjust the placed image before downloading the final scene.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Can I upload my own background scene?</h3>
+            <p>Yes. You can upload your own background image and place your uploaded artwork or product on top of it before exporting the final scene.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      const syncStickyOffset = () => {
+        if (!nav) return;
+        document.documentElement.style.setProperty("--sticky-preview-top", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+      };
+      if (toggle && menu) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          window.requestAnimationFrame(syncStickyOffset);
+        });
+      }
+      window.addEventListener("resize", syncStickyOffset);
+      window.addEventListener("load", syncStickyOffset);
+      syncStickyOffset();
+
+      const imageInput = document.getElementById("imageInput");
+      const chooseBtn = document.getElementById("chooseBtn");
+      const backgroundInput = document.getElementById("backgroundInput");
+      const chooseBackgroundBtn = document.getElementById("chooseBackgroundBtn");
+      const backgroundMeta = document.getElementById("backgroundMeta");
+      const sceneCanvas = document.getElementById("sceneCanvas");
+      const sceneCtx = sceneCanvas.getContext("2d");
+      const statusText = document.getElementById("statusText");
+      const tabButtons = Array.from(document.querySelectorAll("[data-category]"));
+      const thumbGrid = document.getElementById("thumbGrid");
+      const scaleRange = document.getElementById("scaleRange");
+      const xRange = document.getElementById("xRange");
+      const yRange = document.getElementById("yRange");
+      const rotationRange = document.getElementById("rotationRange");
+      const shadowRange = document.getElementById("shadowRange");
+      const frameToggle = document.getElementById("frameToggle");
+      const matteRange = document.getElementById("matteRange");
+      const frameRange = document.getElementById("frameRange");
+      const lightAngleRange = document.getElementById("lightAngleRange");
+      const frameColorPicker = document.getElementById("frameColorPicker");
+      const roomFramePanel = document.getElementById("roomFramePanel");
+      const scaleValue = document.getElementById("scaleValue");
+      const xValue = document.getElementById("xValue");
+      const yValue = document.getElementById("yValue");
+      const rotationValue = document.getElementById("rotationValue");
+      const shadowValue = document.getElementById("shadowValue");
+      const matteValue = document.getElementById("matteValue");
+      const frameValue = document.getElementById("frameValue");
+      const lightAngleValue = document.getElementById("lightAngleValue");
+      const resetBtn = document.getElementById("resetBtn");
+      const sceneCanvasWrap = document.getElementById("sceneCanvasWrap");
+      const downloadPng = document.getElementById("downloadPng");
+      const downloadJpeg = document.getElementById("downloadJpeg");
+      const downloadWebp = document.getElementById("downloadWebp");
+      const saveSceneToMyImagesBtn = document.getElementById("saveSceneToMyImagesBtn");
+
+      const sceneDefs = {
+        rooms: buildScenes("rooms", "Art Staging Room", "room"),
+        products: buildScenes("products", "Product Placement", "product"),
+        fun: buildScenes("fun", "Fun Background", "background")
+      };
+
+      const ASSET_VERSION = "20260411-room-large-swap";
+      const imageCache = new Map();
+      const state = {
+        category: "rooms",
+        sceneId: "rooms-1",
+        scale: 65,
+        x: 50,
+        y: 68,
+        rotation: 0,
+        shadow: 34,
+        frame: true,
+        matte: 12,
+        frameWidth: 6,
+        lightAngle: 135,
+        frameColor: "#2b211a",
+        useCustomBackground: false
+      };
+
+      let uploadedImage = null;
+      let uploadedObjectUrl = "";
+      let customBackgroundImage = null;
+      let customBackgroundObjectUrl = "";
+      let customBackgroundName = "";
+      let fileName = "background-scene";
+      let renderId = 0;
+      let isDragging = false;
+      let dragStart = null;
+      let dragStartX = state.x;
+      let dragStartY = state.y;
+
+      function isMobileLikeBrowser() {
+        return (
+          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+          /Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent || "")
+        );
+      }
+
+      function resizeCanvasToFit(sourceCanvas, maxDimension) {
+        if (!sourceCanvas) return null;
+        const srcW = sourceCanvas.width || 1;
+        const srcH = sourceCanvas.height || 1;
+        const ratio = Math.min(1, maxDimension / Math.max(srcW, srcH));
+        if (ratio >= 1) return sourceCanvas;
+
+        const out = document.createElement("canvas");
+        out.width = Math.max(1, Math.round(srcW * ratio));
+        out.height = Math.max(1, Math.round(srcH * ratio));
+        const outCtx = out.getContext("2d");
+        outCtx.imageSmoothingEnabled = true;
+        outCtx.imageSmoothingQuality = "high";
+        outCtx.drawImage(sourceCanvas, 0, 0, out.width, out.height);
+        return out;
+      }
+
+      function buildScenes(category, label, prefix) {
+        return Array.from({ length:20 }, (_, index) => {
+          const number = index + 1;
+          return {
+            id: `${category}-${number}`,
+            title: `${label} ${String(number).padStart(2, "0")}`,
+            small: `${prefix}${number}Small.webp`,
+            large: `${prefix}${number}Large.webp`
+          };
+        });
+      }
+
+      function setStatus(message, tone = "") {
+        statusText.textContent = message || "";
+        statusText.className = "status" + (tone ? ` status--${tone}` : "");
+      }
+
+      function syncSceneCanvasWrapState() {
+        if (!sceneCanvasWrap) return;
+        sceneCanvasWrap.classList.toggle("is-empty", !uploadedImage);
+      }
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function activeScene() {
+        if (state.useCustomBackground && customBackgroundImage) {
+          return {
+            id: "custom-background",
+            title: customBackgroundName ? `Custom Background: ${customBackgroundName}` : "Custom Background",
+            custom: true,
+            img: customBackgroundImage
+          };
+        }
+        return sceneDefs[state.category].find(scene => scene.id === state.sceneId) || sceneDefs[state.category][0];
+      }
+
+      function syncControls() {
+        scaleRange.value = Math.round(state.scale);
+        xRange.value = Math.round(state.x);
+        yRange.value = Math.round(state.y);
+        rotationRange.value = Math.round(state.rotation);
+        shadowRange.value = Math.round(state.shadow);
+        frameToggle.checked = state.frame;
+        matteRange.value = Math.round(state.matte);
+        frameRange.value = Math.round(state.frameWidth);
+        lightAngleRange.value = Math.round(state.lightAngle);
+        frameColorPicker.value = state.frameColor;
+        roomFramePanel.hidden = state.useCustomBackground || state.category !== "rooms";
+        if (backgroundMeta) {
+          backgroundMeta.textContent = state.useCustomBackground && customBackgroundImage
+            ? `Using ${customBackgroundName || "custom background"}.`
+            : "Built-in scene selected.";
+        }
+        scaleValue.textContent = Math.round(state.scale);
+        xValue.textContent = Math.round(state.x);
+        yValue.textContent = Math.round(state.y);
+        rotationValue.textContent = Math.round(state.rotation);
+        shadowValue.textContent = Math.round(state.shadow);
+        matteValue.textContent = Math.round(state.matte);
+        frameValue.textContent = Math.round(state.frameWidth);
+        lightAngleValue.textContent = Math.round(state.lightAngle);
+      }
+
+      function setDownloadEnabled(enabled) {
+        downloadPng.disabled = !enabled;
+        downloadJpeg.disabled = !enabled;
+        downloadWebp.disabled = !enabled;
+        saveSceneToMyImagesBtn.disabled = !enabled;
+      }
+
+      function assetUrl(src) {
+        return `${src}?v=${ASSET_VERSION}`;
+      }
+
+      function loadImage(src) {
+        const url = assetUrl(src);
+        if (imageCache.has(url)) return imageCache.get(url);
+
+        const promise = new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve({ ok:true, img });
+          img.onerror = () => resolve({ ok:false, img:null });
+          img.src = url;
+        });
+
+        imageCache.set(url, promise);
+        return promise;
+      }
+
+      function drawCover(ctx, img, width, height) {
+        const ratio = Math.max(width / img.width, height / img.height);
+        const drawW = img.width * ratio;
+        const drawH = img.height * ratio;
+        const x = (width - drawW) / 2;
+        const y = (height - drawH) / 2;
+        ctx.drawImage(img, x, y, drawW, drawH);
+      }
+
+      function drawPlaceholder(ctx, width, height, scene) {
+        const gradient = ctx.createLinearGradient(0, 0, width, height);
+        gradient.addColorStop(0, "#f8fbff");
+        gradient.addColorStop(1, "#e8edf6");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = "#aebcd5";
+        ctx.lineWidth = Math.max(2, width * .004);
+        ctx.setLineDash([14, 12]);
+        ctx.strokeRect(width * .07, height * .08, width * .86, height * .84);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#344054";
+        ctx.font = `900 ${Math.max(22, width * .032)}px Arial`;
+        ctx.textAlign = "center";
+        ctx.fillText(scene.title, width / 2, height * .78, width * .82);
+      }
+
+      async function paintBackground(ctx, width, height, size) {
+        const scene = activeScene();
+        if (scene.custom && scene.img) {
+          drawCover(ctx, scene.img, width, height);
+          return scene.img;
+        }
+        const src = size === "large" ? scene.large : scene.small;
+        const loaded = await loadImage(src);
+        if (loaded.ok && loaded.img) {
+          drawCover(ctx, loaded.img, width, height);
+          return loaded.img;
+        }
+        drawPlaceholder(ctx, width, height, scene);
+        return null;
+      }
+
+      function getPlacement(width, height) {
+        if (!uploadedImage) return null;
+        const maxWidth = width * (state.scale / 100) * .84;
+        const maxHeight = height * (state.scale / 100) * .84;
+        const framed = !state.useCustomBackground && state.category === "rooms" && state.frame;
+        const frameFactor = framed
+          ? 1 + (Math.max(0, state.matte) + Math.max(0, state.frameWidth)) / 100 * 2
+          : 1;
+        const ratio = Math.min(maxWidth / (uploadedImage.width * frameFactor), maxHeight / (uploadedImage.height * frameFactor));
+        return {
+          centerX: width * (state.x / 100),
+          centerY: height * (state.y / 100),
+          drawW: uploadedImage.width * ratio,
+          drawH: uploadedImage.height * ratio,
+          framedW: uploadedImage.width * ratio * frameFactor,
+          framedH: uploadedImage.height * ratio * frameFactor
+        };
+      }
+
+      function drawFramedArtwork(ctx, placement) {
+        const framePad = Math.max(4, placement.drawW * (state.frameWidth / 100));
+        const mattePad = Math.max(0, placement.drawW * (state.matte / 100));
+        const outerW = placement.drawW + (framePad + mattePad) * 2;
+        const outerH = placement.drawH + (framePad + mattePad) * 2;
+        const outerX = -outerW / 2;
+        const outerY = -outerH / 2;
+
+        ctx.fillStyle = state.frameColor || "#2b211a";
+        ctx.fillRect(outerX, outerY, outerW, outerH);
+        ctx.fillStyle = "#f8f4e9";
+        ctx.fillRect(outerX + framePad, outerY + framePad, outerW - framePad * 2, outerH - framePad * 2);
+        ctx.drawImage(
+          uploadedImage,
+          -placement.drawW / 2,
+          -placement.drawH / 2,
+          placement.drawW,
+          placement.drawH
+        );
+      }
+
+      function drawUploadedImage(ctx, width, height) {
+        const placement = getPlacement(width, height);
+        if (!placement) return;
+
+        ctx.save();
+        ctx.translate(placement.centerX, placement.centerY);
+        ctx.rotate(state.rotation * Math.PI / 180);
+        ctx.shadowColor = "rgba(15, 23, 42, .22)";
+        ctx.shadowBlur = Number(state.shadow);
+        if (!state.useCustomBackground && state.category === "rooms" && state.frame) {
+          const shadowDistance = Math.max(3, Math.min(28, (placement.framedW || placement.drawW) * .025));
+          const shadowAngle = (Number(state.lightAngle) + 180) * Math.PI / 180;
+          ctx.shadowBlur = Math.max(3, Number(state.shadow) * .55);
+          ctx.shadowOffsetX = Math.cos(shadowAngle) * shadowDistance;
+          ctx.shadowOffsetY = Math.sin(shadowAngle) * shadowDistance;
+          drawFramedArtwork(ctx, placement);
+        } else {
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = Math.max(4, (placement.framedH || placement.drawH) * .035);
+          ctx.drawImage(uploadedImage, -placement.drawW / 2, -placement.drawH / 2, placement.drawW, placement.drawH);
+        }
+        ctx.restore();
+      }
+
+      async function compose(canvas, size = "small") {
+        const scene = activeScene();
+
+        if (size === "large") {
+          let baseWidth = 2400;
+          let baseHeight = 1800;
+          if (scene.custom && scene.img) {
+            baseWidth = scene.img.naturalWidth || scene.img.width || baseWidth;
+            baseHeight = scene.img.naturalHeight || scene.img.height || baseHeight;
+          } else {
+            const loaded = await loadImage(scene.large);
+            baseWidth = loaded.ok && loaded.img ? loaded.img.naturalWidth || loaded.img.width : baseWidth;
+            baseHeight = loaded.ok && loaded.img ? loaded.img.naturalHeight || loaded.img.height : baseHeight;
+          }
+          const maxDimension = 2400;
+          const ratio = Math.min(1, maxDimension / Math.max(baseWidth, baseHeight));
+          canvas.width = Math.max(1, Math.round(baseWidth * ratio));
+          canvas.height = Math.max(1, Math.round(baseHeight * ratio));
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        await paintBackground(ctx, canvas.width, canvas.height, size);
+        drawUploadedImage(ctx, canvas.width, canvas.height);
+
+        if (!uploadedImage && size === "small") {
+          ctx.fillStyle = "rgba(255,255,255,.86)";
+          ctx.fillRect(canvas.width * .18, canvas.height * .42, canvas.width * .64, canvas.height * .16);
+          ctx.fillStyle = "#111";
+          ctx.font = `900 ${Math.max(20, canvas.width * .028)}px Arial`;
+          ctx.textAlign = "center";
+          ctx.fillText("Upload an image to place it in the scene", canvas.width / 2, canvas.height * .51, canvas.width * .58);
+        }
+      }
+
+      async function render() {
+        const id = ++renderId;
+        syncSceneCanvasWrapState();
+        await compose(sceneCanvas, "small");
+        if (id !== renderId) return;
+        setDownloadEnabled(!!uploadedImage);
+      }
+
+      function canvasToBlob(canvas, mimeType, quality) {
+        return new Promise((resolve, reject) => {
+          try {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("The browser could not create that image format."));
+            }, mimeType, quality);
+          } catch (error) {
+            reject(error);
+          }
+        });
+      }
+
+      async function downloadScene(mimeType, extension, quality = .92) {
+        if (!uploadedImage) {
+          setStatus("Upload an image before downloading a scene.", "warn");
+          return;
+        }
+
+        if (window.location.protocol === "file:") {
+          setStatus("Safari blocks scene downloads from the folder view. Use http://localhost:8788/background-scenes.html or the hosted website.", "error");
+          return;
+        }
+
+        setDownloadEnabled(false);
+        setStatus(`Preparing ${extension.toUpperCase()} download...`, "warn");
+
+        try {
+          const exportCanvas = document.createElement("canvas");
+          await compose(exportCanvas, "large");
+          const blob = await canvasToBlob(exportCanvas, mimeType, quality);
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `${fileName || "background-scene"}-scene.${extension}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          setStatus(`${extension.toUpperCase()} download started.`, "ok");
+        } catch (error) {
+          console.error(error);
+          setStatus(`Scene download failed: ${error && error.message ? error.message : "browser blocked the export"}.`, "error");
+        } finally {
+          setDownloadEnabled(!!uploadedImage);
+        }
+      }
+
+      async function saveSceneToMyImages() {
+        if (!uploadedImage) {
+          setStatus("Upload an image before adding a scene to My Images.", "warn");
+          return;
+        }
+
+        if (!window.myImagesBucket || typeof window.myImagesBucket.addImage !== "function") {
+          setStatus("My Images is still loading. Try again in a moment.", "warn");
+          return;
+        }
+
+        if (window.location.protocol === "file:") {
+          setStatus("Safari blocks scene saving from the folder view. Use http://localhost:8788/background-scenes.html or the hosted website.", "error");
+          return;
+        }
+
+        setDownloadEnabled(false);
+        setStatus("Adding scene to My Images...", "warn");
+
+        try {
+          const exportCanvas = document.createElement("canvas");
+          await compose(exportCanvas, "large");
+          const mobileOptimizedCanvas = isMobileLikeBrowser()
+            ? resizeCanvasToFit(exportCanvas, 1600)
+            : exportCanvas;
+          const mimeType = isMobileLikeBrowser() ? "image/webp" : "image/png";
+          const blob = await canvasToBlob(
+            mobileOptimizedCanvas,
+            mimeType,
+            mimeType === "image/png" ? undefined : 0.9
+          );
+          await window.myImagesBucket.addImage({
+            blob,
+            name: `${fileName || "background-scene"}-scene.${mimeType === "image/webp" ? "webp" : "png"}`,
+            type: mimeType
+          });
+          if (typeof window.myImagesBucket.refresh === "function") {
+            window.myImagesBucket.refresh();
+            window.setTimeout(() => window.myImagesBucket.refresh(), 250);
+          }
+          setStatus("Scene added to My Images.", "ok");
+        } catch (error) {
+          console.error(error);
+          setStatus("Could not add the scene to My Images.", "error");
+        } finally {
+          setDownloadEnabled(!!uploadedImage);
+        }
+      }
+
+      function renderThumbs() {
+        thumbGrid.innerHTML = "";
+        if (customBackgroundImage) {
+          const customButton = document.createElement("button");
+          customButton.type = "button";
+          customButton.className = `thumbBtn${state.useCustomBackground ? " active" : ""}`;
+          customButton.setAttribute("aria-label", customBackgroundName ? `Use custom background ${customBackgroundName}` : "Use custom background");
+
+          const img = document.createElement("img");
+          img.alt = customBackgroundName ? `Custom background ${customBackgroundName}` : "Custom background";
+          img.src = customBackgroundObjectUrl;
+          img.width = 400;
+          img.height = 300;
+          img.decoding = "async";
+
+          customButton.append(img);
+          customButton.addEventListener("click", () => {
+            state.useCustomBackground = true;
+            tabButtons.forEach(tab => tab.classList.remove("active"));
+            syncControls();
+            renderThumbs();
+            render();
+          });
+
+          thumbGrid.appendChild(customButton);
+        }
+
+        sceneDefs[state.category].forEach((scene) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `thumbBtn${!state.useCustomBackground && scene.id === state.sceneId ? " active" : ""}`;
+          button.dataset.sceneId = scene.id;
+          button.setAttribute("aria-label", `Use ${scene.title}`);
+
+          const img = document.createElement("img");
+          img.alt = scene.title;
+          img.src = assetUrl(scene.small);
+          img.loading = "eager";
+          img.decoding = "async";
+          img.width = 400;
+          img.height = 300;
+          img.onerror = () => {
+            img.remove();
+            if (!button.querySelector(".thumbFallback")) {
+              const fallback = document.createElement("div");
+              fallback.className = "thumbFallback";
+              fallback.textContent = "Add image file";
+              button.prepend(fallback);
+            }
+          };
+
+          button.append(img);
+          button.addEventListener("click", () => {
+            state.useCustomBackground = false;
+            state.sceneId = scene.id;
+            tabButtons.forEach(tab => tab.classList.toggle("active", tab.dataset.category === state.category));
+            syncControls();
+            renderThumbs();
+            render();
+          });
+
+          thumbGrid.appendChild(button);
+        });
+      }
+
+      function loadUploadedFile(file) {
+        if (!file) return;
+        if (uploadedObjectUrl) URL.revokeObjectURL(uploadedObjectUrl);
+
+        uploadedObjectUrl = URL.createObjectURL(file);
+        fileName = file.name.replace(/\.[^.]+$/, "") || "background-scene";
+
+        const img = new Image();
+        img.onload = () => {
+          uploadedImage = img;
+          imageInput.value = "";
+          setStatus("Image loaded. Drag it on the preview or use the sliders to place it.", "ok");
+          render();
+        };
+        img.onerror = () => {
+          if (uploadedObjectUrl) URL.revokeObjectURL(uploadedObjectUrl);
+          uploadedObjectUrl = "";
+          uploadedImage = null;
+          imageInput.value = "";
+          setDownloadEnabled(false);
+          setStatus("Could not load that image.", "error");
+          render();
+        };
+        img.src = uploadedObjectUrl;
+      }
+
+      function loadBackgroundFile(file) {
+        if (!file) return;
+        if (customBackgroundObjectUrl) URL.revokeObjectURL(customBackgroundObjectUrl);
+
+        customBackgroundObjectUrl = URL.createObjectURL(file);
+        customBackgroundName = file.name.replace(/\.[^.]+$/, "") || "custom-background";
+
+        const img = new Image();
+        img.onload = () => {
+          customBackgroundImage = img;
+          state.useCustomBackground = true;
+          backgroundInput.value = "";
+          tabButtons.forEach(tab => tab.classList.remove("active"));
+          syncControls();
+          renderThumbs();
+          render();
+          setStatus("Custom background loaded. Upload or place an image on top of it.", "ok");
+        };
+        img.onerror = () => {
+          if (customBackgroundObjectUrl) URL.revokeObjectURL(customBackgroundObjectUrl);
+          customBackgroundObjectUrl = "";
+          customBackgroundImage = null;
+          customBackgroundName = "";
+          state.useCustomBackground = false;
+          backgroundInput.value = "";
+          tabButtons.forEach(tab => tab.classList.toggle("active", tab.dataset.category === state.category));
+          syncControls();
+          renderThumbs();
+          render();
+          setStatus("Could not load that background image.", "error");
+        };
+        img.src = customBackgroundObjectUrl;
+      }
+
+      function readControls() {
+        state.scale = Number(scaleRange.value);
+        state.x = Number(xRange.value);
+        state.y = Number(yRange.value);
+        state.rotation = Number(rotationRange.value);
+        state.shadow = Number(shadowRange.value);
+        state.frame = frameToggle.checked;
+        state.matte = Number(matteRange.value);
+        state.frameWidth = Number(frameRange.value);
+        state.lightAngle = Number(lightAngleRange.value);
+        state.frameColor = frameColorPicker.value;
+        syncControls();
+        render();
+      }
+
+      function getCanvasPoint(event) {
+        const rect = sceneCanvas.getBoundingClientRect();
+        return {
+          x: (event.clientX - rect.left) * (sceneCanvas.width / Math.max(1, rect.width)),
+          y: (event.clientY - rect.top) * (sceneCanvas.height / Math.max(1, rect.height))
+        };
+      }
+
+      sceneCanvas.addEventListener("pointerdown", (event) => {
+        if (!uploadedImage) return;
+        event.preventDefault();
+        isDragging = true;
+        dragStart = getCanvasPoint(event);
+        dragStartX = state.x;
+        dragStartY = state.y;
+        sceneCanvas.classList.add("is-dragging");
+        if (sceneCanvas.setPointerCapture) sceneCanvas.setPointerCapture(event.pointerId);
+      }, { passive:false });
+
+      sceneCanvas.addEventListener("pointermove", (event) => {
+        if (!isDragging || !dragStart) return;
+        event.preventDefault();
+        const point = getCanvasPoint(event);
+        state.x = clamp(dragStartX + ((point.x - dragStart.x) / Math.max(1, sceneCanvas.width)) * 100, 0, 100);
+        state.y = clamp(dragStartY + ((point.y - dragStart.y) / Math.max(1, sceneCanvas.height)) * 100, 0, 100);
+        syncControls();
+        render();
+      }, { passive:false });
+
+      function stopDragging(event) {
+        if (!isDragging) return;
+        isDragging = false;
+        dragStart = null;
+        sceneCanvas.classList.remove("is-dragging");
+        if (event && sceneCanvas.releasePointerCapture) {
+          try {
+            sceneCanvas.releasePointerCapture(event.pointerId);
+          } catch (error) {
+            // Pointer capture may already be released.
+          }
+        }
+      }
+
+      sceneCanvas.addEventListener("pointerup", stopDragging);
+      sceneCanvas.addEventListener("pointercancel", stopDragging);
+      sceneCanvas.addEventListener("pointerleave", (event) => {
+        if (isDragging && !(event.buttons & 1)) stopDragging(event);
+      });
+
+      chooseBtn.addEventListener("click", () => imageInput.click());
+      imageInput.addEventListener("change", (event) => loadUploadedFile(event.target.files && event.target.files[0]));
+      imageInput.addEventListener("myimages:files", (event) => {
+        const file = event.detail && event.detail.file;
+        if (file) loadUploadedFile(file);
+      });
+      chooseBackgroundBtn.addEventListener("click", () => backgroundInput.click());
+      backgroundInput.addEventListener("change", (event) => loadBackgroundFile(event.target.files && event.target.files[0]));
+
+      resetBtn.addEventListener("click", () => {
+        state.scale = 65;
+        state.x = 50;
+        state.y = 68;
+        state.rotation = 0;
+        state.shadow = 34;
+        state.frame = true;
+        state.matte = 12;
+        state.frameWidth = 6;
+        state.lightAngle = 135;
+        state.frameColor = "#2b211a";
+        syncControls();
+        render();
+      });
+
+      [scaleRange, xRange, yRange, rotationRange, shadowRange, matteRange, frameRange, lightAngleRange].forEach(input => {
+        input.addEventListener("input", readControls);
+      });
+
+      frameToggle.addEventListener("change", readControls);
+      frameColorPicker.addEventListener("input", readControls);
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.category = button.dataset.category;
+          state.useCustomBackground = false;
+          state.sceneId = sceneDefs[state.category][0].id;
+          tabButtons.forEach(tab => tab.classList.toggle("active", tab === button));
+          syncControls();
+          renderThumbs();
+          render();
+        });
+      });
+
+      downloadPng.addEventListener("click", () => downloadScene("image/png", "png"));
+      downloadJpeg.addEventListener("click", () => downloadScene("image/jpeg", "jpg", .92));
+      downloadWebp.addEventListener("click", () => downloadScene("image/webp", "webp", .92));
+      saveSceneToMyImagesBtn.addEventListener("click", saveSceneToMyImages);
+
+      syncControls();
+      setDownloadEnabled(false);
+      renderThumbs();
+      render();
+    })();
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>

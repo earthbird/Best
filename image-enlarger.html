@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Image Enlarger | Enlarge Images Smoothly</title>
+  <meta
+    name="description"
+    content="Enlarge images with The Best Image Enlarger. Enter target dimensions, compare before and after with a slider, and download the enlarged image."
+  />
+  <link rel="canonical" href="https://www.thebestimageeditor.com/image-enlarger.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Best Image Enlarger | Enlarge Images Smoothly" />
+  <meta property="og:description" content="Enlarge images by entering target dimensions, compare before and after with a slider, and download the finished result." />
+  <meta property="og:url" content="https://www.thebestimageeditor.com/image-enlarger.html" />
+  <meta property="og:site_name" content="The Best Image Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Image Enlarger | Enlarge Images Smoothly" />
+  <meta name="twitter:description" content="Create larger images with smooth browser upscaling and a before-and-after comparison slider." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --panel:#ffffff;
+      --line:#5f5757;
+      --text:#0f0f0f;
+      --muted:#4b4b4b;
+      --brand:#111111;
+      --brand-dark:#000000;
+      --soft:#ffffff;
+      --soft-2:#f3f3ef;
+      --radius:20px;
+      --radius-sm:20px;
+      --success:#1f7a39;
+      --danger:#a12626;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-variation-settings:"opsz" 36, "wght" 430;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .siteNav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(246,246,243,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .siteNav__inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .siteNav__top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .siteNav__brand{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      font-size:.98rem;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+
+    .siteNav__toggle{
+      appearance:none;
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      color:var(--text);
+      border-radius:999px;
+      min-height:42px;
+      padding:8px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .siteNav__toggleBars{
+      width:18px;
+      height:12px;
+      position:relative;
+      display:block;
+    }
+
+    .siteNav__toggleBars::before,
+    .siteNav__toggleBars::after,
+    .siteNav__toggleBars span{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .18s ease, opacity .18s ease, top .18s ease;
+    }
+
+    .siteNav__toggleBars::before{ top:0; }
+    .siteNav__toggleBars span{ top:5px; }
+    .siteNav__toggleBars::after{ top:10px; }
+
+    .siteNav.is-open .siteNav__toggleBars::before{
+      top:5px;
+      transform:rotate(45deg);
+    }
+
+    .siteNav.is-open .siteNav__toggleBars span{
+      opacity:0;
+    }
+
+    .siteNav.is-open .siteNav__toggleBars::after{
+      top:5px;
+      transform:rotate(-45deg);
+    }
+
+    .siteNav__menu{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding-top:2px;
+    }
+
+    .siteNav.is-open .siteNav__menu{
+      display:flex;
+    }
+
+    .siteNav__menu a{
+      display:inline-flex;
+      align-items:center;
+      width:min(100%, 280px);
+      max-width:100%;
+      justify-content:center;
+      text-decoration:none;
+      color:var(--text);
+      border:1.5px solid var(--line);
+      background:var(--soft);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:.92rem;
+      font-weight:700;
+      line-height:1.2;
+      transition:background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .siteNav__menu a:hover{
+      background:var(--soft-2);
+      border-color:var(--line);
+    }
+
+    .siteNav__menu a.is-active{
+      background:var(--brand);
+      color:#fff;
+      border-color:var(--brand);
+    }
+
+    @media (min-width: 761px){
+      .siteNav__inner{
+        padding:12px 22px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+      }
+
+      .siteNav__toggle{
+        display:none;
+      }
+
+      .siteNav__menu{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .siteNav__menu a{
+        width:auto;
+        border-color:transparent;
+        border-radius:999px;
+        padding:8px 12px;
+      }
+    }
+
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .panel__head{
+      padding:24px 24px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .panel__body{
+      padding:24px;
+      background:#fff;
+    }
+
+    .heroTitle{
+      text-align:left;
+    }
+
+    .heroTitle p{
+      margin-top:6px;
+    }
+
+    .heroTitle__row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      max-width:1020px;
+      margin:0 auto;
+    }
+
+    .heroBrand{
+      width:88px;
+      aspect-ratio:1 / 1;
+      margin:0;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .heroBrand img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .heroBrand__placeholder{
+      font-size:.88rem;
+      font-weight:800;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .heroTitle__copy{
+      min-width:0;
+    }
+
+    .heroTitle h1{
+      margin:0 0 10px;
+      font-family:"Roboto Flex", Arial, Helvetica, sans-serif;
+      font-size:clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height:.92;
+      font-weight:900;
+      font-variation-settings:"opsz" 96, "wght" 950;
+      letter-spacing:-.018em;
+      color:var(--text);
+    }
+
+    .heroFreeLine{
+      display:block;
+      margin:-3px 0 9px;
+      color:var(--muted);
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(.82rem, 1.55vw, 1.08rem);
+      font-style:italic;
+      font-weight:700;
+      letter-spacing:.01em;
+      line-height:1;
+    }
+
+    .heroTitle p{
+      max-width:760px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1.02rem;
+      font-weight:500;
+    }
+
+    .toolIntro{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:1rem;
+    }
+
+    .panel__head h2,
+    .uploadBox h2,
+    .resultsTop h2{
+      font-weight:1000;
+      letter-spacing:-.03em;
+      color:var(--brand);
+      text-wrap:balance;
+    }
+
+    .uploadBox{
+      border:1.5px dashed var(--line);
+      border-radius:20px;
+      background:#fcfcfa;
+      padding:26px 20px;
+      text-align:center;
+    }
+
+    .uploadBox h2{
+      margin:0 0 8px;
+      font-size:1.2rem;
+    }
+
+    .uploadBox p{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.95rem;
+    }
+
+    .controlsGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:18px;
+      text-align:left;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+    }
+
+    .field label{
+      font-size:.92rem;
+      font-weight:800;
+    }
+
+    .field input{
+      width:100%;
+      min-height:46px;
+      border:1.5px solid var(--line);
+      border-radius:16px;
+      padding:10px 12px;
+      font:inherit;
+      font-size:1rem;
+      background:#fff;
+      color:var(--text);
+    }
+
+    .field small{
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.84rem;
+    }
+
+    .toggleRow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:14px;
+      justify-content:flex-start;
+      text-align:left;
+    }
+
+    .toggleRow input{
+      width:18px;
+      height:18px;
+      accent-color:var(--brand);
+    }
+
+    .toggleRow label{
+      font-size:.92rem;
+      font-weight:700;
+      color:var(--text);
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1.5px solid var(--line);
+      border-radius:var(--radius-sm);
+      background:var(--brand);
+      color:#fff;
+      cursor:pointer;
+      padding:12px 16px;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      transition:background-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .btn:hover{ background:var(--brand-dark); }
+    .btn:active{ transform:translateY(1px); }
+
+    .btn--light{
+      background:var(--soft);
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn--light:hover{
+      background:#e3ebff;
+    }
+
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    input[type="file"]{ display:none; }
+
+    .miniNote{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+      text-align:left;
+    }
+
+    .status{
+      margin-top:14px;
+      min-height:24px;
+      font-size:.94rem;
+      font-weight:700;
+    }
+
+    .status--success{ color:var(--success); }
+    .status--error{ color:var(--danger); }
+
+    .fileList{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:12px;
+    }
+
+    .fileChip{
+      border:1.5px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-width:0;
+    }
+
+    .fileChip__name{
+      font-size:.92rem;
+      font-weight:700;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .fileChip__meta{
+      font-size:.78rem;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .resultsPanel{ display:none; }
+    .resultsPanel.is-visible{ display:block; }
+
+    .resultsTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .resultsTop h2{
+      margin:0;
+      font-size:1.2rem;
+    }
+
+    .resultsTop p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.5;
+    }
+
+    .compareWrap{
+      display:grid;
+      gap:14px;
+    }
+
+    .compareStage{
+      position:relative;
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:#f1f1ed;
+      aspect-ratio:4 / 3;
+      min-height:280px;
+    }
+
+    .compareImageLayer{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .compareImageLayer img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .compareImageLayer--after{
+      clip-path:inset(0 50% 0 0);
+    }
+
+    .compareDivider{
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:50%;
+      width:2px;
+      background:#ffffff;
+      box-shadow:0 0 0 1px rgba(17,17,17,.2);
+      transform:translateX(-50%);
+      pointer-events:none;
+    }
+
+    .compareDivider::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      border:2px solid rgba(17,17,17,.18);
+      background:#ffffff;
+      transform:translate(-50%, -50%);
+    }
+
+    .compareLabels{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-size:.84rem;
+      font-weight:800;
+      color:var(--muted);
+    }
+
+    .compareSlider{
+      width:100%;
+      accent-color:var(--brand);
+    }
+
+    .previewCard{
+      border:1.5px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .previewCard__body{
+      padding:14px;
+    }
+
+    .previewCard__title{
+      margin:0 0 6px;
+      font-size:.96rem;
+      font-weight:800;
+      word-break:break-word;
+    }
+
+    .previewCard__meta{
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.45;
+    }
+
+    .helperGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .infoCard{
+      border:1.5px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      padding:20px;
+    }
+
+    .infoCard h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      line-height:1.2;
+    }
+
+    .infoCard p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.92rem;
+    }
+
+    @media (max-width: 980px){
+      .helperGrid,
+      .fileList{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .app{
+        padding:14px;
+      }
+
+      .panel__head,
+      .panel__body{
+        padding:18px 16px;
+      }
+
+      .heroTitle__row{
+        align-items:center;
+        justify-content:flex-start;
+        gap:12px;
+      }
+
+      .heroBrand{
+        width:60px;
+      }
+
+      .heroBrand__placeholder{
+        font-size:.76rem;
+      }
+
+      .heroTitle h1{
+        font-size:clamp(1.7rem, 7vw, 2.45rem);
+        line-height:.94;
+        letter-spacing:-.02em;
+        font-weight:900;
+        font-variation-settings:"opsz" 72, "wght" 950;
+      }
+
+      .heroTitle p,
+      .toolIntro{
+        font-size:.92rem;
+        max-width:100%;
+      }
+
+      .controlsGrid,
+      .fileList,
+      .helperGrid{
+        grid-template-columns:1fr;
+      }
+
+      .btnRow{
+        flex-direction:column;
+      }
+
+      .btnRow .btn,
+      .btnRow label.btn{
+        width:100%;
+      }
+
+      .resultsTop{
+        align-items:flex-start;
+      }
+
+      .compareStage{
+        min-height:220px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="my-images.css?v=20260416-uploads" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Best Image Enlarger",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Enlarge images with smooth browser upscaling and compare before and after with a slider.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "The Best Image Editor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Image enlargement",
+      "Linked width and height controls",
+      "Before and after comparison slider",
+      "Download enlarged image"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this true AI upscaling?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This version uses high-quality browser upscaling to enlarge images smoothly, but it does not invent new image detail like AI super-resolution."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much can I enlarge an image?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Moderate enlargements usually look best. Very small or blurry images may still look soft when enlarged."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why use the before-and-after slider?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The slider helps you compare the original and enlarged result before downloading, so you can judge quality quickly."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "The Best Image Enlarger",
+        "url": "https://www.thebestimageeditor.com/image-enlarger.html",
+        "description": "Enlarge images with smooth browser upscaling, compare before and after with a slider, and download the enlarged result.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "The Best Image Editor",
+          "url": "https://www.thebestimageeditor.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://www.thebestimageeditor.com/image-enlarger.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.thebestimageeditor.com/image-enlarger.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.thebestimageeditor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Enlarger",
+            "item": "https://www.thebestimageeditor.com/image-enlarger.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="siteNav">
+    <div class="siteNav__inner">
+      <div class="siteNav__top">
+        <a href="index.html" class="siteNav__brand">The Best Image Editor</a>
+        <button class="siteNav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">
+          Menu
+          <span class="siteNav__toggleBars" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <nav id="site-nav-menu" class="siteNav__menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="background-remover.html">Background Remover</a>
+        <a href="background-scenes.html">Background Scenes</a>
+        <a href="image-compressor.html">Compressor</a>
+        <a href="image-sizer.html">Sizer</a>
+        <a href="image-enlarger.html" class="is-active">Enlarger</a>
+        <a href="image-converter.html">Converter</a>
+        <a href="image-cropper.html">Cropper</a>
+        <a href="image-enhancer.html">Enhancer</a>
+        <a href="image-water-mark.html">Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel">
+      <div class="panel__head heroTitle">
+        <div class="heroTitle__row">
+          <div class="heroBrand" aria-label="Logo">
+            <img src="bLogo.png" alt="The Best Image Editor logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="heroBrand__placeholder" style="display:none;">Logo</span>
+          </div>
+
+          <div class="heroTitle__copy">
+            <h1>The BEST Image Enlarger</h1>
+            <span class="heroFreeLine">...for free</span>
+            <p>
+              Enlarge your image by entering target dimensions, preview the difference with a comparison slider, and download the finished result.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head toolHeaderSplit">
+        <div class="toolHeaderSplit__copy">
+          <h2 style="margin:0 0 8px;">Enlarge with Smooth Upscaling</h2>
+          <p class="toolIntro">
+            Upload one image, enter the size you want, and create a larger version with high-quality in-browser scaling. Add your edited image to My Images to keep editing with another tool.
+          </p>
+        </div>
+        <div class="toolBucketMount" data-upload-input="imageInput" data-upload-trigger="[for='imageInput']"></div>
+      </div>
+
+      <div class="panel__body">
+        <div class="uploadBox">
+          <h2>Upload One Image</h2>
+          <p>Select a JPG, PNG, WEBP, or another common image file from your device.</p>
+
+          <label for="imageInput" class="btn">Upload Image</label>
+          <input id="imageInput" type="file" accept="image/*" />
+
+          <div class="miniNote">
+            This version uses high-quality browser upscaling, which works best for moderate enlargements and cleaner source images.
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+          <div id="fileList" class="fileList" aria-live="polite"></div>
+
+          <div class="controlsGrid">
+            <div class="field">
+              <label for="widthInput">Target Width (px)</label>
+              <input id="widthInput" type="number" min="1" step="1" placeholder="Enter width in pixels" />
+              <small id="dimensionHint">Upload an image to see the original size and target dimensions.</small>
+            </div>
+
+            <div class="field">
+              <label for="heightInput">Target Height (px)</label>
+              <input id="heightInput" type="number" min="1" step="1" placeholder="Enter height in pixels" />
+              <small>Height updates automatically when aspect ratio is locked.</small>
+            </div>
+          </div>
+
+          <div class="toggleRow">
+            <input id="lockAspectRatio" type="checkbox" checked />
+            <label for="lockAspectRatio">Keep aspect ratio linked</label>
+          </div>
+
+          <div class="btnRow">
+            <button id="enlargeBtn" class="btn" type="button" disabled>Enlarge Image</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsPanel" class="panel resultsPanel">
+      <div class="panel__head">
+        <div class="resultsTop">
+          <div>
+            <h2>Before & After</h2>
+            <p>Use the slider to compare the original image with the enlarged result.</p>
+          </div>
+
+          <div class="btnRow" style="margin-top:0;">
+            <button id="saveToMyImagesBtn" class="btn btn--light" type="button" disabled>Add to My Images</button>
+            <button id="downloadBtn" class="btn" type="button" disabled>Download Image</button>
+          </div>
+        </div>
+
+        <div class="compareWrap">
+          <div class="compareLabels">
+            <span>Original</span>
+            <span>Enlarged</span>
+          </div>
+
+          <div class="compareStage">
+            <div class="compareImageLayer">
+              <img id="beforeImage" alt="Original image comparison" />
+            </div>
+            <div id="afterLayer" class="compareImageLayer compareImageLayer--after">
+              <img id="afterImage" alt="Enlarged image comparison" />
+            </div>
+            <div id="compareDivider" class="compareDivider"></div>
+          </div>
+
+          <input id="compareSlider" class="compareSlider" type="range" min="0" max="100" value="50" />
+
+          <article class="previewCard">
+            <div class="previewCard__body">
+              <h3 id="resultTitle" class="previewCard__title">Enlarged image details will appear here.</h3>
+              <p id="resultMeta" class="previewCard__meta">Upload an image and enlarge it to see the final dimensions and file size.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Why Use The BEST Image Enlarger?</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Clean Upscaling Flow</h3>
+            <p>Enter target dimensions and generate a larger version without needing complex editing software.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Direct Comparison</h3>
+            <p>Use the before-and-after slider to quickly judge how the enlargement looks before downloading.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Practical for Web Use</h3>
+            <p>Create larger images for layouts, product displays, and presentations when the original is too small.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 style="margin:0 0 8px;">Image Enlarger FAQ</h2>
+        <div class="helperGrid">
+          <div class="infoCard">
+            <h3>Is this true AI upscaling?</h3>
+            <p>No. This version uses high-quality browser upscaling to enlarge images smoothly, but it does not invent new image detail like AI super-resolution.</p>
+          </div>
+          <div class="infoCard">
+            <h3>How much can I enlarge an image?</h3>
+            <p>Moderate enlargements usually look best. Very small or blurry images may still look soft when enlarged.</p>
+          </div>
+          <div class="infoCard">
+            <h3>Why use the before-and-after slider?</h3>
+            <p>The slider helps you compare the original and enlarged result before downloading, so you can judge quality quickly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="siteFooter">
+    <div class="siteFooter__inner">
+      <p>&copy; 2026 The Best Image Editor. All rights reserved.</p>
+      <p><a href="index.html">Image editing tools</a> for creators, products, and web images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".siteNav");
+      const toggle = nav ? nav.querySelector(".siteNav__toggle") : null;
+      const menu = nav ? nav.querySelector(".siteNav__menu") : null;
+      if (!nav || !toggle || !menu) return;
+
+      const syncNav = (open) => {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      toggle.addEventListener("click", () => {
+        syncNav(!nav.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 761) syncNav(false);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 761) syncNav(false);
+      });
+    })();
+  </script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const lockAspectRatio = document.getElementById("lockAspectRatio");
+    const enlargeBtn = document.getElementById("enlargeBtn");
+    const statusEl = document.getElementById("status");
+    const fileList = document.getElementById("fileList");
+    const dimensionHint = document.getElementById("dimensionHint");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const beforeImage = document.getElementById("beforeImage");
+    const afterImage = document.getElementById("afterImage");
+    const afterLayer = document.getElementById("afterLayer");
+    const compareDivider = document.getElementById("compareDivider");
+    const compareSlider = document.getElementById("compareSlider");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultMeta = document.getElementById("resultMeta");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const saveToMyImagesBtn = document.getElementById("saveToMyImagesBtn");
+
+    let selectedFile = null;
+    let sourceImage = null;
+    let enlargedResult = null;
+    let suppressLinkedInputs = false;
+
+    function clearSourceImage() {
+      if (sourceImage && sourceImage._objectUrl) {
+        URL.revokeObjectURL(sourceImage._objectUrl);
+      }
+      sourceImage = null;
+    }
+
+    function setStatus(message = "", type = "") {
+      statusEl.textContent = message;
+      statusEl.className = "status";
+      if (type === "success") statusEl.classList.add("status--success");
+      if (type === "error") statusEl.classList.add("status--error");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getBaseName(filename) {
+      const lastDot = filename.lastIndexOf(".");
+      return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+    }
+
+    function getOutputMimeType(file) {
+      if (!file) return "image/png";
+      if (file.type === "image/jpeg") return "image/jpeg";
+      if (file.type === "image/webp") return "image/webp";
+      return "image/png";
+    }
+
+    function getOutputExtension(mimeType) {
+      const map = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+      return map[mimeType] || "png";
+    }
+
+    function updateButtons() {
+      const widthValue = Number(widthInput.value);
+      const heightValue = Number(heightInput.value);
+      const valid = selectedFile && sourceImage && Number.isFinite(widthValue) && Number.isFinite(heightValue) && widthValue > 0 && heightValue > 0;
+      enlargeBtn.disabled = !valid;
+      downloadBtn.disabled = !enlargedResult;
+      saveToMyImagesBtn.disabled = !enlargedResult;
+    }
+
+    function clearPreviousResult() {
+      if (enlargedResult && enlargedResult.previewUrl) {
+        URL.revokeObjectURL(enlargedResult.previewUrl);
+      }
+      enlargedResult = null;
+      beforeImage.removeAttribute("src");
+      afterImage.removeAttribute("src");
+      resultsPanel.classList.remove("is-visible");
+      resultTitle.textContent = "Enlarged image details will appear here.";
+      resultMeta.textContent = "Upload an image and enlarge it to see the final dimensions and file size.";
+      downloadBtn.disabled = true;
+      saveToMyImagesBtn.disabled = true;
+    }
+
+    function renderFileInfo() {
+      fileList.innerHTML = "";
+      if (!selectedFile || !sourceImage) return;
+
+      const item = document.createElement("div");
+      item.className = "fileChip";
+      item.innerHTML = `
+        <div style="min-width:0;">
+          <div class="fileChip__name">${selectedFile.name}</div>
+          <div class="fileChip__meta">${formatBytes(selectedFile.size)} • ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}</div>
+        </div>
+      `;
+      fileList.appendChild(item);
+    }
+
+    function updateDimensionHint() {
+      if (!selectedFile || !sourceImage) {
+        dimensionHint.textContent = "Upload an image to see the original size and target dimensions.";
+        return;
+      }
+
+      const widthValue = Number(widthInput.value);
+      const heightValue = Number(heightInput.value);
+      if (!Number.isFinite(widthValue) || !Number.isFinite(heightValue) || widthValue < 1 || heightValue < 1) {
+        dimensionHint.textContent = `Original size: ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}px`;
+        return;
+      }
+
+      const scale = (widthValue / sourceImage.naturalWidth).toFixed(2);
+      dimensionHint.textContent = `Original: ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}px. Target output: ${widthValue} × ${heightValue}px (${scale}x width).`;
+    }
+
+    function syncHeightFromWidth() {
+      if (!sourceImage || !lockAspectRatio.checked || suppressLinkedInputs) return;
+      const widthValue = Number(widthInput.value);
+      if (!Number.isFinite(widthValue) || widthValue < 1) return;
+      suppressLinkedInputs = true;
+      heightInput.value = String(Math.max(1, Math.round((sourceImage.naturalHeight / sourceImage.naturalWidth) * widthValue)));
+      suppressLinkedInputs = false;
+    }
+
+    function syncWidthFromHeight() {
+      if (!sourceImage || !lockAspectRatio.checked || suppressLinkedInputs) return;
+      const heightValue = Number(heightInput.value);
+      if (!Number.isFinite(heightValue) || heightValue < 1) return;
+      suppressLinkedInputs = true;
+      widthInput.value = String(Math.max(1, Math.round((sourceImage.naturalWidth / sourceImage.naturalHeight) * heightValue)));
+      suppressLinkedInputs = false;
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`Could not load ${file.name}`));
+        };
+
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Enlargement failed."));
+        }, mimeType, quality);
+      });
+    }
+
+    function drawUpscaledImage(ctx, img, width, height) {
+      const tempCanvas = document.createElement("canvas");
+      const tempCtx = tempCanvas.getContext("2d");
+      tempCanvas.width = img.naturalWidth;
+      tempCanvas.height = img.naturalHeight;
+      tempCtx.imageSmoothingEnabled = true;
+      tempCtx.imageSmoothingQuality = "high";
+      tempCtx.drawImage(img, 0, 0);
+
+      let currentWidth = tempCanvas.width;
+      let currentHeight = tempCanvas.height;
+
+      while (currentWidth < width || currentHeight < height) {
+        const nextWidth = Math.min(width, Math.max(currentWidth + 1, Math.round(currentWidth * 1.6)));
+        const nextHeight = Math.min(height, Math.max(currentHeight + 1, Math.round(currentHeight * 1.6)));
+        const nextCanvas = document.createElement("canvas");
+        const nextCtx = nextCanvas.getContext("2d");
+        nextCanvas.width = nextWidth;
+        nextCanvas.height = nextHeight;
+        nextCtx.imageSmoothingEnabled = true;
+        nextCtx.imageSmoothingQuality = "high";
+        nextCtx.drawImage(tempCanvas, 0, 0, nextWidth, nextHeight);
+        currentWidth = nextWidth;
+        currentHeight = nextHeight;
+        tempCanvas.width = nextWidth;
+        tempCanvas.height = nextHeight;
+        tempCtx.clearRect(0, 0, nextWidth, nextHeight);
+        tempCtx.drawImage(nextCanvas, 0, 0);
+      }
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(tempCanvas, 0, 0, width, height);
+    }
+
+    function updateCompareSlider() {
+      const value = Number(compareSlider.value) || 50;
+      afterLayer.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
+      compareDivider.style.left = `${value}%`;
+    }
+
+    async function enlargeImage() {
+      if (!selectedFile || !sourceImage) {
+        setStatus("Please upload an image first.", "error");
+        return;
+      }
+
+      const outputWidth = Number(widthInput.value);
+      const outputHeight = Number(heightInput.value);
+
+      if (!Number.isFinite(outputWidth) || !Number.isFinite(outputHeight) || outputWidth < 1 || outputHeight < 1) {
+        setStatus("Enter valid target dimensions.", "error");
+        return;
+      }
+
+      if (outputWidth < sourceImage.naturalWidth || outputHeight < sourceImage.naturalHeight) {
+        setStatus("This tool is for enlarging. Enter dimensions at least as large as the original image.", "error");
+        return;
+      }
+
+      clearPreviousResult();
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = outputWidth;
+      canvas.height = outputHeight;
+
+      const mimeType = getOutputMimeType(selectedFile);
+      if (mimeType === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outputWidth, outputHeight);
+      }
+
+      drawUpscaledImage(ctx, sourceImage, outputWidth, outputHeight);
+
+      const blob = await canvasToBlob(
+        canvas,
+        mimeType,
+        mimeType === "image/png" ? undefined : 0.92
+      );
+
+      const previewUrl = URL.createObjectURL(blob);
+      enlargedResult = {
+        blob,
+        previewUrl,
+        outputName: `${getBaseName(selectedFile.name)}-${outputWidth}x${outputHeight}.${getOutputExtension(mimeType)}`,
+        originalSize: selectedFile.size,
+        enlargedSize: blob.size,
+        dimensions: `${outputWidth} × ${outputHeight}`
+      };
+
+      beforeImage.src = sourceImage._objectUrl;
+      afterImage.src = previewUrl;
+      compareSlider.value = "50";
+      updateCompareSlider();
+
+      resultTitle.textContent = enlargedResult.outputName;
+      resultMeta.innerHTML = `Original: ${formatBytes(enlargedResult.originalSize)}<br>Enlarged: ${formatBytes(enlargedResult.enlargedSize)}<br>Size: ${enlargedResult.dimensions}`;
+      resultsPanel.classList.add("is-visible");
+      updateButtons();
+      setStatus("Image enlarged successfully.", "success");
+    }
+
+    imageInput.addEventListener("change", async () => {
+      const file = imageInput.files && imageInput.files[0];
+      clearPreviousResult();
+      clearSourceImage();
+
+      if (!file || !file.type.startsWith("image/")) {
+        selectedFile = null;
+        fileList.innerHTML = "";
+        updateDimensionHint();
+        updateButtons();
+        setStatus("");
+        return;
+      }
+
+      try {
+        const { img, url } = await loadImage(file);
+        selectedFile = file;
+        sourceImage = img;
+        sourceImage._objectUrl = url;
+        widthInput.value = String(img.naturalWidth);
+        heightInput.value = String(img.naturalHeight);
+        renderFileInfo();
+        updateDimensionHint();
+        updateButtons();
+        setStatus("Image loaded. Enter larger dimensions and click Enlarge Image.", "success");
+      } catch (error) {
+        selectedFile = null;
+        fileList.innerHTML = "";
+        updateDimensionHint();
+        updateButtons();
+        setStatus("Could not load that image.", "error");
+      }
+    });
+
+    widthInput.addEventListener("input", () => {
+      clearPreviousResult();
+      syncHeightFromWidth();
+      updateDimensionHint();
+      updateButtons();
+    });
+
+    heightInput.addEventListener("input", () => {
+      clearPreviousResult();
+      syncWidthFromHeight();
+      updateDimensionHint();
+      updateButtons();
+    });
+
+    lockAspectRatio.addEventListener("change", () => {
+      if (lockAspectRatio.checked) {
+        syncHeightFromWidth();
+      }
+      updateDimensionHint();
+      updateButtons();
+    });
+
+    enlargeBtn.addEventListener("click", async () => {
+      try {
+        await enlargeImage();
+      } catch (error) {
+        console.error(error);
+        setStatus("Something went wrong while enlarging the image. Please try again.", "error");
+      }
+    });
+
+    compareSlider.addEventListener("input", updateCompareSlider);
+
+    downloadBtn.addEventListener("click", () => {
+      if (!enlargedResult) {
+        setStatus("Enlarge an image first.", "error");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = enlargedResult.previewUrl;
+      link.download = enlargedResult.outputName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setStatus("Your enlarged image download has started.", "success");
+    });
+
+    saveToMyImagesBtn.addEventListener("click", async () => {
+      if (!enlargedResult || !window.myImagesBucket) {
+        setStatus("Enlarge an image first.", "error");
+        return;
+      }
+
+      try {
+        await window.myImagesBucket.addImage({
+          blob: enlargedResult.blob,
+          name: enlargedResult.outputName,
+          type: enlargedResult.blob.type
+        });
+        setStatus("Added to My Images.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("Could not add that image to My Images.", "error");
+      }
+    });
+  </script>
+  <script src="my-images.js?v=20260419-nativeinput"></script>
+</body>
+</html>
